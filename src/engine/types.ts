@@ -104,3 +104,10 @@ export interface Dataset {
   normalized: NormalizeResult;
   stats: StatsResult;
 }
+
+/** Dataset-level facts slideTexts needs besides one customer's stats. */
+export interface WrapContext {
+  year: number;
+  hasAmount: boolean;
+  totalCustomers: number;
+}
