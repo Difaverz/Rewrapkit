@@ -13,6 +13,22 @@ Status: `idea` (not decided) · `yes` (approved, not built) · `doing` · `done`
 | 4 | Rewrapkit as a kit for developers and AI: README, docs/FORMAT.md, Wrap package JSON export, customer CSV export, MCP export tool | doing | Pitch: "Kleine zaak? Upload je CSV. Grote zaak of eigen app? Eén lijn code." ~30-40 min after first deploy. Ivan creates and pushes the GitHub repo (AIs never push). |
 | 5 | Real AI path = MCP server (U4): Claude builds a Wrap from the CSV | yes | Already in PLAN.md. Show it in the video. |
 
+### Vision: Rewrapkit as a visual constructor (Ivan, 12:20)
+
+"Lego with an AI option": a developer tool where a person builds Wraps visually, and an AI can do everything
+through our MCP while the UI stays open, so the person watches it happen.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| 10 | Each Wrap is a project "folder": CSV + settings + its own images (logo) and sounds (music) | idea | Today: Wraps in localStorage (~5 MB cap, too small for audio). Option: IndexedDB for assets (native, no dep), export as one package JSON with assets inside. |
+| 11 | Easy to put into other codebases | doing | = item 4 (package JSON + engine + docs/FORMAT.md). |
+| 12 | AI builds/edits a Wrap via MCP with full control, UI open and updating live | idea | Big. Browser cannot watch files; needs a local link (MCP server also serves localhost, browser listens). Data stays on the machine, so the privacy pitch holds. Post-hackathon unless Ivan says otherwise. |
+| 13 | Personal variables in texts like `{firstName}`, WordPress-style ("smooth like WordPress") | done (partly) | Variables exist ({firstName}, {year}, {business}, {n}...). Cheap upgrade: clickable variable chips that insert into the text field. |
+| 14 | Image import for logos | done | Logo upload in the editor. |
+| 15 | Music per Wrap (upload a song, plays in the player) | idea | Today only one global `public/music.mp3`. Small if kept in memory; persisting needs item 10. |
+| 16 | Save button + "All changes saved automatically" note, like Google Docs | idea | Small (~15 min). Autosave already happens; button only shows the message. |
+| 17 | Canvas mode switch: 3D phone preview vs flat mode for easy drag-and-drop; side panels with menus, charts, inputs | idea | Big. Slide reorder by drag already exists (item 3); free placement of blocks inside a slide is new. |
+
 ## Design
 
 | # | Item | Status | Notes |
