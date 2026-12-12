@@ -4,7 +4,8 @@ import { fillTemplate } from '../../engine/copy';
 import type { Block, CustomerStats, CustomSlide, Settings, WrapContext } from '../../engine/types';
 import { RewardQr } from './Reward';
 import { ShareCard } from './ShareCard';
-import { AnimatedCount, MonthChart, personaPaths } from './Slide';
+import { AnimatedCount, personaPaths } from './Slide';
+import { Chart } from './Chart';
 import { BUILDER, SHARE_COPY } from '../../engine/copy';
 
 export interface BlockEditing {
@@ -128,7 +129,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
         );
       }
       case 'chart':
-        return <MonthChart stats={stats} />;
+        return <Chart stats={stats} type={block.chartType} data={block.chartData} active={active && block.anim !== 'none'} />;
       case 'shape':
         return <Shape block={block} settings={settings} />;
       case 'image': {

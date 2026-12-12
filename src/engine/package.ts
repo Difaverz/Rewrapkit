@@ -11,6 +11,8 @@ const maxBlockImageBytes = 1_400_000;
 const blockKinds: readonly BlockKind[] = ['text', 'number', 'chart', 'image', 'qr', 'icon', 'share', 'shape'];
 const shapes: readonly ShapeKind[] = ['rect', 'ellipse', 'triangle', 'line'];
 const chartTypes: readonly ChartType[] = ['bar', 'line', 'area', 'donut'];
+const blockAnims = ['none', 'fade', 'rise', 'pop', 'slide'];
+const slideTransitions = ['none', 'fade', 'slide', 'zoom'];
 const chartDatas: readonly ChartData[] = ['months', 'weekdays', 'dayparts'];
 const slideThemes: readonly SlideTheme[] = ['ink', 'brand', 'tint'];
 const slideShows: readonly SlideShow[] = ['always', 'regulars', 'top', 'hasItem'];
@@ -164,6 +166,7 @@ function isBlock(value: unknown): value is Block {
     && optionalRange(value.strokeWidth, 0, 20) && optionalRange(value.radius, 0, 50)
     && optionalRange(value.rotation, -360, 360) && optionalRange(value.opacity, 0, 1)
     && (value.shape === undefined || member(shapes, value.shape))
+    && (value.anim === undefined || member(blockAnims, value.anim))
     && (value.chartType === undefined || member(chartTypes, value.chartType))
     && (value.chartData === undefined || member(chartDatas, value.chartData))
     && (italic === undefined || typeof italic === 'boolean')
@@ -176,6 +179,7 @@ function isCustomSlide(value: unknown): value is CustomSlide {
     && member(slideThemes, value.theme)
     && optionalId(value.bgColorId) && optionalId(value.bgImageId)
     && (value.layout === undefined || member(SLIDE_LAYOUTS, value.layout))
+    && (value.transition === undefined || member(slideTransitions, value.transition))
     && (value.show === undefined || member(slideShows, value.show))
     && (value.when === undefined || (typeof value.when === 'string' && value.when.length <= 300))
     && Array.isArray(value.blocks) && value.blocks.length <= 40 && arrayOf(value.blocks, isBlock);

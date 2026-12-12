@@ -1091,3 +1091,9 @@ textarea.owner-field { resize: vertical; }
 .builder-formula__result { font-size: var(--type-caption); color: var(--muted); }
 .builder-formula__result[data-state='ok'] { color: #15803d; }
 .builder-formula__result[data-state='error'] { color: #b42318; }
+
+.builder-tabs { display: flex; padding: 2px; margin-bottom: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-inner); background: var(--hover); }
+.builder-tabs button { flex: 1; min-height: 32px; border: 0; border-radius: 4px; background: none; color: var(--muted); font-size: var(--type-label); font-weight: 600; cursor: pointer; }
+.builder-tabs button[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+.builder-tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.builder-item--audio audio { width: 100%; min-width: 0; height: 32px; }

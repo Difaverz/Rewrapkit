@@ -5,7 +5,7 @@ import {
   VARIABLE_NAMES,
 } from '../../engine';
 import type {
-  Block, BlockAnim, ShapeKind, SlideTransition, BlockKind, CustomSlide, Dataset, NamedAudio, NamedColor, NamedImage, NamedValue, Settings, SlideTheme, WrapContext,
+  Block, BlockAnim, ChartData, ChartType, ShapeKind, SlideTransition, BlockKind, CustomSlide, Dataset, NamedAudio, NamedColor, NamedImage, NamedValue, Settings, SlideTheme, WrapContext,
 } from '../../engine/types';
 import { BlockSlide, withValues } from '../player/BlockSlide';
 import { customPalette } from '../player/palette';
@@ -349,6 +349,24 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                 {block.shape !== 'ellipse' && block.shape !== 'triangle' && block.shape !== 'line' && (
                   <NumberField label={BUILDER.radius} value={block.radius ?? 0} onChange={(radius) => updateBlock(slide.id, block.id, { radius: Math.max(0, Math.min(50, radius)) })} />
                 )}
+              </div>
+            </Section>
+          )}
+          {block.kind === 'chart' && (
+            <Section title={BUILDER.blockKinds.chart} open={isOpen(`${key}:chart`)} onToggle={() => toggle(`${key}:chart`)}>
+              <div className="builder-grid">
+                <label className="builder-field">
+                  <span>{BUILDER.chartType}</span>
+                  <select className="owner-field" value={block.chartType ?? 'bar'} onChange={(event) => updateBlock(slide.id, block.id, { chartType: event.currentTarget.value as ChartType })}>
+                    {(Object.keys(BUILDER.chartTypes) as ChartType[]).map((type) => <option key={type} value={type}>{BUILDER.chartTypes[type]}</option>)}
+                  </select>
+                </label>
+                <label className="builder-field">
+                  <span>{BUILDER.chartData}</span>
+                  <select className="owner-field" value={block.chartData ?? 'months'} onChange={(event) => updateBlock(slide.id, block.id, { chartData: event.currentTarget.value as ChartData })}>
+                    {(Object.keys(BUILDER.chartDatas) as ChartData[]).map((data) => <option key={data} value={data}>{BUILDER.chartDatas[data]}</option>)}
+                  </select>
+                </label>
               </div>
             </Section>
           )}

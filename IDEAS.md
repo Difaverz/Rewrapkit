@@ -36,8 +36,13 @@ through our MCP while the UI stays open, so the person watches it happen.
 | 22 | Values: owner adds, renames, deletes {name} constants (e.g. business); replace Wrap name/type/reward/logo fields and fixed example values | done | Ivan 13:37. Customer data variables still fill in by themselves. |
 | 23 | Colours and Images lists (name + value), picked by slide backgrounds, text colours and image blocks | done | Ivan 13:37. |
 | 24 | One wide "Add block" button opening a small menu: Text, Image, Visuals | done | Ivan 13:37. |
-| 25 | Layout presets per slide: place the blocks already added and pick colours; after that everything stays editable | done | Ivan 13:37. Codex 017 (engine/layout.ts). |
-| 26 | Photoshop-style align: to the slide (1 block) or to each other (shift-click several), spread across/down | done | Ivan 13:37. |
+| 25 | Layout presets per slide: place the blocks already added and pick colours; after that everything stays editable | dropped (Ivan 14:00) | Ivan 13:37. Codex 017 (engine/layout.ts). |
+| 26 | Photoshop-style align: to the slide (1 block) or to each other (shift-click several), spread across/down | replaced | Ivan 14:00: light snapping while dragging instead of an align bar. |
+| 27 | Slide condition: "Only show when" + maths formula over values, replaces "Show to" | done | Ivan 13:50. demo-ok-10. |
+| 28 | General data tab: values, colours, images, backgrounds (image/GIF), audio + story music | done | Ivan 14:00. |
+| 29 | Shapes (rectangle, ellipse, triangle, line) with fill, border, corners | done | Ivan 14:00. |
+| 30 | Chart block: bars, line, area, donut over months, weekdays, time of day | done | Ivan 14:00. Codex 018. |
+| 31 | Entrance animation per block (or none) and transition per slide | done | Ivan 14:05. |
 
 ## Design
 
