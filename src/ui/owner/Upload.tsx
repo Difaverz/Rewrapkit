@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
 import gymCsv from '../../../data/demo-gym-checkins.csv?raw';
 import webshopCsv from '../../../data/demo-webshop-bestellingen.csv?raw';
@@ -17,11 +17,25 @@ interface UploadProps {
   onLoad(name: string, text: string, example?: Example): boolean;
 }
 
+export function SampleButtons({ onSample }: { onSample(example: Example): void }) {
+  return (
+    <div className="upload__example-buttons">
+      {(Object.keys(examples) as Example[]).map((example) => (
+        <button type="button" key={example} className="pill" onClick={() => onSample(example)}>
+          {examples[example].label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Upload({ onLoad }: UploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const loadAttempt = useRef(0);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => () => { loadAttempt.current++; }, []);
 
   async function loadFile(file?: File) {
     if (!file) return;
@@ -89,21 +103,10 @@ export function Upload({ onLoad }: UploadProps) {
 
         <div className="upload__examples">
           <p>{UI.examplesLabel}</p>
-          <div className="upload__example-buttons">
-            {(Object.keys(examples) as Example[]).map((example) => (
-              <button
-                type="button"
-                key={example}
-                className="pill"
-                onClick={() => {
-                  ++loadAttempt.current;
-                  onLoad(examples[example].name, examples[example].text, example);
-                }}
-              >
-                {examples[example].label}
-              </button>
-            ))}
-          </div>
+          <SampleButtons onSample={(example) => {
+            ++loadAttempt.current;
+            onLoad(examples[example].name, examples[example].text, example);
+          }} />
         </div>
       </div>
 
