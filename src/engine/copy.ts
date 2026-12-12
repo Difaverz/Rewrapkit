@@ -30,4 +30,11 @@ export const UI = {
   customers: 'Klanten',
   viewWrapped: 'Bekijk Wrapped',
   skippedRows: '{n} rijen overgeslagen (onleesbare datum)',
+  wrapTitle: 'Jouw Wrapped',
+  editorTitle: 'Pas je Wrapped aan',
+  rewardTitle: 'Jouw cadeau',
+  unknownRoute: 'Pagina niet gevonden',
+  backToUpload: 'Terug naar upload',
+  csvLineCount: '{n} regels',
+  uploadError: 'Dit bestand kon niet worden gelezen. Probeer het opnieuw.',
 } as const;
