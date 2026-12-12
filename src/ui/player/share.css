@@ -12,8 +12,8 @@
   gap: calc(48 * var(--share-unit));
   overflow: hidden;
   padding: calc(104 * var(--share-unit)) calc(86 * var(--share-unit)) calc(88 * var(--share-unit));
-  color: #fff8f4;
-  background: color-mix(in srgb, var(--share-brand, #7c3aed) 42%, #141121);
+  color: var(--story-fg);
+  background: var(--story-bg);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -53,7 +53,7 @@
 
 .share-card__total strong {
   display: block;
-  color: #ffd2b2;
+  color: var(--story-accent);
   font-size: calc(244 * var(--share-unit));
   font-weight: 900;
   letter-spacing: -.09em;
@@ -79,18 +79,18 @@
 
 .share-card__highlights li {
   padding: calc(27 * var(--share-unit)) calc(32 * var(--share-unit));
-  border: calc(2 * var(--share-unit)) solid #fff3fe47;
+  border: calc(2 * var(--share-unit)) solid color-mix(in srgb, var(--story-fg) 28%, transparent);
   border-radius: calc(30 * var(--share-unit));
-  background: #fff3fe19;
+  background: color-mix(in srgb, var(--story-fg) 8%, transparent);
   font-size: calc(43 * var(--share-unit));
   line-height: 1.15;
   font-weight: 700;
 }
 
 .share-card__footer {
-  border-top: calc(2 * var(--share-unit)) solid #fff3fe50;
+  border-top: calc(2 * var(--share-unit)) solid color-mix(in srgb, var(--story-fg) 32%, transparent);
   padding-top: calc(30 * var(--share-unit));
-  color: #f0d7ef;
+  color: var(--story-muted);
   font-size: calc(38 * var(--share-unit));
   font-weight: 650;
   line-height: 1.1;

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { PLAYER, slideTexts } from '../../engine/copy';
 import type { CustomerStats, Settings, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
+import { slideThemes, storyPalette } from './palette';
 import './player.css';
 
 interface WrapPlayerProps {
@@ -16,18 +17,6 @@ interface WrapPlayerProps {
 }
 
 const slideDuration = 6000;
-const hueOffsets = [0, 25, -25, 35, -35, 18, -18, 8];
-
-function brandHue(color: string) {
-  if (!/^#[\da-f]{6}$/i.test(color)) return 262;
-  const [red, green, blue] = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16));
-  const max = Math.max(red, green, blue);
-  const delta = max - Math.min(red, green, blue);
-  if (!delta) return 262;
-  if (max === red) return (60 * (green - blue) / delta + 360) % 360;
-  if (max === green) return 60 * (blue - red) / delta + 120;
-  return 60 * (red - green) / delta + 240;
-}
 
 function isInteractive(target: EventTarget | null) {
   return target instanceof Element && target.closest('a, button, input, select, textarea, [contenteditable], [role="button"]');
@@ -125,13 +114,18 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
     setPointerHeld(false);
   }
 
-  const hue = brandHue(settings.brandColor);
+  const palettes = useMemo(() => ({
+    ink: storyPalette(settings.brandColor, 'ink'),
+    brand: storyPalette(settings.brandColor, 'brand'),
+    tint: storyPalette(settings.brandColor, 'tint'),
+  }), [settings.brandColor]);
+  const palette = palettes[slide ? slideThemes[slide.id] : 'ink'];
   return (
     <div className={`wrap-stage ${preview ? 'wrap-stage--preview' : 'wrap-stage--standalone'}`}>
       <div
         className="story-frame"
         data-slide={slide?.id}
-        style={{ '--story-slide-hue': hue + (hueOffsets[current] ?? 0), '--story-duration': `${slideDuration}ms` } as CSSProperties}
+        style={{ ...palette, '--story-duration': `${slideDuration}ms` } as CSSProperties}
         ref={frameRef}
         tabIndex={0}
         onPointerDown={onPointerDown}
