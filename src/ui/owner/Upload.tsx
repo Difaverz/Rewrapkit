@@ -1,0 +1,110 @@
+import { useRef, useState } from 'react';
+import type { DragEvent } from 'react';
+import gymCsv from '../../../data/demo-gym-checkins.csv?raw';
+import webshopCsv from '../../../data/demo-webshop-bestellingen.csv?raw';
+import simracingCsv from '../../../data/demo-simracing-boekingen.csv?raw';
+import { UI } from '../../engine/copy';
+
+const examples = [
+  { label: UI.exampleGym, name: 'demo-gym-checkins.csv', text: gymCsv },
+  { label: UI.exampleWebshop, name: 'demo-webshop-bestellingen.csv', text: webshopCsv },
+  { label: UI.exampleSimracing, name: 'demo-simracing-boekingen.csv', text: simracingCsv },
+];
+
+interface UploadProps {
+  onLoad(name: string, text: string): void;
+}
+
+export function Upload({ onLoad }: UploadProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const loadAttempt = useRef(0);
+  const [dragging, setDragging] = useState(false);
+  const [readFailed, setReadFailed] = useState(false);
+
+  async function loadFile(file?: File) {
+    if (!file) return;
+    const attempt = ++loadAttempt.current;
+    setReadFailed(false);
+
+    try {
+      const text = await file.text();
+      if (attempt === loadAttempt.current) onLoad(file.name, text);
+    } catch {
+      if (attempt === loadAttempt.current) setReadFailed(true);
+    }
+  }
+
+  function handleDrop(event: DragEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    setDragging(false);
+    void loadFile(event.dataTransfer.files[0]);
+  }
+
+  return (
+    <section className="upload" aria-labelledby="upload-heading">
+      <header className="upload__intro">
+        <h1 id="upload-heading">{UI.appTitle}</h1>
+        <p>{UI.pitch}</p>
+      </header>
+
+      <div className="upload__panel">
+        <input
+          ref={inputRef}
+          type="file"
+          accept=".csv,text/csv"
+          hidden
+          onChange={(event) => {
+            void loadFile(event.currentTarget.files?.[0]);
+            event.currentTarget.value = '';
+          }}
+        />
+        <button
+          className="upload__drop"
+          type="button"
+          data-dragging={dragging}
+          onClick={() => inputRef.current?.click()}
+          onDragOver={(event) => {
+            if (!event.dataTransfer.types.includes('Files')) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={handleDrop}
+        >
+          <span className="upload__symbol" aria-hidden="true">↑</span>
+          <strong>{UI.uploadTitle}</strong>
+          <span className="upload__hint">{UI.uploadHint}</span>
+        </button>
+        {readFailed && <p className="upload__error" role="alert">{UI.uploadError}</p>}
+
+        <div className="upload__examples">
+          <p>{UI.examplesLabel}</p>
+          <div className="upload__example-buttons">
+            {examples.map(({ name, label, text }) => (
+              <button
+                type="button"
+                key={name}
+                className="pill"
+                onClick={() => {
+                  ++loadAttempt.current;
+                  onLoad(name, text);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p className="upload__privacy">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+        </svg>
+        {UI.privacy}
+      </p>
+    </section>
+  );
+}
