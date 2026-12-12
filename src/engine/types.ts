@@ -74,6 +74,9 @@ export interface Settings {
   customSlides?: CustomSlide[];
   /** Example values for {variables}, used only by the editor preview. */
   examples?: Record<string, string>;
+  colors?: NamedColor[];
+  images?: NamedImage[];
+  values?: NamedValue[];
 }
 
 export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share';
@@ -97,13 +100,29 @@ export interface Block {
   italic?: boolean;
   uppercase?: boolean;
   src?: string; // image data URL; empty = the business logo
+  colorId?: string; // NamedColor id for the text; wins over color
+  imageId?: string; // NamedImage id for image blocks; wins over src
 }
+
+/** A named colour of the Wrap, picked by slides and text blocks. */
+export interface NamedColor { id: string; name: string; value: string } // value: #rrggbb
+/** A named image of the Wrap (data URL), picked by image blocks. */
+export interface NamedImage { id: string; name: string; src: string }
+/** A named constant, used as {name} in block text (e.g. {business}). */
+export interface NamedValue { id: string; name: string; value: string }
+
+/** Layout presets: they place the blocks already on a slide and pick colours. */
+export type SlideLayout = 'center' | 'top' | 'bottom' | 'stat' | 'imageTop' | 'imageFull' | 'chart';
+/** Photoshop-style alignment: one block aligns to the slide, several to their shared box. */
+export type AlignMode = 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom' | 'distributeH' | 'distributeV';
 
 export interface CustomSlide {
   id: string;
   name: string;
   theme: SlideTheme;
+  bgColorId?: string; // NamedColor id; wins over theme
   show?: SlideShow;
+  layout?: SlideLayout; // last layout preset applied (only a label)
   blocks: Block[];
 }
 
