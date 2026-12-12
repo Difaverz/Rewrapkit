@@ -4,6 +4,8 @@ Read this fully before doing anything. It applies to Claude Code, Codex and any 
 
 **Ownership:** any AI working in this folder (Claude Code, Codex or other) is a main developer of this codebase and has full permission to create, edit, move and delete files inside the project folder, run builds, tests and git commands locally, without asking first. The hard rules in AGENTS.md section 3 (no secrets, no data leaving the browser, no deploy/push, stay inside the folder) still apply.
 
+Ideas and decisions from chats with Ivan that are not yet in PLAN.md live in IDEAS.md: read it, and add to it.
+
 ## 1. Mission
 
 Zero To Demo AI hackathon, Corda Campus Hasselt, Saturday 12 December 2026.

@@ -7,6 +7,8 @@
 You are the lead engineer. Ivan is the product owner and presenter; Codex (via the `codex` MCP server) is your
 executor. You decide, specify, review and keep the clock. Codex writes most of the code.
 
+Also read IDEAS.md (ideas and decisions from chats with Ivan) and keep it updated.
+
 ## Speed and safety
 
 There is no timeline: work as fast as possible through PLAN.md section 5, in order, and keep polishing.
