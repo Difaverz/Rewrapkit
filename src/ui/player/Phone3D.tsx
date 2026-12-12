@@ -111,12 +111,14 @@ function preparePhone(model: Object3D, matte: MeshStandardMaterial) {
 }
 
 interface Phone3DProps {
+  /** Share of the host height the phone body fills (when height-limited). */
+  fill?: number;
   children: ReactNode;
   className?: string;
 }
 
-/** On-screen size of the 3D phone's screen: share of the host height, and width/height. Updated when the model loads. */
-export const phoneScreen = { heightShare: 0.822, aspect: 0.46 };
+/** The 3D phone's screen: its height as a share of the phone body, and width/height. Updated when the model loads. */
+export const phoneScreen = { heightOfBody: 0.967, aspect: 0.46 };
 
 let modelBuffer: Promise<ArrayBuffer> | null = null;
 const modelUrl = () => new URL(`${import.meta.env.BASE_URL}models/iphone.glb`, document.baseURI);
@@ -148,7 +150,7 @@ export function preloadPhoneModel(onProgress?: (share: number) => void): Promise
   return modelBuffer;
 }
 
-export function Phone3D({ children, className }: Phone3DProps) {
+export function Phone3D({ children, className, fill = 0.85 }: Phone3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<HTMLDivElement>(null);
   const layersRef = useRef<HTMLDivElement>(null);
@@ -255,8 +257,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
       camera.aspect = width / height;
       const tangent = Math.tan(MathUtils.degToRad(camera.fov / 2));
       camera.position.z = Math.max(
-        dimensions.y / (2 * 0.85 * tangent),
-        dimensions.x / (2 * 0.85 * tangent * camera.aspect),
+        dimensions.y / (2 * fill * tangent),
+        dimensions.x / (2 * fill * tangent * camera.aspect),
       ) + dimensions.z / 2;
       camera.updateProjectionMatrix();
       webgl?.setSize(width, height);
@@ -330,7 +332,7 @@ export function Phone3D({ children, className }: Phone3DProps) {
         // The screen mesh includes the black bezel: inset the live content so the bezel stays visible.
         const contentWidth = size.x * 0.995;
         const contentHeight = size.y * 0.997;
-        phoneScreen.heightShare = 0.85 * contentHeight / bounds.y; // camera frames the body at 85% of the host height
+        phoneScreen.heightOfBody = contentHeight / bounds.y;
         phoneScreen.aspect = contentWidth / contentHeight;
         screenElement.style.width = `${screenPixelWidth}px`;
         screenElement.style.height = `${screenPixelWidth * contentHeight / contentWidth}px`;

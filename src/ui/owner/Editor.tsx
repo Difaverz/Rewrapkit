@@ -21,6 +21,7 @@ interface EditorProps {
   view: EditorView;
 }
 
+const phoneFill = 0.925; // phone body height share: half the default 7.5% margin top and bottom
 const blockKinds = Object.keys(BUILDER.blockKinds) as BlockKind[];
 const themes = Object.keys(BUILDER.themes) as SlideTheme[];
 const shows = Object.keys(BUILDER.shows) as SlideShow[];
@@ -149,7 +150,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
     requestAnimationFrame(() => { input?.focus(); input?.setSelectionRange(start + token.length, start + token.length); });
   }
 
-  const frame = active ? (
+  const frame = (editable: boolean) => active ? (
     <div className="wrap-stage wrap-stage--preview builder-stage">
       <div className="story-frame" style={palette as CSSProperties}>
         <BlockSlide
@@ -160,7 +161,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
           settings={settings}
           ctx={ctx}
           active
-          editing={view === 'flat' ? {
+          editing={editable ? {
             selectedId,
             onSelect: selectBlock,
             onCommit: (blockId, box) => updateBlock(active.id, blockId, box),
@@ -274,8 +275,10 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
 
   return (
     <section className="builder" aria-label={EDITOR.title}>
-      <div className="builder__phone" data-view={view} style={{ '--screen-h': `${phoneScreen.heightShare * 100}%`, '--screen-aspect': phoneScreen.aspect } as CSSProperties}>
-        {view === '3d' ? <Phone3D className="builder__phone3d">{frame}</Phone3D> : frame}
+      <div className="builder__phone" data-view={view} style={{ '--screen-h': `${phoneFill * phoneScreen.heightOfBody * 100}%`, '--screen-aspect': phoneScreen.aspect } as CSSProperties}>
+        {/* The 3D phone stays mounted so switching views never reloads the model. */}
+        <Phone3D className="builder__phone3d" fill={phoneFill}>{frame(false)}</Phone3D>
+        {view === 'flat' && <div className="builder__flat">{frame(true)}</div>}
       </div>
 
       <div className="builder__panel">
