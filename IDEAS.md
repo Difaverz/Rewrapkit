@@ -20,14 +20,15 @@ through our MCP while the UI stays open, so the person watches it happen.
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| 10 | Each Wrap is a project "folder": CSV + settings + its own images (logo) and sounds (music) | idea | Today: Wraps in localStorage (~5 MB cap, too small for audio). Option: IndexedDB for assets (native, no dep), export as one package JSON with assets inside. |
+| 10 | Each Wrap is a real folder on disk: `wraps/<name>/` with `wrap.json` (settings, slides), the CSV, `logo.png`, `music.mp3` | idea | Ivan: it is a local tool, so load from folders. Agreed: run locally (`npm run dev`), Vite serves the folder, no size limit. The hosted demo (Netlify) keeps localStorage as fallback. |
 | 11 | Easy to put into other codebases | doing | = item 4 (package JSON + engine + docs/FORMAT.md). |
-| 12 | AI builds/edits a Wrap via MCP with full control, UI open and updating live | idea | Big. Browser cannot watch files; needs a local link (MCP server also serves localhost, browser listens). Data stays on the machine, so the privacy pitch holds. Post-hackathon unless Ivan says otherwise. |
+| 12 | AI builds/edits a Wrap via MCP with full control, UI open and updating live | idea | Ivan: AI works with files, the screen just updates. Simple with item 10: MCP tools write `wraps/<name>/*`, Vite's file watcher notices, the open page reloads that Wrap. No extra server. Owner edits in the UI write back to the same files (small Vite dev plugin). Data never leaves the machine. |
 | 13 | Personal variables in texts like `{firstName}`, WordPress-style ("smooth like WordPress") | done (partly) | Variables exist ({firstName}, {year}, {business}, {n}...). Cheap upgrade: clickable variable chips that insert into the text field. |
 | 14 | Image import for logos | done | Logo upload in the editor. |
 | 15 | Music per Wrap (upload a song, plays in the player) | idea | Today only one global `public/music.mp3`. Small if kept in memory; persisting needs item 10. |
 | 16 | Save button + "All changes saved automatically" note, like Google Docs | idea | Small (~15 min). Autosave already happens; button only shows the message. |
 | 17 | Canvas mode switch: 3D phone preview vs flat mode for easy drag-and-drop; side panels with menus, charts, inputs | idea | Big. Slide reorder by drag already exists (item 3); free placement of blocks inside a slide is new. |
+| 18 | WordPress-style drag-and-drop builder (Ivan's FIRST idea): block library on the side (title, big number, chart, image, QR, music), drag blocks into a slide, click a block to edit it in a side panel, variables like `{firstName}` inside any text | idea | The core of the "Lego" vision; items 13, 17 are parts of it. Each slide becomes a list of blocks in `wrap.json`, so AI (item 12) and the UI edit the same structure. |
 
 ## Design
 
