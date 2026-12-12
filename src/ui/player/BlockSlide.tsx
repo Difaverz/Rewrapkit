@@ -1,10 +1,10 @@
-import { cloneElement, isValidElement, useRef, useState } from 'react';
+import { cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactElement, ReactNode } from 'react';
 import { fillTemplate } from '../../engine/copy';
 import type { Block, CustomerStats, CustomSlide, Settings, WrapContext } from '../../engine/types';
 import { QrImage, RewardQr } from './Reward';
 import { ShareCard } from './ShareCard';
-import { AnimatedCount, personaPaths } from './Slide';
+import { personaPaths } from './Slide';
 import { Chart } from './Chart';
 import { BUILDER, SHARE_COPY } from '../../engine/copy';
 
@@ -120,16 +120,14 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
     switch (block.kind) {
       case 'text':
         return <p className="story-block__text" style={style}>{text}</p>;
-      case 'number': {
-        const count = /^[\d,]+$/.test(text) ? Number(text.replace(/,/g, '')) : null;
+      case 'number':
         return (
           <p className="story-block__text story-block__number" style={{ color: 'var(--story-accent)', ...style }}>
-            {count === null || block.anim === 'none' ? text : <AnimatedCount count={count} active={active} />}
+            {block.anim === 'none' ? text : <CountText text={text} active={active} ms={block.animMs ?? 1200} delay={delayOf(block)} />}
           </p>
         );
-      }
       case 'chart':
-        return <div className="story-block__chart" style={block.colorId || block.color ? { '--story-fg': namedColor(settings, block.colorId, block.color), '--story-accent': namedColor(settings, block.colorId, block.color) } as CSSProperties : undefined}><Chart stats={stats} type={block.chartType} data={block.chartData} active={active && block.anim !== 'none'} /></div>;
+        return <div className="story-block__chart" style={block.colorId || block.color ? { '--story-fg': namedColor(settings, block.colorId, block.color), '--story-accent': namedColor(settings, block.colorId, block.color) } as CSSProperties : undefined}><Chart stats={stats} type={block.chartType} data={block.chartData} active={active && block.anim !== 'none'} showValues={block.chartValues} showLabels={block.chartLabels ?? true} /></div>;
       case 'shape':
         return <Shape block={block} settings={settings} />;
       case 'image': {
@@ -182,8 +180,11 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
               left: `${box.x}%`, top: `${box.y}%`, width: `${box.w}%`, height: `${box.h}%`,
               rotate: block.rotation ? `${block.rotation}deg` : undefined,
               opacity: block.opacity ?? undefined,
-              animationDelay: `${120 + index * 90}ms`,
-            }}
+              animationDelay: `${delayOf(block, index)}ms`,
+              animationDuration: block.animMs && block.kind !== 'number' && block.kind !== 'chart' ? `${block.animMs}ms` : undefined,
+              '--anim-ms': `${block.animMs ?? 1200}ms`,
+              '--anim-delay': `${delayOf(block, index)}ms`,
+            } as CSSProperties}
             onPointerDown={editing ? (event) => begin(event, block, 'move') : undefined}
             onPointerMove={editing ? move : undefined}
             onPointerUp={editing ? end : undefined}
@@ -215,6 +216,45 @@ export function blockVars(base: Record<string, string>, examples?: Record<string
 /** Named values of the Wrap ({name}) fill in like customer data and win over it. */
 export function withValues(vars: Record<string, string>, settings: Settings) {
   return settings.values?.length ? { ...vars, ...Object.fromEntries(settings.values.map((entry) => [entry.name, entry.value])) } : vars;
+}
+
+/** Entrance delay: the owner's own, or a stagger by position in the slide. */
+function delayOf(block: Block, index = 0) {
+  return block.animDelay ?? 120 + index * 90;
+}
+
+/**
+ * Counts the first number in the text up from zero (keeps prefix, suffix, decimals and thousands commas),
+ * e.g. "€1,648.55", "2.3 times", "62%". Text without a number is shown as is.
+ */
+function CountText({ text, active, ms, delay }: { text: string; active: boolean; ms: number; delay: number }) {
+  const match = /^(\D*?)(\d[\d,]*(?:\.\d+)?)([\s\S]*)$/.exec(text);
+  const target = match ? Number(match[2].replace(/,/g, '')) : 0;
+  const decimals = match?.[2].split('.')[1]?.length ?? 0;
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!match || !active || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setValue(0);
+    let frame = 0;
+    const began = performance.now() + delay;
+    function tick(now: number) {
+      const t = Math.max(0, Math.min(1, (now - began) / Math.max(1, ms)));
+      setValue(target * (1 - (1 - t) ** 3));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, target, ms, delay, !match]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!match) return <>{text}</>;
+  const shown = value.toLocaleString('en-IE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: match[2].includes(',') });
+  return (
+    <>
+      <span className="story-count-motion" aria-hidden="true">{match[1]}{active ? shown : match[2]}{match[3]}</span>
+      <span className="story-count-static">{text}</span>
+    </>
+  );
 }
 
 const namedColor = (settings: Settings, id: string | undefined, fallback: string | undefined) =>

@@ -341,6 +341,12 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                   {anims.map((anim) => <option key={anim} value={anim}>{BUILDER.anims[anim]}</option>)}
                 </select>
               </label>
+              {block.anim !== 'none' && (
+                <>
+                  <NumberField label={BUILDER.animMs} step={100} value={block.animMs ?? (block.kind === 'number' || block.kind === 'chart' ? 1200 : 450)} onChange={(ms) => updateBlock(slide.id, block.id, { animMs: Math.max(100, Math.min(5000, ms)) })} />
+                  <NumberField label={BUILDER.animDelay} step={50} value={block.animDelay ?? 120 + slide.blocks.indexOf(block) * 90} onChange={(ms) => updateBlock(slide.id, block.id, { animDelay: Math.max(0, Math.min(5000, ms)) })} />
+                </>
+              )}
             </div>
           </Section>
           {block.kind === 'shape' && (
@@ -375,6 +381,14 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                   <select className="owner-field" value={block.chartData ?? 'months'} onChange={(event) => updateBlock(slide.id, block.id, { chartData: event.currentTarget.value as ChartData })}>
                     {(Object.keys(BUILDER.chartDatas) as ChartData[]).map((data) => <option key={data} value={data}>{BUILDER.chartDatas[data]}</option>)}
                   </select>
+                </label>
+                <label className="builder-check">
+                  <input type="checkbox" checked={!!block.chartValues} onChange={(event) => updateBlock(slide.id, block.id, { chartValues: event.currentTarget.checked })} />
+                  {BUILDER.chartValues}
+                </label>
+                <label className="builder-check">
+                  <input type="checkbox" checked={block.chartLabels ?? true} onChange={(event) => updateBlock(slide.id, block.id, { chartLabels: event.currentTarget.checked })} />
+                  {BUILDER.chartLabels}
                 </label>
               </div>
             </Section>

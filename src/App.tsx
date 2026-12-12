@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode, SetStateAction } from 'react';
-import { BUILDER, DEFAULT_SETTINGS, emptySlide, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
+import { BUILDER, DEFAULT_SETTINGS, parsePackage, emptySlide, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
 import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, SavedWrap, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Editor } from './ui/owner/Editor';
@@ -22,6 +22,7 @@ type Route =
   | { page: 'wrapped'; id: string; customerKey: string }
   | { page: 'workspace'; id: string; tab: WrapTab }
   | { page: 'reward'; code: string }
+  | { page: 'load'; path: string }
   | { page: 'home' | 'new' | 'columns' | 'demo' | 'showcase' | 'legacy' | 'unknown' };
 
 type NewWrap = Omit<SavedWrap, 'id' | 'createdAt' | 'updatedAt'>;
@@ -139,6 +140,9 @@ function readRoute(): Route {
   if (hash === '#/new/columns') return { page: 'columns' };
   if (hash === '#/wrap/demo') return { page: 'demo' };
   if (hash === '#/showcase') return { page: 'showcase' };
+  // A package file served by this app (e.g. public/ai/x.json written by the MCP server); opened in the Design tab.
+  const load = /^#\/load\/([\w\-/]+\.json)$/.exec(hash);
+  if (load && !load[1].includes('..')) return { page: 'load', path: load[1] };
   if (['#/klanten', '#/editor', '#/kolommen'].includes(hash)) return { page: 'legacy' };
 
   try {
@@ -212,6 +216,29 @@ export default function App() {
       flushPendingSave();
     };
   }, []);
+
+  const [loadError, setLoadError] = useState('');
+  useEffect(() => {
+    if (route.page !== 'load') return;
+    let live = true;
+    setLoadError('');
+    fetch(`${import.meta.env.BASE_URL}${route.path}`, { cache: 'no-store' })
+      .then((response) => response.json())
+      .then((value: unknown) => {
+        if (!live) return;
+        const pkg = parsePackage(value);
+        if (!pkg?.source) throw new Error('invalid');
+        const name = pkg.source.name.replace(/\.csv$/i, '').trim() || WORKSPACE.untitled;
+        const details = { name, csvName: pkg.source.name, csvText: pkg.source.csv, mapping: pkg.mapping, settings: pkg.settings };
+        // Loading the same file again updates that Wrap instead of adding copies.
+        const existing = currentWraps.current.find((wrap) => wrap.name === name && wrap.csvName === details.csvName);
+        if (!existing) { createAndOpen(details, 'design'); return; }
+        changeWraps(currentWraps.current.map((wrap) => wrap.id === existing.id ? { ...updateWrap(wrap, details.settings), csvText: details.csvText, mapping: details.mapping } : wrap));
+        window.location.replace(wrapHref(existing.id, 'design'));
+      })
+      .catch(() => { if (live) setLoadError(fillTemplate(UI.loadFailed, { path: route.path })); });
+    return () => { live = false; };
+  }, [route.page === 'load' ? route.path : '']); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (route.page === 'legacy') window.location.replace('#/');
@@ -386,6 +413,7 @@ export default function App() {
         return <WrapView key="demo" stats={lotte} settings={exampleSettings('gym')} ctx={wrapContext(demo)} onExit={() => { window.location.hash = '#/'; }} />;
       }
     }
+    if (route.page === 'load') return <OwnerLayout storageError={false}><p className="owner-panel owner-workspace__message" role={loadError ? 'alert' : 'status'}>{loadError || UI.loading}</p></OwnerLayout>;
     if (route.page === 'reward') return <RewardPage code={route.code} settings={rewardSettings} />;
 
     return (

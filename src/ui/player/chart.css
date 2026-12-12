@@ -67,13 +67,6 @@
   stroke-linejoin: round;
 }
 
-.story-chart__point {
-  fill: var(--story-fg);
-}
-
-.story-chart__point[data-highlight='true'] {
-  fill: var(--story-accent);
-}
 
 .story-chart__ring-track,
 .story-chart__segment {
@@ -111,23 +104,60 @@
   white-space: nowrap;
 }
 
+.story-chart__body { position: relative; display: grid; min-height: 0; }
+.story-chart__bars { height: 100%; }
+.story-chart__bar { position: relative; }
+.story-chart__value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -0.6cqw;
+  color: var(--story-fg);
+  font-size: 2.6cqw;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.story-chart__points { position: absolute; inset: 0; pointer-events: none; }
+.story-chart__point {
+  position: absolute;
+  width: 1.8cqw;
+  height: 1.8cqw;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--story-fg);
+}
+.story-chart__point[data-highlight='true'] { width: 2.8cqw; height: 2.8cqw; background: var(--story-accent); }
+.story-chart__line { stroke-width: 0.9cqw; }
+.story-chart__grow { transform-box: view-box; transform-origin: 0 91%; }
+.story-chart__ring-wrap { position: relative; min-height: 0; display: grid; }
+.story-chart__sweep { fill: none; stroke: #fff; stroke-width: 20; stroke-dasharray: 100 100; }
+.story-chart__centre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.1;
+}
+.story-chart__centre strong { font-size: 9cqw; font-weight: 800; }
+.story-chart__centre span { font-size: 2.8cqw; opacity: .8; }
+
 @media (prefers-reduced-motion: no-preference) {
   .story-chart[data-active='true'] .story-chart__bar {
-    animation: story-chart-grow 500ms ease-out both;
+    animation: story-chart-grow var(--anim-ms, 1200ms) cubic-bezier(.2, .8, .2, 1) both;
   }
-
-  .story-chart[data-active='true'] .story-chart__line {
-    stroke-dasharray: 1;
-    animation: story-chart-draw 600ms ease-out both;
+  .story-chart[data-active='true'] .story-chart__grow {
+    animation: story-chart-grow var(--anim-ms, 1200ms) cubic-bezier(.2, .8, .2, 1) var(--anim-delay, 0ms) both;
   }
-
-  .story-chart[data-active='true'] .story-chart__area,
-  .story-chart[data-active='true'] .story-chart__dots {
-    animation: story-chart-appear 480ms 120ms ease-out both;
+  .story-chart[data-active='true'] .story-chart__point {
+    animation: story-chart-rise var(--anim-ms, 1200ms) cubic-bezier(.2, .8, .2, 1) var(--anim-delay, 0ms) both;
   }
-
-  .story-chart[data-active='true'] .story-chart__ring {
-    animation: story-chart-ring-in 450ms ease-out both;
+  .story-chart[data-active='true'] .story-chart__value,
+  .story-chart[data-active='true'] .story-chart__centre {
+    animation: story-chart-appear 300ms ease-out calc(var(--anim-delay, 0ms) + var(--anim-ms, 1200ms) * .8) both;
+  }
+  .story-chart[data-active='true'] .story-chart__sweep {
+    animation: story-chart-sweep var(--anim-ms, 1200ms) cubic-bezier(.4, 0, .2, 1) var(--anim-delay, 0ms) both;
   }
 }
 
@@ -135,15 +165,16 @@
   from { transform: scaleY(0); }
 }
 
-@keyframes story-chart-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+/* Points ride up with the line: from the x-axis (91% of the plot) to their own height. */
+@keyframes story-chart-rise {
+  from { top: 91%; }
 }
 
 @keyframes story-chart-appear {
   from { opacity: 0; }
 }
 
-@keyframes story-chart-ring-in {
-  from { opacity: 0; transform: scale(0.82); }
+@keyframes story-chart-sweep {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
