@@ -1,0 +1,1700 @@
+member_id,member_name,checkin_time,class
+M1044,Lotte Peeters,2026-01-01 06:50,Spinning
+M1038,Laura Vermeulen,2026-01-03 10:27,Yoga
+M1019,Emma Vermeulen,2026-01-03 12:00,Fitness
+M1020,Emma Wouters,2026-01-03 12:08,Body Pump
+M1004,Anouk Vos,2026-01-03 17:52,Zwemmen
+M1031,Jonas Claes,2026-01-03 21:13,Fitness
+M1009,Bart Peeters,2026-01-04 07:06,Yoga
+M1044,Lotte Peeters,2026-01-04 07:08,Spinning
+M1025,Ines Peeters,2026-01-04 07:49,Zwemmen
+M1046,Milan Dubois,2026-01-04 08:44,Yoga
+M1033,Julie Vermeulen,2026-01-04 13:36,Fitness
+M1059,Vince Smets,2026-01-04 18:47,Yoga
+M1060,Wout Dubois,2026-01-04 19:44,Spinning
+M1029,Jef Leemans,2026-01-05 07:34,CrossTraining
+M1052,Stijn Vos,2026-01-05 12:31,Yoga
+M1061,Wout Hermans,2026-01-05 20:02,Body Pump
+M1016,Ellen Goossens,2026-01-06 07:20,Spinning
+M1050,Sofie Smets,2026-01-06 07:52,CrossTraining
+M1029,Jef Leemans,2026-01-06 13:13,Fitness
+M1006,Arne Janssens,2026-01-06 13:35,Body Pump
+M1025,Ines Peeters,2026-01-06 18:03,Yoga
+M1038,Laura Vermeulen,2026-01-07 07:45,Body Pump
+M1058,Vince Michiels,2026-01-07 12:36,Zwemmen
+M1029,Jef Leemans,2026-01-07 13:14,Fitness
+M1048,Nina Dubois,2026-01-07 19:27,Yoga
+M1037,Laura Janssens,2026-01-07 20:06,Fitness
+M1048,Nina Dubois,2026-01-07 20:21,Yoga
+M1033,Julie Vermeulen,2026-01-08 13:16,CrossTraining
+M1003,Anouk Smets,2026-01-08 18:55,Yoga
+M1037,Laura Janssens,2026-01-09 07:05,Spinning
+M1018,Ellen Wouters,2026-01-09 07:40,Yoga
+M1037,Laura Janssens,2026-01-09 13:32,Fitness
+M1004,Anouk Vos,2026-01-09 13:34,CrossTraining
+M1058,Vince Michiels,2026-01-09 19:35,Body Pump
+M1059,Vince Smets,2026-01-09 20:00,Fitness
+M1011,Dries Hendrickx,2026-01-10 07:47,Fitness
+M1044,Lotte Peeters,2026-01-10 08:26,Spinning
+M1020,Emma Wouters,2026-01-10 10:15,Zwemmen
+M1020,Emma Wouters,2026-01-10 12:38,Yoga
+M1011,Dries Hendrickx,2026-01-10 17:04,Body Pump
+M1045,Marie Leemans,2026-01-10 17:19,Fitness
+M1053,Stijn Wouters,2026-01-11 07:08,Yoga
+M1003,Anouk Smets,2026-01-11 20:21,Spinning
+M1025,Ines Peeters,2026-01-12 07:11,Zwemmen
+M1044,Lotte Peeters,2026-01-12 08:03,Spinning
+M1056,Vince Hermans,2026-01-12 08:58,Spinning
+M1028,Jana Vos,2026-01-12 10:43,Yoga
+M1061,Wout Hermans,2026-01-12 10:53,Body Pump
+M1045,Marie Leemans,2026-01-12 17:17,CrossTraining
+M1028,Jana Vos,2026-01-12 18:37,Body Pump
+M1057,Vince Leemans,2026-01-14 07:05,Zwemmen
+M1042,Lotte Aerts,2026-01-14 07:20,Body Pump
+M1058,Vince Michiels,2026-01-14 19:20,CrossTraining
+M1001,Anouk Hendrickx,2026-01-14 20:30,Yoga
+M1012,Dries Maes,2026-01-15 08:15,Spinning
+M1042,Lotte Aerts,2026-01-15 10:57,Yoga
+M1050,Sofie Smets,2026-01-15 12:03,Yoga
+M1009,Bart Peeters,2026-01-15 13:14,Zwemmen
+M1016,Ellen Goossens,2026-01-15 17:06,Yoga
+M1028,Jana Vos,2026-01-15 19:17,CrossTraining
+M1048,Nina Dubois,2026-01-15 20:51,Yoga
+M1044,Lotte Peeters,2026-01-16 08:11,Fitness
+M1046,Milan Dubois,2026-01-16 10:47,Spinning
+M1038,Laura Vermeulen,2026-01-16 13:46,Body Pump
+M1010,Bram Aerts,2026-01-16 20:09,Body Pump
+M1011,Dries Hendrickx,2026-01-17 07:26,CrossTraining
+M1038,Laura Vermeulen,2026-01-17 08:36,Fitness
+M1020,Emma Wouters,2026-01-17 12:07,Spinning
+M1020,Emma Wouters,2026-01-17 12:12,Fitness
+M1053,Stijn Wouters,2026-01-17 13:40,Yoga
+M1037,Laura Janssens,2026-01-17 17:02,Spinning
+M1061,Wout Hermans,2026-01-18 10:15,Body Pump
+M1002,Anouk Maes,2026-01-18 12:41,Spinning
+M1015,Ellen Coenen,2026-01-18 13:09,Yoga
+M1009,Bart Peeters,2026-01-18 13:50,Yoga
+M1052,Stijn Vos,2026-01-19 10:38,Zwemmen
+M1045,Marie Leemans,2026-01-19 12:41,CrossTraining
+M1045,Marie Leemans,2026-01-19 17:31,Yoga
+M1050,Sofie Smets,2026-01-19 20:34,CrossTraining
+M1038,Laura Vermeulen,2026-01-20 07:10,Zwemmen
+M1030,Jef Vermeulen,2026-01-20 08:14,Fitness
+M1050,Sofie Smets,2026-01-20 13:24,Fitness
+M1053,Stijn Wouters,2026-01-20 17:14,CrossTraining
+M1060,Wout Dubois,2026-01-20 17:15,Yoga
+M1048,Nina Dubois,2026-01-21 12:21,Zwemmen
+M1024,Glenn Vos,2026-01-21 13:53,Body Pump
+M1039,Lien Goossens,2026-01-21 19:52,CrossTraining
+M1044,Lotte Peeters,2026-01-22 08:20,Spinning
+M1011,Dries Hendrickx,2026-01-22 08:33,CrossTraining
+M1061,Wout Hermans,2026-01-22 08:34,CrossTraining
+M1004,Anouk Vos,2026-01-22 12:10,Yoga
+M1019,Emma Vermeulen,2026-01-22 20:45,Fitness
+M1059,Vince Smets,2026-01-23 10:08,CrossTraining
+M1032,Jonas Michiels,2026-01-23 10:27,Body Pump
+M1038,Laura Vermeulen,2026-01-23 12:10,Yoga
+M1025,Ines Peeters,2026-01-23 12:36,CrossTraining
+M1042,Lotte Aerts,2026-01-23 19:20,Fitness
+M1048,Nina Dubois,2026-01-23 20:19,Yoga
+M1058,Vince Michiels,2026-01-24 07:12,Yoga
+M1026,Ines Willems,2026-01-24 07:29,Body Pump
+M1058,Vince Michiels,2026-01-24 12:01,Spinning
+M1029,Jef Leemans,2026-01-24 12:45,CrossTraining
+M1053,Stijn Wouters,2026-01-24 12:55,Fitness
+M1034,Julie Vos,2026-01-24 13:30,Fitness
+M1024,Glenn Vos,2026-01-24 13:45,Fitness
+M1034,Julie Vos,2026-01-24 19:27,Spinning
+M1002,Anouk Maes,2026-01-24 20:59,Fitness
+M1042,Lotte Aerts,2026-01-25 07:27,Yoga
+M1038,Laura Vermeulen,2026-01-25 08:16,CrossTraining
+M1020,Emma Wouters,2026-01-25 09:53,Body Pump
+M1029,Jef Leemans,2026-01-25 10:09,CrossTraining
+M1045,Marie Leemans,2026-01-25 17:31,Yoga
+M1058,Vince Michiels,2026-01-25 20:54,CrossTraining
+M1027,Jana Michiels,2026-01-26 10:22,Yoga
+M1017,Ellen Hendrickx,2026-01-27 07:30,Spinning
+M1034,Julie Vos,2026-01-27 08:08,Fitness
+M1041,Lisa Willems,2026-01-27 17:06,CrossTraining
+M1029,Jef Leemans,2026-01-27 17:46,Fitness
+M1057,Vince Leemans,2026-01-27 18:27,Spinning
+M1053,Stijn Wouters,2026-01-27 19:33,Spinning
+M1013,Elien Claes,2026-01-28 08:49,Yoga
+M1008,Bart Janssens,2026-01-28 18:55,Fitness
+M1031,Jonas Claes,2026-01-28 21:00,Fitness
+M1051,Stijn Mertens,2026-01-29 10:39,Spinning
+M1037,Laura Janssens,2026-01-29 12:58,Yoga
+M1053,Stijn Wouters,2026-01-29 19:17,Fitness
+M1018,Ellen Wouters,2026-01-29 20:55,Spinning
+M1044,Lotte Peeters,2026-01-31 06:18,Spinning
+M1038,Laura Vermeulen,2026-01-31 07:15,Body Pump
+M1021,Glenn Coenen,2026-01-31 08:34,Zwemmen
+M1027,Jana Michiels,2026-01-31 13:37,Zwemmen
+M1058,Vince Michiels,2026-01-31 18:30,CrossTraining
+M1059,Vince Smets,2026-01-31 18:37,Zwemmen
+M1006,Arne Janssens,2026-01-31 18:46,Spinning
+M1044,Lotte Peeters,2026-02-01 08:37,Spinning
+M1031,Jonas Claes,2026-02-01 22:17,Fitness
+M1038,Laura Vermeulen,2026-02-02 08:37,Fitness
+M1005,Anouk Willems,2026-02-02 17:19,Spinning
+M1026,Ines Willems,2026-02-02 17:27,Fitness
+M1062,Wout Lambrechts,2026-02-02 18:42,Body Pump
+M1026,Ines Willems,2026-02-02 20:58,Zwemmen
+M1031,Jonas Claes,2026-02-02 22:15,Fitness
+M1050,Sofie Smets,2026-02-03 07:44,CrossTraining
+M1052,Stijn Vos,2026-02-03 07:50,Fitness
+M1014,Ellen Aerts,2026-02-03 10:39,Yoga
+M1031,Jonas Claes,2026-02-03 21:17,Fitness
+M1018,Ellen Wouters,2026-02-04 18:56,Zwemmen
+M1052,Stijn Vos,2026-02-04 20:29,Spinning
+M1061,Wout Hermans,2026-02-05 18:17,Zwemmen
+M1050,Sofie Smets,2026-02-05 18:18,CrossTraining
+M1041,Lisa Willems,2026-02-05 19:37,Fitness
+M1031,Jonas Claes,2026-02-05 22:03,Yoga
+M1026,Ines Willems,2026-02-06 07:07,Zwemmen
+M1046,Milan Dubois,2026-02-06 10:28,Body Pump
+M1048,Nina Dubois,2026-02-06 12:59,Spinning
+M1026,Ines Willems,2026-02-06 17:53,Body Pump
+M1013,Elien Claes,2026-02-06 18:02,Spinning
+M1034,Julie Vos,2026-02-06 18:17,Zwemmen
+M1058,Vince Michiels,2026-02-06 18:59,Fitness
+M1011,Dries Hendrickx,2026-02-06 20:10,Zwemmen
+M1001,Anouk Hendrickx,2026-02-07 07:53,Yoga
+M1060,Wout Dubois,2026-02-07 10:22,Body Pump
+M1020,Emma Wouters,2026-02-07 12:43,Yoga
+M1029,Jef Leemans,2026-02-07 17:34,CrossTraining
+M1005,Anouk Willems,2026-02-07 18:16,Zwemmen
+M1039,Lien Goossens,2026-02-08 07:12,Body Pump
+M1029,Jef Leemans,2026-02-08 07:45,Yoga
+M1041,Lisa Willems,2026-02-08 12:06,CrossTraining
+M1050,Sofie Smets,2026-02-08 12:56,Yoga
+M1018,Ellen Wouters,2026-02-08 20:08,Yoga
+M1041,Lisa Willems,2026-02-09 07:56,Yoga
+M1058,Vince Michiels,2026-02-09 12:17,Fitness
+M1026,Ines Willems,2026-02-09 13:23,Zwemmen
+M1009,Bart Peeters,2026-02-09 20:55,Spinning
+M1044,Lotte Peeters,2026-02-10 08:13,Spinning
+M1029,Jef Leemans,2026-02-10 18:11,CrossTraining
+M1042,Lotte Aerts,2026-02-10 18:17,CrossTraining
+M1019,Emma Vermeulen,2026-02-11 10:26,CrossTraining
+M1028,Jana Vos,2026-02-11 13:14,Body Pump
+M1011,Dries Hendrickx,2026-02-12 07:41,Yoga
+M1037,Laura Janssens,2026-02-12 07:44,Fitness
+M1037,Laura Janssens,2026-02-12 10:40,Fitness
+M1001,Anouk Hendrickx,2026-02-12 12:15,Fitness
+M1012,Dries Maes,2026-02-13 08:07,Spinning
+M1004,Anouk Vos,2026-02-13 10:46,CrossTraining
+M1011,Dries Hendrickx,2026-02-13 13:10,Fitness
+M1053,Stijn Wouters,2026-02-14 12:09,Yoga
+M1059,Vince Smets,2026-02-14 17:30,CrossTraining
+M1045,Marie Leemans,2026-02-14 17:59,Fitness
+M1029,Jef Leemans,2026-02-14 19:10,Spinning
+M1044,Lotte Peeters,2026-02-15 06:11,Spinning
+M1042,Lotte Aerts,2026-02-15 07:35,Fitness
+M1030,Jef Vermeulen,2026-02-15 13:43,Body Pump
+M1041,Lisa Willems,2026-02-15 19:03,Spinning
+M1011,Dries Hendrickx,2026-02-15 19:40,CrossTraining
+M1031,Jonas Claes,2026-02-15 22:00,Fitness
+M1021,Glenn Coenen,2026-02-16 10:17,Fitness
+M1011,Dries Hendrickx,2026-02-16 10:41,Fitness
+M1029,Jef Leemans,2026-02-16 10:48,Yoga
+M1038,Laura Vermeulen,2026-02-16 12:36,Fitness
+M1053,Stijn Wouters,2026-02-16 12:37,CrossTraining
+M1029,Jef Leemans,2026-02-16 12:44,Zwemmen
+M1010,Bram Aerts,2026-02-16 12:47,Spinning
+M1010,Bram Aerts,2026-02-16 18:42,CrossTraining
+M1044,Lotte Peeters,2026-02-17 07:40,Fitness
+M1011,Dries Hendrickx,2026-02-17 10:34,Yoga
+M1013,Elien Claes,2026-02-17 13:34,Zwemmen
+M1002,Anouk Maes,2026-02-17 19:41,Yoga
+M1044,Lotte Peeters,2026-02-18 08:56,Spinning
+M1007,Bart Goossens,2026-02-18 10:21,Spinning
+M1002,Anouk Maes,2026-02-18 12:14,Fitness
+M1037,Laura Janssens,2026-02-18 13:49,Yoga
+M1058,Vince Michiels,2026-02-18 19:59,Yoga
+M1003,Anouk Smets,2026-02-18 20:36,Yoga
+M1033,Julie Vermeulen,2026-02-18 20:59,Fitness
+M1038,Laura Vermeulen,2026-02-19 07:35,CrossTraining
+M1059,Vince Smets,2026-02-19 08:50,Yoga
+M1059,Vince Smets,2026-02-19 17:09,CrossTraining
+M1027,Jana Michiels,2026-02-19 18:33,Yoga
+M1026,Ines Willems,2026-02-19 19:44,CrossTraining
+M1031,Jonas Claes,2026-02-19 21:23,Body Pump
+M1050,Sofie Smets,2026-02-20 10:40,CrossTraining
+M1046,Milan Dubois,2026-02-20 17:51,Yoga
+M1012,Dries Maes,2026-02-20 18:15,Yoga
+M1048,Nina Dubois,2026-02-20 18:19,Yoga
+M1044,Lotte Peeters,2026-02-21 06:02,Spinning
+M1020,Emma Wouters,2026-02-21 10:03,Spinning
+M1029,Jef Leemans,2026-02-21 13:44,Zwemmen
+M1055,Vince Dubois,2026-02-21 17:23,CrossTraining
+M1037,Laura Janssens,2026-02-21 18:11,Fitness
+M1046,Milan Dubois,2026-02-22 10:44,Spinning
+M1015,Ellen Coenen,2026-02-22 12:19,Fitness
+M1013,Elien Claes,2026-02-22 12:23,Fitness
+M1044,Lotte Peeters,2026-02-23 06:16,Body Pump
+M1028,Jana Vos,2026-02-23 13:12,Zwemmen
+M1019,Emma Vermeulen,2026-02-23 13:25,Spinning
+M1003,Anouk Smets,2026-02-24 07:48,Yoga
+M1035,Julie Willems,2026-02-24 18:10,Body Pump
+M1011,Dries Hendrickx,2026-02-24 18:25,Fitness
+M1031,Jonas Claes,2026-02-24 22:12,Zwemmen
+M1050,Sofie Smets,2026-02-25 13:22,Yoga
+M1013,Elien Claes,2026-02-25 17:10,Fitness
+M1023,Glenn Lambrechts,2026-02-25 18:04,Fitness
+M1013,Elien Claes,2026-02-25 18:14,Fitness
+M1057,Vince Leemans,2026-02-25 19:34,CrossTraining
+M1042,Lotte Aerts,2026-02-25 20:56,Yoga
+M1031,Jonas Claes,2026-02-25 21:29,Body Pump
+M1038,Laura Vermeulen,2026-02-26 08:54,Spinning
+M1013,Elien Claes,2026-02-26 12:00,Spinning
+M1057,Vince Leemans,2026-02-27 08:40,Fitness
+M1026,Ines Willems,2026-02-27 12:51,Spinning
+M1038,Laura Vermeulen,2026-02-27 18:32,CrossTraining
+M1029,Jef Leemans,2026-02-28 10:09,CrossTraining
+M1024,Glenn Vos,2026-02-28 10:11,Spinning
+M1037,Laura Janssens,2026-02-28 10:53,Fitness
+M1050,Sofie Smets,2026-02-28 13:26,Body Pump
+M1038,Laura Vermeulen,2026-02-28 17:44,Spinning
+M1044,Lotte Peeters,2026-03-01 06:13,Spinning
+M1062,Wout Lambrechts,2026-03-01 08:21,Zwemmen
+M1010,Bram Aerts,2026-03-01 08:22,Body Pump
+M1050,Sofie Smets,2026-03-01 08:29,Spinning
+M1045,Marie Leemans,2026-03-01 13:57,Zwemmen
+M1038,Laura Vermeulen,2026-03-01 18:35,Yoga
+M1038,Laura Vermeulen,2026-03-01 20:27,Zwemmen
+M1044,Lotte Peeters,2026-03-02 07:41,Spinning
+M1023,Glenn Lambrechts,2026-03-02 08:17,Zwemmen
+M1038,Laura Vermeulen,2026-03-02 08:49,Fitness
+M1044,Lotte Peeters,2026-03-02 08:51,Spinning
+M1017,Ellen Hendrickx,2026-03-02 12:27,Spinning
+M1029,Jef Leemans,2026-03-02 17:36,Spinning
+M1054,Tibo Smets,2026-03-02 18:34,Spinning
+M1042,Lotte Aerts,2026-03-02 19:15,Body Pump
+M1050,Sofie Smets,2026-03-03 17:03,Body Pump
+M1014,Ellen Aerts,2026-03-03 18:16,Zwemmen
+M1033,Julie Vermeulen,2026-03-03 20:52,Spinning
+M1012,Dries Maes,2026-03-04 08:14,Yoga
+M1043,Lotte Claes,2026-03-04 10:20,Fitness
+M1029,Jef Leemans,2026-03-04 13:53,Spinning
+M1019,Emma Vermeulen,2026-03-04 17:35,Fitness
+M1001,Anouk Hendrickx,2026-03-04 19:29,Zwemmen
+M1053,Stijn Wouters,2026-03-04 19:40,Fitness
+M1044,Lotte Peeters,2026-03-05 07:02,CrossTraining
+M1050,Sofie Smets,2026-03-05 07:04,Body Pump
+M1044,Lotte Peeters,2026-03-05 07:04,Spinning
+M1045,Marie Leemans,2026-03-05 08:13,Fitness
+M1044,Lotte Peeters,2026-03-05 08:58,Body Pump
+M1052,Stijn Vos,2026-03-05 17:56,Zwemmen
+M1038,Laura Vermeulen,2026-03-05 19:10,Spinning
+M1031,Jonas Claes,2026-03-05 21:14,Fitness
+M1044,Lotte Peeters,2026-03-06 08:40,Spinning
+M1038,Laura Vermeulen,2026-03-06 13:37,CrossTraining
+M1009,Bart Peeters,2026-03-06 20:13,Yoga
+M1003,Anouk Smets,2026-03-06 20:22,Zwemmen
+M1036,Laura Goossens,2026-03-07 10:10,Body Pump
+M1020,Emma Wouters,2026-03-07 10:29,Yoga
+M1025,Ines Peeters,2026-03-07 10:54,Fitness
+M1026,Ines Willems,2026-03-07 17:09,Zwemmen
+M1039,Lien Goossens,2026-03-07 17:52,CrossTraining
+M1038,Laura Vermeulen,2026-03-07 18:22,Body Pump
+M1034,Julie Vos,2026-03-07 18:53,Fitness
+M1060,Wout Dubois,2026-03-07 20:32,Yoga
+M1050,Sofie Smets,2026-03-07 20:54,Yoga
+M1056,Vince Hermans,2026-03-08 19:31,Body Pump
+M1050,Sofie Smets,2026-03-08 20:22,Yoga
+M1011,Dries Hendrickx,2026-03-08 20:49,Spinning
+M1061,Wout Hermans,2026-03-09 12:04,Zwemmen
+M1050,Sofie Smets,2026-03-09 12:09,Body Pump
+M1041,Lisa Willems,2026-03-09 12:40,Body Pump
+M1018,Ellen Wouters,2026-03-09 12:44,Zwemmen
+M1055,Vince Dubois,2026-03-09 13:21,Body Pump
+M1029,Jef Leemans,2026-03-09 18:17,Yoga
+M1044,Lotte Peeters,2026-03-10 06:43,CrossTraining
+M1011,Dries Hendrickx,2026-03-10 07:06,CrossTraining
+M1021,Glenn Coenen,2026-03-10 08:44,Zwemmen
+M1037,Laura Janssens,2026-03-10 12:08,Fitness
+M1023,Glenn Lambrechts,2026-03-10 12:32,CrossTraining
+M1021,Glenn Coenen,2026-03-10 13:09,Body Pump
+M1038,Laura Vermeulen,2026-03-10 13:36,Fitness
+M1004,Anouk Vos,2026-03-10 18:12,Body Pump
+M1035,Julie Willems,2026-03-10 18:44,Spinning
+M1019,Emma Vermeulen,2026-03-11 08:58,Yoga
+M1030,Jef Vermeulen,2026-03-11 10:21,Fitness
+M1041,Lisa Willems,2026-03-11 12:30,CrossTraining
+M1021,Glenn Coenen,2026-03-11 18:10,Zwemmen
+M1001,Anouk Hendrickx,2026-03-11 20:14,CrossTraining
+M1004,Anouk Vos,2026-03-12 08:57,Fitness
+M1002,Anouk Maes,2026-03-12 10:42,Spinning
+M1023,Glenn Lambrechts,2026-03-12 13:52,Fitness
+M1031,Jonas Claes,2026-03-12 20:18,Yoga
+M1029,Jef Leemans,2026-03-13 07:04,Zwemmen
+M1011,Dries Hendrickx,2026-03-13 07:52,CrossTraining
+M1047,Niels Lambrechts,2026-03-13 10:55,Zwemmen
+M1041,Lisa Willems,2026-03-13 19:31,Yoga
+M1038,Laura Vermeulen,2026-03-13 20:21,Fitness
+M1041,Lisa Willems,2026-03-14 08:58,CrossTraining
+M1013,Elien Claes,2026-03-14 13:16,CrossTraining
+M1031,Jonas Claes,2026-03-14 20:25,Fitness
+M1031,Jonas Claes,2026-03-14 20:34,Spinning
+M1050,Sofie Smets,2026-03-15 08:02,Spinning
+M1052,Stijn Vos,2026-03-15 10:46,Fitness
+M1009,Bart Peeters,2026-03-15 10:51,Body Pump
+M1020,Emma Wouters,2026-03-15 11:38,Yoga
+M1058,Vince Michiels,2026-03-15 12:37,CrossTraining
+M1047,Niels Lambrechts,2026-03-15 12:40,Body Pump
+M1020,Emma Wouters,2026-03-15 12:52,Yoga
+M1021,Glenn Coenen,2026-03-15 17:55,Spinning
+M1059,Vince Smets,2026-03-15 17:56,Fitness
+M1006,Arne Janssens,2026-03-15 20:49,Fitness
+M1038,Laura Vermeulen,2026-03-16 07:03,Fitness
+M1005,Anouk Willems,2026-03-16 10:01,Fitness
+M1028,Jana Vos,2026-03-16 13:44,CrossTraining
+M1029,Jef Leemans,2026-03-16 17:15,Zwemmen
+M1009,Bart Peeters,2026-03-16 20:02,CrossTraining
+M1029,Jef Leemans,2026-03-16 20:53,CrossTraining
+M1028,Jana Vos,2026-03-17 07:11,Zwemmen
+M1042,Lotte Aerts,2026-03-17 13:36,Fitness
+M1021,Glenn Coenen,2026-03-17 17:37,CrossTraining
+M1031,Jonas Claes,2026-03-17 21:36,Fitness
+M1050,Sofie Smets,2026-03-18 17:50,Zwemmen
+M1019,Emma Vermeulen,2026-03-18 19:30,Fitness
+M1050,Sofie Smets,2026-03-20 07:06,Spinning
+M1060,Wout Dubois,2026-03-20 07:25,Spinning
+M1038,Laura Vermeulen,2026-03-20 08:00,Zwemmen
+M1050,Sofie Smets,2026-03-20 18:41,Body Pump
+M1062,Wout Lambrechts,2026-03-20 18:43,Body Pump
+M1040,Lisa Dubois,2026-03-20 20:41,Fitness
+M1021,Glenn Coenen,2026-03-21 07:47,Yoga
+M1038,Laura Vermeulen,2026-03-21 07:58,Spinning
+M1037,Laura Janssens,2026-03-21 08:25,Zwemmen
+M1051,Stijn Mertens,2026-03-22 17:35,Spinning
+M1029,Jef Leemans,2026-03-22 19:29,Spinning
+M1050,Sofie Smets,2026-03-23 07:31,CrossTraining
+M1044,Lotte Peeters,2026-03-23 07:34,Spinning
+M1026,Ines Willems,2026-03-23 08:18,Fitness
+M1038,Laura Vermeulen,2026-03-23 08:56,Yoga
+M1010,Bram Aerts,2026-03-23 20:55,CrossTraining
+M1041,Lisa Willems,2026-03-24 08:17,Yoga
+M1003,Anouk Smets,2026-03-24 13:16,Fitness
+M1031,Jonas Claes,2026-03-24 20:44,Fitness
+M1047,Niels Lambrechts,2026-03-24 20:57,Spinning
+M1003,Anouk Smets,2026-03-25 08:07,Fitness
+M1044,Lotte Peeters,2026-03-25 08:46,Spinning
+M1056,Vince Hermans,2026-03-25 17:27,Body Pump
+M1031,Jonas Claes,2026-03-25 20:00,Fitness
+M1054,Tibo Smets,2026-03-26 17:22,Spinning
+M1029,Jef Leemans,2026-03-26 20:05,CrossTraining
+M1011,Dries Hendrickx,2026-03-26 20:12,Zwemmen
+M1044,Lotte Peeters,2026-03-27 08:14,Spinning
+M1034,Julie Vos,2026-03-27 08:36,CrossTraining
+M1052,Stijn Vos,2026-03-27 08:52,Fitness
+M1044,Lotte Peeters,2026-03-28 08:08,Spinning
+M1009,Bart Peeters,2026-03-28 10:44,Fitness
+M1050,Sofie Smets,2026-03-28 12:36,Spinning
+M1022,Glenn Hendrickx,2026-03-28 13:14,Spinning
+M1041,Lisa Willems,2026-03-28 13:39,Fitness
+M1059,Vince Smets,2026-03-28 19:30,Spinning
+M1011,Dries Hendrickx,2026-03-28 20:17,Yoga
+M1052,Stijn Vos,2026-03-29 07:54,Spinning
+M1050,Sofie Smets,2026-03-29 08:42,Yoga
+M1025,Ines Peeters,2026-03-29 10:02,Zwemmen
+M1041,Lisa Willems,2026-03-29 10:49,Zwemmen
+M1020,Emma Wouters,2026-03-29 12:39,Yoga
+M1007,Bart Goossens,2026-03-29 13:05,Zwemmen
+M1026,Ines Willems,2026-03-29 17:24,Yoga
+M1045,Marie Leemans,2026-03-29 20:44,Zwemmen
+M1037,Laura Janssens,2026-03-30 07:44,Yoga
+M1058,Vince Michiels,2026-03-30 08:24,Spinning
+M1019,Emma Vermeulen,2026-03-30 10:13,Zwemmen
+M1029,Jef Leemans,2026-03-30 19:17,Yoga
+M1045,Marie Leemans,2026-03-30 19:58,Fitness
+M1046,Milan Dubois,2026-03-31 08:32,Yoga
+M1062,Wout Lambrechts,2026-03-31 10:23,Spinning
+M1047,Niels Lambrechts,2026-03-31 10:32,Spinning
+M1045,Marie Leemans,2026-03-31 12:01,Yoga
+M1011,Dries Hendrickx,2026-03-31 19:35,Fitness
+M1011,Dries Hendrickx,2026-03-31 19:37,Fitness
+M1012,Dries Maes,2026-03-31 19:39,CrossTraining
+M1013,Elien Claes,2026-04-01 07:45,Yoga
+M1006,Arne Janssens,2026-04-01 12:51,CrossTraining
+M1009,Bart Peeters,2026-04-02 10:17,Zwemmen
+M1061,Wout Hermans,2026-04-02 12:46,Zwemmen
+M1019,Emma Vermeulen,2026-04-02 12:58,Fitness
+M1053,Stijn Wouters,2026-04-02 17:22,Yoga
+M1026,Ines Willems,2026-04-03 07:31,Yoga
+M1041,Lisa Willems,2026-04-03 10:56,CrossTraining
+M1002,Anouk Maes,2026-04-04 07:22,Spinning
+M1020,Emma Wouters,2026-04-04 09:28,Yoga
+M1059,Vince Smets,2026-04-04 17:36,Fitness
+M1003,Anouk Smets,2026-04-04 20:01,Body Pump
+M1033,Julie Vermeulen,2026-04-05 07:20,Yoga
+M1044,Lotte Peeters,2026-04-05 07:20,Spinning
+M1003,Anouk Smets,2026-04-05 08:32,Yoga
+M1053,Stijn Wouters,2026-04-05 19:32,Body Pump
+M1031,Jonas Claes,2026-04-05 20:14,Fitness
+M1008,Bart Janssens,2026-04-05 20:46,Zwemmen
+M1044,Lotte Peeters,2026-04-06 06:41,Spinning
+M1019,Emma Vermeulen,2026-04-06 07:15,Zwemmen
+M1009,Bart Peeters,2026-04-06 10:26,Body Pump
+M1037,Laura Janssens,2026-04-06 13:30,Zwemmen
+M1002,Anouk Maes,2026-04-06 17:11,Yoga
+M1034,Julie Vos,2026-04-06 19:38,CrossTraining
+M1034,Julie Vos,2026-04-06 19:43,Spinning
+M1058,Vince Michiels,2026-04-06 19:49,Spinning
+M1026,Ines Willems,2026-04-07 08:11,Zwemmen
+M1014,Ellen Aerts,2026-04-07 10:23,CrossTraining
+M1032,Jonas Michiels,2026-04-07 13:56,Spinning
+M1053,Stijn Wouters,2026-04-08 07:35,Body Pump
+M1012,Dries Maes,2026-04-08 17:01,Zwemmen
+M1032,Jonas Michiels,2026-04-08 18:20,Body Pump
+M1011,Dries Hendrickx,2026-04-08 19:03,Yoga
+M1052,Stijn Vos,2026-04-08 19:29,Zwemmen
+M1021,Glenn Coenen,2026-04-08 20:22,CrossTraining
+M1012,Dries Maes,2026-04-08 20:55,CrossTraining
+M1037,Laura Janssens,2026-04-09 17:24,Zwemmen
+M1013,Elien Claes,2026-04-09 19:24,Fitness
+M1023,Glenn Lambrechts,2026-04-10 07:09,Spinning
+M1044,Lotte Peeters,2026-04-10 08:52,Spinning
+M1053,Stijn Wouters,2026-04-10 13:04,CrossTraining
+M1018,Ellen Wouters,2026-04-10 13:11,Fitness
+M1059,Vince Smets,2026-04-10 17:05,CrossTraining
+M1049,Robbe Wouters,2026-04-10 17:15,Fitness
+M1052,Stijn Vos,2026-04-10 17:42,Fitness
+M1000,Amber Aerts,2026-04-10 18:09,CrossTraining
+M1053,Stijn Wouters,2026-04-10 19:23,Yoga
+M1030,Jef Vermeulen,2026-04-10 20:14,Spinning
+M1014,Ellen Aerts,2026-04-10 20:16,Body Pump
+M1021,Glenn Coenen,2026-04-11 13:35,Body Pump
+M1029,Jef Leemans,2026-04-11 17:36,Fitness
+M1019,Emma Vermeulen,2026-04-11 19:03,Spinning
+M1031,Jonas Claes,2026-04-11 22:16,Fitness
+M1018,Ellen Wouters,2026-04-12 10:31,Spinning
+M1037,Laura Janssens,2026-04-12 12:28,CrossTraining
+M1056,Vince Hermans,2026-04-12 17:06,CrossTraining
+M1008,Bart Janssens,2026-04-12 17:17,Zwemmen
+M1026,Ines Willems,2026-04-12 19:32,Body Pump
+M1010,Bram Aerts,2026-04-13 10:15,Spinning
+M1050,Sofie Smets,2026-04-14 10:16,Spinning
+M1022,Glenn Hendrickx,2026-04-14 17:07,Fitness
+M1038,Laura Vermeulen,2026-04-14 20:06,Fitness
+M1016,Ellen Goossens,2026-04-14 20:16,Zwemmen
+M1044,Lotte Peeters,2026-04-15 08:19,Spinning
+M1051,Stijn Mertens,2026-04-15 12:28,Yoga
+M1022,Glenn Hendrickx,2026-04-15 13:14,Spinning
+M1010,Bram Aerts,2026-04-15 18:12,CrossTraining
+M1058,Vince Michiels,2026-04-15 19:02,Body Pump
+M1044,Lotte Peeters,2026-04-16 08:40,Spinning
+M1050,Sofie Smets,2026-04-16 12:00,Zwemmen
+M1013,Elien Claes,2026-04-16 17:10,Body Pump
+M1053,Stijn Wouters,2026-04-16 19:54,Yoga
+M1029,Jef Leemans,2026-04-17 07:50,Yoga
+M1026,Ines Willems,2026-04-17 08:27,Body Pump
+M1041,Lisa Willems,2026-04-17 13:37,CrossTraining
+M1034,Julie Vos,2026-04-17 18:28,Body Pump
+M1013,Elien Claes,2026-04-17 19:10,Yoga
+M1058,Vince Michiels,2026-04-18 12:05,Spinning
+M1009,Bart Peeters,2026-04-18 18:32,Zwemmen
+M1033,Julie Vermeulen,2026-04-19 08:30,Zwemmen
+M1029,Jef Leemans,2026-04-19 17:55,Fitness
+M1041,Lisa Willems,2026-04-19 19:56,Spinning
+M1057,Vince Leemans,2026-04-20 07:23,CrossTraining
+M1009,Bart Peeters,2026-04-20 07:29,Spinning
+M1038,Laura Vermeulen,2026-04-20 10:53,Yoga
+M1003,Anouk Smets,2026-04-20 13:36,Yoga
+M1029,Jef Leemans,2026-04-20 20:12,Spinning
+M1044,Lotte Peeters,2026-04-21 07:54,Spinning
+M1026,Ines Willems,2026-04-21 10:04,Spinning
+M1041,Lisa Willems,2026-04-21 13:54,Spinning
+M1051,Stijn Mertens,2026-04-21 13:56,Zwemmen
+M1028,Jana Vos,2026-04-21 17:31,Yoga
+M1050,Sofie Smets,2026-04-21 18:58,Spinning
+M1034,Julie Vos,2026-04-21 19:56,Yoga
+M1039,Lien Goossens,2026-04-21 20:06,Yoga
+M1018,Ellen Wouters,2026-04-21 20:47,Zwemmen
+M1024,Glenn Vos,2026-04-21 20:56,Body Pump
+M1013,Elien Claes,2026-04-22 07:04,Spinning
+M1026,Ines Willems,2026-04-22 08:54,CrossTraining
+M1044,Lotte Peeters,2026-04-22 08:56,Spinning
+M1032,Jonas Michiels,2026-04-22 12:29,Yoga
+M1026,Ines Willems,2026-04-22 13:20,Spinning
+M1041,Lisa Willems,2026-04-22 17:45,Zwemmen
+M1011,Dries Hendrickx,2026-04-22 18:46,Fitness
+M1053,Stijn Wouters,2026-04-22 18:54,Spinning
+M1011,Dries Hendrickx,2026-04-22 20:07,CrossTraining
+M1018,Ellen Wouters,2026-04-23 07:23,CrossTraining
+M1007,Bart Goossens,2026-04-23 08:42,Yoga
+M1050,Sofie Smets,2026-04-23 12:06,Fitness
+M1013,Elien Claes,2026-04-23 12:21,Yoga
+M1046,Milan Dubois,2026-04-23 13:19,Spinning
+M1039,Lien Goossens,2026-04-23 17:09,Zwemmen
+M1006,Arne Janssens,2026-04-23 17:48,Yoga
+M1031,Jonas Claes,2026-04-23 22:44,Fitness
+M1004,Anouk Vos,2026-04-24 20:55,Spinning
+M1020,Emma Wouters,2026-04-25 09:42,Yoga
+M1055,Vince Dubois,2026-04-25 10:09,Body Pump
+M1021,Glenn Coenen,2026-04-25 18:25,Spinning
+M1050,Sofie Smets,2026-04-25 19:42,CrossTraining
+M1021,Glenn Coenen,2026-04-25 19:44,Fitness
+M1044,Lotte Peeters,2026-04-26 08:13,Spinning
+M1020,Emma Wouters,2026-04-26 09:02,CrossTraining
+M1006,Arne Janssens,2026-04-26 10:20,CrossTraining
+M1050,Sofie Smets,2026-04-26 12:23,Yoga
+M1015,Ellen Coenen,2026-04-26 13:30,Body Pump
+M1018,Ellen Wouters,2026-04-26 13:39,CrossTraining
+M1012,Dries Maes,2026-04-26 17:10,Fitness
+M1045,Marie Leemans,2026-04-26 17:39,Spinning
+M1029,Jef Leemans,2026-04-26 18:40,Zwemmen
+M1025,Ines Peeters,2026-04-27 12:32,CrossTraining
+M1024,Glenn Vos,2026-04-27 18:46,Fitness
+M1021,Glenn Coenen,2026-04-28 17:06,CrossTraining
+M1012,Dries Maes,2026-04-28 18:08,Zwemmen
+M1044,Lotte Peeters,2026-04-29 06:07,Spinning
+M1036,Laura Goossens,2026-04-29 17:05,Zwemmen
+M1038,Laura Vermeulen,2026-04-29 18:21,CrossTraining
+M1008,Bart Janssens,2026-04-29 19:42,Body Pump
+M1038,Laura Vermeulen,2026-04-30 10:35,Spinning
+M1059,Vince Smets,2026-04-30 12:34,Body Pump
+M1021,Glenn Coenen,2026-04-30 12:47,Body Pump
+M1062,Wout Lambrechts,2026-04-30 13:09,Yoga
+M1050,Sofie Smets,2026-04-30 13:58,Yoga
+M1044,Lotte Peeters,2026-05-01 06:07,Spinning
+M1003,Anouk Smets,2026-05-01 07:19,Fitness
+M1034,Julie Vos,2026-05-01 19:21,Fitness
+M1059,Vince Smets,2026-05-01 20:48,Spinning
+M1029,Jef Leemans,2026-05-01 20:51,Yoga
+M1011,Dries Hendrickx,2026-05-02 08:24,Spinning
+M1020,Emma Wouters,2026-05-02 11:37,Body Pump
+M1040,Lisa Dubois,2026-05-02 13:53,Yoga
+M1059,Vince Smets,2026-05-02 17:52,Spinning
+M1050,Sofie Smets,2026-05-02 19:00,Yoga
+M1011,Dries Hendrickx,2026-05-02 19:52,Fitness
+M1031,Jonas Claes,2026-05-02 20:39,Fitness
+M1044,Lotte Peeters,2026-05-03 07:22,Spinning
+M1044,Lotte Peeters,2026-05-03 07:38,Spinning
+M1020,Emma Wouters,2026-05-03 11:44,CrossTraining
+M1018,Ellen Wouters,2026-05-03 17:35,Fitness
+M1041,Lisa Willems,2026-05-03 18:36,Body Pump
+M1019,Emma Vermeulen,2026-05-04 07:03,Yoga
+M1059,Vince Smets,2026-05-04 08:49,Zwemmen
+M1042,Lotte Aerts,2026-05-04 13:36,Spinning
+M1011,Dries Hendrickx,2026-05-04 17:45,CrossTraining
+M1039,Lien Goossens,2026-05-05 10:07,Body Pump
+M1038,Laura Vermeulen,2026-05-05 17:28,Body Pump
+M1011,Dries Hendrickx,2026-05-05 19:48,Spinning
+M1038,Laura Vermeulen,2026-05-06 08:50,Spinning
+M1038,Laura Vermeulen,2026-05-06 10:30,Fitness
+M1011,Dries Hendrickx,2026-05-06 12:03,Yoga
+M1044,Lotte Peeters,2026-05-07 06:01,Body Pump
+M1059,Vince Smets,2026-05-07 07:35,Spinning
+M1039,Lien Goossens,2026-05-07 07:59,Spinning
+M1028,Jana Vos,2026-05-07 08:29,Zwemmen
+M1038,Laura Vermeulen,2026-05-07 08:50,Spinning
+M1018,Ellen Wouters,2026-05-07 17:51,Zwemmen
+M1029,Jef Leemans,2026-05-07 19:23,Spinning
+M1031,Jonas Claes,2026-05-07 21:11,Fitness
+M1005,Anouk Willems,2026-05-08 10:06,Yoga
+M1058,Vince Michiels,2026-05-08 10:21,CrossTraining
+M1050,Sofie Smets,2026-05-08 12:45,Body Pump
+M1048,Nina Dubois,2026-05-09 12:13,Zwemmen
+M1050,Sofie Smets,2026-05-09 20:39,Spinning
+M1044,Lotte Peeters,2026-05-10 06:51,Spinning
+M1020,Emma Wouters,2026-05-10 09:10,Zwemmen
+M1050,Sofie Smets,2026-05-10 18:21,Body Pump
+M1024,Glenn Vos,2026-05-12 10:48,CrossTraining
+M1009,Bart Peeters,2026-05-12 20:33,CrossTraining
+M1043,Lotte Claes,2026-05-13 07:11,CrossTraining
+M1026,Ines Willems,2026-05-13 07:35,Body Pump
+M1026,Ines Willems,2026-05-13 17:00,Fitness
+M1015,Ellen Coenen,2026-05-13 18:04,CrossTraining
+M1046,Milan Dubois,2026-05-13 20:44,Body Pump
+M1042,Lotte Aerts,2026-05-14 10:38,Spinning
+M1045,Marie Leemans,2026-05-14 12:54,Body Pump
+M1026,Ines Willems,2026-05-14 13:11,CrossTraining
+M1061,Wout Hermans,2026-05-14 19:11,CrossTraining
+M1026,Ines Willems,2026-05-15 13:24,Fitness
+M1029,Jef Leemans,2026-05-15 13:31,Yoga
+M1003,Anouk Smets,2026-05-16 08:27,Spinning
+M1045,Marie Leemans,2026-05-16 10:46,CrossTraining
+M1013,Elien Claes,2026-05-16 17:27,Zwemmen
+M1004,Anouk Vos,2026-05-16 17:40,Zwemmen
+M1044,Lotte Peeters,2026-05-17 07:30,Spinning
+M1048,Nina Dubois,2026-05-17 08:39,Yoga
+M1018,Ellen Wouters,2026-05-17 18:00,Spinning
+M1051,Stijn Mertens,2026-05-17 18:19,Spinning
+M1000,Amber Aerts,2026-05-17 19:23,Fitness
+M1028,Jana Vos,2026-05-17 20:02,Body Pump
+M1038,Laura Vermeulen,2026-05-18 07:40,Zwemmen
+M1044,Lotte Peeters,2026-05-18 08:30,Spinning
+M1006,Arne Janssens,2026-05-18 13:36,CrossTraining
+M1011,Dries Hendrickx,2026-05-18 13:47,Yoga
+M1001,Anouk Hendrickx,2026-05-18 17:09,Fitness
+M1028,Jana Vos,2026-05-18 19:19,Yoga
+M1026,Ines Willems,2026-05-18 20:20,Fitness
+M1028,Jana Vos,2026-05-18 20:21,Spinning
+M1044,Lotte Peeters,2026-05-19 06:12,Fitness
+M1045,Marie Leemans,2026-05-19 07:45,Body Pump
+M1026,Ines Willems,2026-05-19 12:10,Body Pump
+M1036,Laura Goossens,2026-05-19 12:18,Spinning
+M1045,Marie Leemans,2026-05-19 12:51,Zwemmen
+M1039,Lien Goossens,2026-05-19 13:51,Fitness
+M1043,Lotte Claes,2026-05-19 18:34,CrossTraining
+M1038,Laura Vermeulen,2026-05-19 18:42,Spinning
+M1045,Marie Leemans,2026-05-19 19:25,Body Pump
+M1059,Vince Smets,2026-05-20 07:30,Spinning
+M1045,Marie Leemans,2026-05-20 08:23,CrossTraining
+M1044,Lotte Peeters,2026-05-20 08:46,Spinning
+M1059,Vince Smets,2026-05-20 08:55,Fitness
+M1046,Milan Dubois,2026-05-20 12:10,Body Pump
+M1026,Ines Willems,2026-05-20 19:05,Yoga
+M1012,Dries Maes,2026-05-21 19:49,CrossTraining
+M1003,Anouk Smets,2026-05-22 08:18,Yoga
+M1046,Milan Dubois,2026-05-22 13:27,Yoga
+M1018,Ellen Wouters,2026-05-22 19:21,Body Pump
+M1032,Jonas Michiels,2026-05-23 08:21,Yoga
+M1011,Dries Hendrickx,2026-05-23 12:00,Yoga
+M1038,Laura Vermeulen,2026-05-23 17:09,Zwemmen
+M1050,Sofie Smets,2026-05-24 08:21,Zwemmen
+M1020,Emma Wouters,2026-05-24 11:28,Yoga
+M1050,Sofie Smets,2026-05-24 12:12,Spinning
+M1043,Lotte Claes,2026-05-25 10:43,Fitness
+M1042,Lotte Aerts,2026-05-25 13:18,Body Pump
+M1058,Vince Michiels,2026-05-25 17:21,Fitness
+M1058,Vince Michiels,2026-05-25 17:31,CrossTraining
+M1061,Wout Hermans,2026-05-26 07:24,Fitness
+M1018,Ellen Wouters,2026-05-26 10:36,Yoga
+M1038,Laura Vermeulen,2026-05-26 17:22,Zwemmen
+M1056,Vince Hermans,2026-05-26 17:44,CrossTraining
+M1025,Ines Peeters,2026-05-26 18:23,CrossTraining
+M1026,Ines Willems,2026-05-26 20:07,Fitness
+M1058,Vince Michiels,2026-05-27 07:30,Yoga
+M1053,Stijn Wouters,2026-05-27 08:20,Fitness
+M1028,Jana Vos,2026-05-27 10:26,Body Pump
+M1026,Ines Willems,2026-05-27 18:02,Zwemmen
+M1024,Glenn Vos,2026-05-27 18:33,Body Pump
+M1018,Ellen Wouters,2026-05-27 18:52,CrossTraining
+M1025,Ines Peeters,2026-05-27 18:53,Zwemmen
+M1013,Elien Claes,2026-05-27 18:59,Yoga
+M1047,Niels Lambrechts,2026-05-27 20:03,CrossTraining
+M1012,Dries Maes,2026-05-27 20:22,Yoga
+M1061,Wout Hermans,2026-05-28 07:27,Fitness
+M1013,Elien Claes,2026-05-28 08:50,Spinning
+M1035,Julie Willems,2026-05-28 10:07,Body Pump
+M1002,Anouk Maes,2026-05-28 19:11,Yoga
+M1018,Ellen Wouters,2026-05-29 08:40,Fitness
+M1058,Vince Michiels,2026-05-29 12:47,CrossTraining
+M1026,Ines Willems,2026-05-29 13:28,Body Pump
+M1039,Lien Goossens,2026-05-29 17:17,Zwemmen
+M1013,Elien Claes,2026-05-29 18:47,Yoga
+M1040,Lisa Dubois,2026-05-29 18:52,Spinning
+M1020,Emma Wouters,2026-05-30 09:59,Yoga
+M1016,Ellen Goossens,2026-05-30 18:05,Spinning
+M1052,Stijn Vos,2026-05-30 18:33,Body Pump
+M1038,Laura Vermeulen,2026-05-31 10:18,Yoga
+M1053,Stijn Wouters,2026-05-31 12:08,CrossTraining
+M1011,Dries Hendrickx,2026-05-31 12:55,Zwemmen
+M1038,Laura Vermeulen,2026-05-31 18:33,Yoga
+M1054,Tibo Smets,2026-05-31 19:43,Fitness
+M1056,Vince Hermans,2026-05-31 19:44,Spinning
+M1011,Dries Hendrickx,2026-06-01 07:05,Zwemmen
+M1013,Elien Claes,2026-06-01 07:56,Fitness
+M1053,Stijn Wouters,2026-06-01 10:19,Fitness
+M1004,Anouk Vos,2026-06-01 20:18,Yoga
+M1034,Julie Vos,2026-06-02 07:09,Yoga
+M1021,Glenn Coenen,2026-06-02 08:20,Fitness
+M1012,Dries Maes,2026-06-02 13:28,Body Pump
+M1012,Dries Maes,2026-06-02 18:14,Body Pump
+M1003,Anouk Smets,2026-06-02 18:20,Zwemmen
+M1008,Bart Janssens,2026-06-02 19:39,Fitness
+M1044,Lotte Peeters,2026-06-03 08:33,Spinning
+M1061,Wout Hermans,2026-06-03 10:05,Spinning
+M1027,Jana Michiels,2026-06-03 10:14,CrossTraining
+M1042,Lotte Aerts,2026-06-03 17:49,Fitness
+M1050,Sofie Smets,2026-06-03 19:30,Body Pump
+M1054,Tibo Smets,2026-06-03 20:40,Body Pump
+M1005,Anouk Willems,2026-06-04 08:22,CrossTraining
+M1018,Ellen Wouters,2026-06-04 10:19,CrossTraining
+M1038,Laura Vermeulen,2026-06-04 17:53,Zwemmen
+M1061,Wout Hermans,2026-06-05 08:45,Body Pump
+M1011,Dries Hendrickx,2026-06-05 10:19,Body Pump
+M1050,Sofie Smets,2026-06-05 13:27,Yoga
+M1044,Lotte Peeters,2026-06-06 07:50,CrossTraining
+M1025,Ines Peeters,2026-06-06 07:56,Spinning
+M1029,Jef Leemans,2026-06-06 19:04,Yoga
+M1020,Emma Wouters,2026-06-07 10:43,CrossTraining
+M1028,Jana Vos,2026-06-07 13:04,Zwemmen
+M1029,Jef Leemans,2026-06-07 17:05,Zwemmen
+M1042,Lotte Aerts,2026-06-08 07:20,CrossTraining
+M1019,Emma Vermeulen,2026-06-08 10:24,Spinning
+M1012,Dries Maes,2026-06-09 07:06,Fitness
+M1052,Stijn Vos,2026-06-09 07:43,CrossTraining
+M1038,Laura Vermeulen,2026-06-09 07:48,CrossTraining
+M1053,Stijn Wouters,2026-06-09 08:46,CrossTraining
+M1029,Jef Leemans,2026-06-09 18:20,Yoga
+M1034,Julie Vos,2026-06-09 20:01,CrossTraining
+M1029,Jef Leemans,2026-06-09 20:53,Spinning
+M1021,Glenn Coenen,2026-06-10 07:27,CrossTraining
+M1029,Jef Leemans,2026-06-10 08:46,Yoga
+M1012,Dries Maes,2026-06-10 10:06,Zwemmen
+M1059,Vince Smets,2026-06-10 12:01,Yoga
+M1011,Dries Hendrickx,2026-06-10 13:49,CrossTraining
+M1001,Anouk Hendrickx,2026-06-10 19:44,Body Pump
+M1031,Jonas Claes,2026-06-10 22:02,Zwemmen
+M1053,Stijn Wouters,2026-06-11 10:17,Body Pump
+M1003,Anouk Smets,2026-06-11 12:38,CrossTraining
+M1003,Anouk Smets,2026-06-11 19:38,Body Pump
+M1004,Anouk Vos,2026-06-12 07:42,Fitness
+M1018,Ellen Wouters,2026-06-12 12:16,Zwemmen
+M1047,Niels Lambrechts,2026-06-12 18:21,Spinning
+M1038,Laura Vermeulen,2026-06-12 19:46,CrossTraining
+M1062,Wout Lambrechts,2026-06-12 20:31,Zwemmen
+M1044,Lotte Peeters,2026-06-13 07:30,Spinning
+M1044,Lotte Peeters,2026-06-13 07:32,Body Pump
+M1051,Stijn Mertens,2026-06-13 10:59,CrossTraining
+M1043,Lotte Claes,2026-06-13 13:21,Zwemmen
+M1022,Glenn Hendrickx,2026-06-13 17:02,Fitness
+M1031,Jonas Claes,2026-06-13 20:24,Fitness
+M1020,Emma Wouters,2026-06-14 10:05,Yoga
+M1030,Jef Vermeulen,2026-06-14 10:57,Fitness
+M1052,Stijn Vos,2026-06-14 13:30,Zwemmen
+M1031,Jonas Claes,2026-06-14 22:52,Fitness
+M1044,Lotte Peeters,2026-06-15 08:47,Spinning
+M1038,Laura Vermeulen,2026-06-15 12:02,CrossTraining
+M1046,Milan Dubois,2026-06-15 12:06,Spinning
+M1029,Jef Leemans,2026-06-15 17:05,Body Pump
+M1039,Lien Goossens,2026-06-15 17:43,Fitness
+M1028,Jana Vos,2026-06-15 18:04,Zwemmen
+M1046,Milan Dubois,2026-06-16 07:20,Yoga
+M1045,Marie Leemans,2026-06-16 13:01,Zwemmen
+M1024,Glenn Vos,2026-06-16 13:43,Spinning
+M1009,Bart Peeters,2026-06-16 17:41,CrossTraining
+M1045,Marie Leemans,2026-06-16 20:51,CrossTraining
+M1007,Bart Goossens,2026-06-17 07:49,Spinning
+M1029,Jef Leemans,2026-06-17 10:31,Yoga
+M1028,Jana Vos,2026-06-17 10:34,Yoga
+M1008,Bart Janssens,2026-06-17 13:02,Body Pump
+M1038,Laura Vermeulen,2026-06-17 13:02,Fitness
+M1044,Lotte Peeters,2026-06-18 07:02,Spinning
+M1006,Arne Janssens,2026-06-18 08:20,Yoga
+M1044,Lotte Peeters,2026-06-18 08:32,CrossTraining
+M1038,Laura Vermeulen,2026-06-18 12:25,Fitness
+M1029,Jef Leemans,2026-06-18 19:49,Spinning
+M1038,Laura Vermeulen,2026-06-19 07:31,Body Pump
+M1044,Lotte Peeters,2026-06-19 07:54,Yoga
+M1027,Jana Michiels,2026-06-19 12:56,Fitness
+M1003,Anouk Smets,2026-06-19 13:46,Fitness
+M1041,Lisa Willems,2026-06-20 12:38,Yoga
+M1061,Wout Hermans,2026-06-20 12:59,Body Pump
+M1029,Jef Leemans,2026-06-20 19:18,Yoga
+M1004,Anouk Vos,2026-06-20 20:16,Yoga
+M1031,Jonas Claes,2026-06-20 21:55,Fitness
+M1020,Emma Wouters,2026-06-21 09:15,CrossTraining
+M1011,Dries Hendrickx,2026-06-21 10:19,CrossTraining
+M1032,Jonas Michiels,2026-06-21 13:47,CrossTraining
+M1045,Marie Leemans,2026-06-21 20:19,Body Pump
+M1012,Dries Maes,2026-06-21 20:25,Spinning
+M1044,Lotte Peeters,2026-06-22 07:37,Fitness
+M1006,Arne Janssens,2026-06-22 08:43,CrossTraining
+M1060,Wout Dubois,2026-06-22 13:29,Fitness
+M1011,Dries Hendrickx,2026-06-22 18:17,Body Pump
+M1002,Anouk Maes,2026-06-22 19:38,Spinning
+M1031,Jonas Claes,2026-06-22 21:21,Fitness
+M1044,Lotte Peeters,2026-06-23 07:10,Spinning
+M1061,Wout Hermans,2026-06-23 19:01,Zwemmen
+M1019,Emma Vermeulen,2026-06-23 19:38,Body Pump
+M1022,Glenn Hendrickx,2026-06-23 20:23,Fitness
+M1044,Lotte Peeters,2026-06-24 07:01,Spinning
+M1012,Dries Maes,2026-06-24 10:07,Fitness
+M1012,Dries Maes,2026-06-24 10:29,Body Pump
+M1057,Vince Leemans,2026-06-24 12:06,Fitness
+M1021,Glenn Coenen,2026-06-24 17:16,Zwemmen
+M1008,Bart Janssens,2026-06-24 17:22,Yoga
+M1036,Laura Goossens,2026-06-25 07:40,Yoga
+M1029,Jef Leemans,2026-06-25 13:39,Fitness
+M1050,Sofie Smets,2026-06-26 07:04,Body Pump
+M1006,Arne Janssens,2026-06-26 08:04,Fitness
+M1038,Laura Vermeulen,2026-06-26 12:21,Body Pump
+M1053,Stijn Wouters,2026-06-26 13:27,Zwemmen
+M1034,Julie Vos,2026-06-26 17:02,Yoga
+M1029,Jef Leemans,2026-06-26 17:31,Yoga
+M1045,Marie Leemans,2026-06-26 19:12,Yoga
+M1055,Vince Dubois,2026-06-27 08:22,Fitness
+M1012,Dries Maes,2026-06-27 12:09,CrossTraining
+M1012,Dries Maes,2026-06-27 19:15,Spinning
+M1030,Jef Vermeulen,2026-06-27 20:49,Zwemmen
+M1011,Dries Hendrickx,2026-06-27 20:52,Zwemmen
+M1012,Dries Maes,2026-06-27 20:56,Body Pump
+M1055,Vince Dubois,2026-06-28 07:33,Yoga
+M1050,Sofie Smets,2026-06-28 08:41,Zwemmen
+M1034,Julie Vos,2026-06-28 08:44,Zwemmen
+M1020,Emma Wouters,2026-06-28 09:53,Zwemmen
+M1014,Ellen Aerts,2026-06-28 10:10,Spinning
+M1052,Stijn Vos,2026-06-28 10:16,Fitness
+M1057,Vince Leemans,2026-06-28 12:37,CrossTraining
+M1050,Sofie Smets,2026-06-28 12:47,Body Pump
+M1044,Lotte Peeters,2026-06-29 06:26,Spinning
+M1023,Glenn Lambrechts,2026-06-29 07:10,Fitness
+M1050,Sofie Smets,2026-06-29 08:01,Zwemmen
+M1018,Ellen Wouters,2026-06-29 10:25,Body Pump
+M1037,Laura Janssens,2026-06-29 12:12,Fitness
+M1031,Jonas Claes,2026-06-29 22:16,Fitness
+M1044,Lotte Peeters,2026-06-30 06:31,Spinning
+M1059,Vince Smets,2026-06-30 08:09,Body Pump
+M1044,Lotte Peeters,2026-06-30 08:31,Body Pump
+M1059,Vince Smets,2026-06-30 17:24,Zwemmen
+M1042,Lotte Aerts,2026-06-30 18:19,Zwemmen
+M1053,Stijn Wouters,2026-06-30 19:25,Spinning
+M1002,Anouk Maes,2026-06-30 20:43,Zwemmen
+M1031,Jonas Claes,2026-06-30 22:10,Fitness
+M1044,Lotte Peeters,2026-07-01 07:40,Spinning
+M1023,Glenn Lambrechts,2026-07-01 10:00,Yoga
+M1029,Jef Leemans,2026-07-01 13:27,Fitness
+M1028,Jana Vos,2026-07-01 18:47,Spinning
+M1003,Anouk Smets,2026-07-02 07:47,Body Pump
+M1019,Emma Vermeulen,2026-07-02 08:05,Fitness
+M1034,Julie Vos,2026-07-03 07:02,Yoga
+M1029,Jef Leemans,2026-07-03 07:11,CrossTraining
+M1013,Elien Claes,2026-07-03 07:48,Yoga
+M1044,Lotte Peeters,2026-07-03 08:04,Spinning
+M1042,Lotte Aerts,2026-07-03 10:24,Body Pump
+M1039,Lien Goossens,2026-07-04 08:19,Body Pump
+M1029,Jef Leemans,2026-07-04 12:47,Zwemmen
+M1042,Lotte Aerts,2026-07-04 12:47,Body Pump
+M1024,Glenn Vos,2026-07-04 13:58,Spinning
+M1041,Lisa Willems,2026-07-04 17:57,Yoga
+M1013,Elien Claes,2026-07-04 18:04,Fitness
+M1020,Emma Wouters,2026-07-05 12:27,Yoga
+M1031,Jonas Claes,2026-07-05 20:45,Fitness
+M1044,Lotte Peeters,2026-07-06 07:03,CrossTraining
+M1058,Vince Michiels,2026-07-06 13:47,CrossTraining
+M1062,Wout Lambrechts,2026-07-06 18:02,Yoga
+M1052,Stijn Vos,2026-07-06 19:15,Zwemmen
+M1038,Laura Vermeulen,2026-07-06 19:26,Fitness
+M1009,Bart Peeters,2026-07-06 20:05,CrossTraining
+M1044,Lotte Peeters,2026-07-07 06:05,Fitness
+M1044,Lotte Peeters,2026-07-07 06:18,Spinning
+M1013,Elien Claes,2026-07-07 08:17,Zwemmen
+M1026,Ines Willems,2026-07-07 08:22,CrossTraining
+M1008,Bart Janssens,2026-07-07 13:53,CrossTraining
+M1058,Vince Michiels,2026-07-07 18:33,Zwemmen
+M1061,Wout Hermans,2026-07-08 10:37,Yoga
+M1055,Vince Dubois,2026-07-08 17:56,Spinning
+M1057,Vince Leemans,2026-07-08 18:07,Fitness
+M1031,Jonas Claes,2026-07-08 21:39,Spinning
+M1044,Lotte Peeters,2026-07-09 07:21,Spinning
+M1029,Jef Leemans,2026-07-09 10:49,Zwemmen
+M1049,Robbe Wouters,2026-07-09 13:08,CrossTraining
+M1029,Jef Leemans,2026-07-09 17:14,Yoga
+M1056,Vince Hermans,2026-07-10 07:09,Zwemmen
+M1044,Lotte Peeters,2026-07-10 07:38,Spinning
+M1052,Stijn Vos,2026-07-10 07:44,Yoga
+M1033,Julie Vermeulen,2026-07-10 12:11,Fitness
+M1029,Jef Leemans,2026-07-10 17:48,Yoga
+M1013,Elien Claes,2026-07-10 18:48,Body Pump
+M1004,Anouk Vos,2026-07-10 20:46,Yoga
+M1047,Niels Lambrechts,2026-07-11 07:53,Fitness
+M1050,Sofie Smets,2026-07-11 10:21,Zwemmen
+M1037,Laura Janssens,2026-07-11 13:59,CrossTraining
+M1004,Anouk Vos,2026-07-11 17:29,Body Pump
+M1034,Julie Vos,2026-07-11 17:40,Yoga
+M1044,Lotte Peeters,2026-07-12 06:38,Spinning
+M1001,Anouk Hendrickx,2026-07-12 07:06,CrossTraining
+M1034,Julie Vos,2026-07-12 10:08,Yoga
+M1020,Emma Wouters,2026-07-12 11:02,Body Pump
+M1038,Laura Vermeulen,2026-07-12 12:13,Zwemmen
+M1059,Vince Smets,2026-07-12 12:44,Body Pump
+M1050,Sofie Smets,2026-07-12 17:20,CrossTraining
+M1057,Vince Leemans,2026-07-12 20:05,Body Pump
+M1011,Dries Hendrickx,2026-07-13 07:59,Body Pump
+M1059,Vince Smets,2026-07-13 10:58,Body Pump
+M1041,Lisa Willems,2026-07-13 17:00,Yoga
+M1028,Jana Vos,2026-07-13 17:23,Zwemmen
+M1061,Wout Hermans,2026-07-13 19:02,CrossTraining
+M1031,Jonas Claes,2026-07-13 21:34,Fitness
+M1026,Ines Willems,2026-07-14 10:17,Yoga
+M1038,Laura Vermeulen,2026-07-14 18:49,Fitness
+M1038,Laura Vermeulen,2026-07-15 13:06,Yoga
+M1041,Lisa Willems,2026-07-15 17:16,Body Pump
+M1062,Wout Lambrechts,2026-07-15 17:39,Spinning
+M1027,Jana Michiels,2026-07-15 19:36,Yoga
+M1044,Lotte Peeters,2026-07-16 07:28,Spinning
+M1044,Lotte Peeters,2026-07-16 07:41,Spinning
+M1021,Glenn Coenen,2026-07-16 17:56,Body Pump
+M1003,Anouk Smets,2026-07-16 18:15,CrossTraining
+M1031,Jonas Claes,2026-07-16 20:26,Fitness
+M1031,Jonas Claes,2026-07-16 21:13,Fitness
+M1055,Vince Dubois,2026-07-17 07:17,Body Pump
+M1029,Jef Leemans,2026-07-17 10:58,Zwemmen
+M1032,Jonas Michiels,2026-07-17 13:57,Yoga
+M1013,Elien Claes,2026-07-17 17:50,Yoga
+M1028,Jana Vos,2026-07-17 20:42,Fitness
+M1020,Emma Wouters,2026-07-18 10:23,Yoga
+M1020,Emma Wouters,2026-07-18 12:25,Yoga
+M1059,Vince Smets,2026-07-18 13:08,Fitness
+M1050,Sofie Smets,2026-07-18 13:58,Zwemmen
+M1042,Lotte Aerts,2026-07-18 20:25,Spinning
+M1032,Jonas Michiels,2026-07-19 07:07,CrossTraining
+M1001,Anouk Hendrickx,2026-07-19 10:33,Spinning
+M1002,Anouk Maes,2026-07-19 13:27,Zwemmen
+M1012,Dries Maes,2026-07-19 20:14,Fitness
+M1044,Lotte Peeters,2026-07-20 07:06,Yoga
+M1041,Lisa Willems,2026-07-20 07:49,Body Pump
+M1018,Ellen Wouters,2026-07-20 08:39,Yoga
+M1044,Lotte Peeters,2026-07-20 08:59,Spinning
+M1029,Jef Leemans,2026-07-20 10:16,Yoga
+M1048,Nina Dubois,2026-07-21 07:18,Zwemmen
+M1004,Anouk Vos,2026-07-21 18:34,Zwemmen
+M1011,Dries Hendrickx,2026-07-21 19:05,Spinning
+M1045,Marie Leemans,2026-07-21 20:26,CrossTraining
+M1031,Jonas Claes,2026-07-21 20:31,Zwemmen
+M1021,Glenn Coenen,2026-07-22 07:41,Zwemmen
+M1029,Jef Leemans,2026-07-22 10:54,Body Pump
+M1030,Jef Vermeulen,2026-07-22 17:30,CrossTraining
+M1029,Jef Leemans,2026-07-22 17:56,Fitness
+M1013,Elien Claes,2026-07-23 07:04,CrossTraining
+M1011,Dries Hendrickx,2026-07-23 07:30,Zwemmen
+M1059,Vince Smets,2026-07-23 08:28,CrossTraining
+M1012,Dries Maes,2026-07-23 08:29,Zwemmen
+M1050,Sofie Smets,2026-07-23 13:13,Spinning
+M1018,Ellen Wouters,2026-07-23 18:54,Yoga
+M1028,Jana Vos,2026-07-24 13:04,Spinning
+M1008,Bart Janssens,2026-07-24 13:13,Zwemmen
+M1059,Vince Smets,2026-07-24 13:47,Fitness
+M1004,Anouk Vos,2026-07-24 17:50,Spinning
+M1031,Jonas Claes,2026-07-24 20:50,Fitness
+M1037,Laura Janssens,2026-07-25 08:33,Zwemmen
+M1058,Vince Michiels,2026-07-25 13:07,Zwemmen
+M1058,Vince Michiels,2026-07-25 19:16,Yoga
+M1042,Lotte Aerts,2026-07-25 19:45,Zwemmen
+M1021,Glenn Coenen,2026-07-26 08:11,Fitness
+M1028,Jana Vos,2026-07-26 08:32,Fitness
+M1028,Jana Vos,2026-07-26 08:34,Fitness
+M1020,Emma Wouters,2026-07-26 11:04,Yoga
+M1029,Jef Leemans,2026-07-26 18:30,Body Pump
+M1018,Ellen Wouters,2026-07-26 20:44,Fitness
+M1056,Vince Hermans,2026-07-27 17:45,Yoga
+M1022,Glenn Hendrickx,2026-07-27 18:38,Yoga
+M1013,Elien Claes,2026-07-27 18:39,CrossTraining
+M1050,Sofie Smets,2026-07-27 20:52,CrossTraining
+M1044,Lotte Peeters,2026-07-28 06:23,Spinning
+M1030,Jef Vermeulen,2026-07-28 07:23,Zwemmen
+M1029,Jef Leemans,2026-07-28 13:02,Spinning
+M1002,Anouk Maes,2026-07-28 20:50,Body Pump
+M1025,Ines Peeters,2026-07-29 13:34,Fitness
+M1025,Ines Peeters,2026-07-29 17:15,Body Pump
+M1053,Stijn Wouters,2026-07-29 17:45,Body Pump
+M1006,Arne Janssens,2026-07-29 18:13,Spinning
+M1013,Elien Claes,2026-07-30 08:36,Zwemmen
+M1045,Marie Leemans,2026-07-30 08:43,Spinning
+M1029,Jef Leemans,2026-07-30 18:00,Body Pump
+M1012,Dries Maes,2026-07-31 08:41,Fitness
+M1050,Sofie Smets,2026-07-31 12:21,Yoga
+M1029,Jef Leemans,2026-07-31 20:00,Yoga
+M1003,Anouk Smets,2026-08-01 07:03,Fitness
+M1002,Anouk Maes,2026-08-01 08:24,Yoga
+M1051,Stijn Mertens,2026-08-01 10:00,CrossTraining
+M1013,Elien Claes,2026-08-01 13:09,Yoga
+M1033,Julie Vermeulen,2026-08-01 20:30,Fitness
+M1031,Jonas Claes,2026-08-01 21:07,Fitness
+M1004,Anouk Vos,2026-08-02 13:20,Spinning
+M1041,Lisa Willems,2026-08-02 13:40,Spinning
+M1025,Ines Peeters,2026-08-02 20:15,Spinning
+M1043,Lotte Claes,2026-08-02 20:16,Fitness
+M1007,Bart Goossens,2026-08-02 20:43,Zwemmen
+M1018,Ellen Wouters,2026-08-03 08:07,Body Pump
+M1041,Lisa Willems,2026-08-03 10:59,Fitness
+M1013,Elien Claes,2026-08-03 13:02,Zwemmen
+M1055,Vince Dubois,2026-08-03 17:07,Body Pump
+M1034,Julie Vos,2026-08-03 19:22,Fitness
+M1052,Stijn Vos,2026-08-03 20:26,Spinning
+M1041,Lisa Willems,2026-08-04 08:14,Yoga
+M1044,Lotte Peeters,2026-08-04 08:22,Spinning
+M1058,Vince Michiels,2026-08-04 08:58,Yoga
+M1046,Milan Dubois,2026-08-04 12:05,Spinning
+M1028,Jana Vos,2026-08-04 12:16,Fitness
+M1025,Ines Peeters,2026-08-04 18:43,Fitness
+M1019,Emma Vermeulen,2026-08-04 18:54,Fitness
+M1059,Vince Smets,2026-08-04 19:43,Yoga
+M1012,Dries Maes,2026-08-04 20:27,CrossTraining
+M1059,Vince Smets,2026-08-05 08:31,Body Pump
+M1012,Dries Maes,2026-08-05 10:05,Fitness
+M1010,Bram Aerts,2026-08-05 19:54,Yoga
+M1006,Arne Janssens,2026-08-06 17:41,Yoga
+M1000,Amber Aerts,2026-08-06 19:04,Body Pump
+M1031,Jonas Claes,2026-08-06 20:18,Fitness
+M1044,Lotte Peeters,2026-08-07 06:23,Spinning
+M1003,Anouk Smets,2026-08-07 08:43,Yoga
+M1025,Ines Peeters,2026-08-07 13:44,Spinning
+M1034,Julie Vos,2026-08-07 18:57,CrossTraining
+M1045,Marie Leemans,2026-08-08 07:14,Fitness
+M1046,Milan Dubois,2026-08-08 07:46,Zwemmen
+M1013,Elien Claes,2026-08-08 08:16,Body Pump
+M1042,Lotte Aerts,2026-08-08 13:04,Zwemmen
+M1050,Sofie Smets,2026-08-09 07:10,Fitness
+M1026,Ines Willems,2026-08-09 07:45,CrossTraining
+M1028,Jana Vos,2026-08-09 08:58,Spinning
+M1012,Dries Maes,2026-08-09 10:28,CrossTraining
+M1020,Emma Wouters,2026-08-09 11:55,Yoga
+M1013,Elien Claes,2026-08-09 12:17,Body Pump
+M1024,Glenn Vos,2026-08-09 13:53,Fitness
+M1026,Ines Willems,2026-08-09 17:53,Body Pump
+M1044,Lotte Peeters,2026-08-10 06:09,Spinning
+M1061,Wout Hermans,2026-08-10 07:12,Zwemmen
+M1013,Elien Claes,2026-08-10 13:24,Yoga
+M1061,Wout Hermans,2026-08-10 18:16,Body Pump
+M1026,Ines Willems,2026-08-10 18:32,CrossTraining
+M1050,Sofie Smets,2026-08-11 12:04,Zwemmen
+M1058,Vince Michiels,2026-08-11 19:15,CrossTraining
+M1061,Wout Hermans,2026-08-11 19:27,Spinning
+M1003,Anouk Smets,2026-08-12 07:18,Body Pump
+M1021,Glenn Coenen,2026-08-12 12:41,CrossTraining
+M1050,Sofie Smets,2026-08-12 19:28,CrossTraining
+M1011,Dries Hendrickx,2026-08-13 12:49,Fitness
+M1026,Ines Willems,2026-08-13 13:27,CrossTraining
+M1036,Laura Goossens,2026-08-13 18:52,Fitness
+M1013,Elien Claes,2026-08-14 10:50,Fitness
+M1034,Julie Vos,2026-08-14 13:48,CrossTraining
+M1050,Sofie Smets,2026-08-14 17:36,Fitness
+M1058,Vince Michiels,2026-08-14 19:26,Body Pump
+M1010,Bram Aerts,2026-08-14 20:38,CrossTraining
+M1013,Elien Claes,2026-08-14 20:47,Fitness
+M1019,Emma Vermeulen,2026-08-15 08:56,CrossTraining
+M1006,Arne Janssens,2026-08-15 10:27,Yoga
+M1020,Emma Wouters,2026-08-15 11:14,Yoga
+M1020,Emma Wouters,2026-08-15 11:24,Yoga
+M1029,Jef Leemans,2026-08-15 12:00,Body Pump
+M1012,Dries Maes,2026-08-15 19:03,CrossTraining
+M1012,Dries Maes,2026-08-16 08:54,CrossTraining
+M1060,Wout Dubois,2026-08-16 12:52,CrossTraining
+M1006,Arne Janssens,2026-08-16 13:09,Zwemmen
+M1056,Vince Hermans,2026-08-16 19:24,Yoga
+M1060,Wout Dubois,2026-08-16 19:47,CrossTraining
+M1056,Vince Hermans,2026-08-16 20:41,CrossTraining
+M1031,Jonas Claes,2026-08-16 20:52,Fitness
+M1035,Julie Willems,2026-08-17 07:28,Zwemmen
+M1029,Jef Leemans,2026-08-17 08:30,Yoga
+M1034,Julie Vos,2026-08-17 08:49,Zwemmen
+M1039,Lien Goossens,2026-08-17 17:02,CrossTraining
+M1028,Jana Vos,2026-08-17 17:24,CrossTraining
+M1030,Jef Vermeulen,2026-08-17 17:42,Spinning
+M1032,Jonas Michiels,2026-08-18 19:32,Spinning
+M1019,Emma Vermeulen,2026-08-18 20:44,Fitness
+M1037,Laura Janssens,2026-08-19 17:12,Fitness
+M1028,Jana Vos,2026-08-19 19:24,Spinning
+M1038,Laura Vermeulen,2026-08-20 10:57,CrossTraining
+M1002,Anouk Maes,2026-08-20 12:30,Body Pump
+M1029,Jef Leemans,2026-08-20 13:33,Spinning
+M1013,Elien Claes,2026-08-20 17:36,CrossTraining
+M1031,Jonas Claes,2026-08-20 20:00,Fitness
+M1038,Laura Vermeulen,2026-08-21 07:21,Spinning
+M1029,Jef Leemans,2026-08-21 07:46,Body Pump
+M1044,Lotte Peeters,2026-08-21 08:11,Spinning
+M1061,Wout Hermans,2026-08-21 13:04,Zwemmen
+M1037,Laura Janssens,2026-08-21 17:28,Yoga
+M1032,Jonas Michiels,2026-08-21 18:45,Fitness
+M1015,Ellen Coenen,2026-08-21 18:56,Body Pump
+M1042,Lotte Aerts,2026-08-21 20:49,Spinning
+M1042,Lotte Aerts,2026-08-22 08:13,Yoga
+M1021,Glenn Coenen,2026-08-22 10:24,Yoga
+M1029,Jef Leemans,2026-08-22 17:02,Yoga
+M1041,Lisa Willems,2026-08-23 10:07,Spinning
+M1011,Dries Hendrickx,2026-08-23 18:51,Fitness
+M1007,Bart Goossens,2026-08-23 20:17,Zwemmen
+M1004,Anouk Vos,2026-08-23 20:51,CrossTraining
+M1029,Jef Leemans,2026-08-23 20:55,Body Pump
+M1017,Ellen Hendrickx,2026-08-24 07:07,Fitness
+M1025,Ines Peeters,2026-08-24 10:01,Yoga
+M1056,Vince Hermans,2026-08-24 10:05,Zwemmen
+M1018,Ellen Wouters,2026-08-24 10:14,Body Pump
+M1011,Dries Hendrickx,2026-08-24 13:53,Yoga
+M1054,Tibo Smets,2026-08-25 07:49,Body Pump
+M1038,Laura Vermeulen,2026-08-25 10:06,CrossTraining
+M1046,Milan Dubois,2026-08-25 12:53,CrossTraining
+M1021,Glenn Coenen,2026-08-25 20:03,Fitness
+M1045,Marie Leemans,2026-08-25 20:20,Spinning
+M1013,Elien Claes,2026-08-25 20:39,Spinning
+M1061,Wout Hermans,2026-08-26 10:33,CrossTraining
+M1007,Bart Goossens,2026-08-26 12:38,Body Pump
+M1002,Anouk Maes,2026-08-26 19:49,CrossTraining
+M1062,Wout Lambrechts,2026-08-27 07:16,Fitness
+M1013,Elien Claes,2026-08-27 07:38,Fitness
+M1026,Ines Willems,2026-08-27 08:14,Zwemmen
+M1044,Lotte Peeters,2026-08-27 08:26,Spinning
+M1012,Dries Maes,2026-08-27 08:58,Zwemmen
+M1045,Marie Leemans,2026-08-27 13:32,Zwemmen
+M1018,Ellen Wouters,2026-08-27 19:02,Yoga
+M1024,Glenn Vos,2026-08-28 08:14,Zwemmen
+M1029,Jef Leemans,2026-08-28 12:08,Spinning
+M1039,Lien Goossens,2026-08-28 19:12,Zwemmen
+M1011,Dries Hendrickx,2026-08-28 20:40,Fitness
+M1033,Julie Vermeulen,2026-08-28 20:45,Yoga
+M1029,Jef Leemans,2026-08-28 20:51,Yoga
+M1044,Lotte Peeters,2026-08-29 06:32,Spinning
+M1043,Lotte Claes,2026-08-29 13:00,Yoga
+M1050,Sofie Smets,2026-08-29 20:15,Body Pump
+M1029,Jef Leemans,2026-08-30 08:08,Yoga
+M1055,Vince Dubois,2026-08-30 10:30,CrossTraining
+M1055,Vince Dubois,2026-08-30 10:58,Spinning
+M1029,Jef Leemans,2026-08-30 12:01,Zwemmen
+M1020,Emma Wouters,2026-08-30 12:26,Yoga
+M1040,Lisa Dubois,2026-08-30 17:06,Spinning
+M1034,Julie Vos,2026-08-30 19:18,Zwemmen
+M1053,Stijn Wouters,2026-08-31 07:09,Zwemmen
+M1043,Lotte Claes,2026-08-31 08:35,Body Pump
+M1022,Glenn Hendrickx,2026-08-31 08:41,Fitness
+M1012,Dries Maes,2026-08-31 10:27,Zwemmen
+M1011,Dries Hendrickx,2026-08-31 10:43,Yoga
+M1029,Jef Leemans,2026-08-31 17:44,Spinning
+M1050,Sofie Smets,2026-08-31 18:41,Body Pump
+M1026,Ines Willems,2026-08-31 19:28,Zwemmen
+M1031,Jonas Claes,2026-08-31 21:05,Fitness
+M1044,Lotte Peeters,2026-09-01 06:23,Fitness
+M1058,Vince Michiels,2026-09-01 10:32,Spinning
+M1012,Dries Maes,2026-09-01 17:47,Fitness
+M1011,Dries Hendrickx,2026-09-02 08:04,Spinning
+M1042,Lotte Aerts,2026-09-02 08:49,Fitness
+M1025,Ines Peeters,2026-09-02 17:24,Zwemmen
+M1050,Sofie Smets,2026-09-02 18:57,Body Pump
+M1044,Lotte Peeters,2026-09-03 06:19,Yoga
+M1013,Elien Claes,2026-09-03 07:23,CrossTraining
+M1038,Laura Vermeulen,2026-09-03 20:16,Zwemmen
+M1048,Nina Dubois,2026-09-03 20:16,Fitness
+M1044,Lotte Peeters,2026-09-04 08:06,Fitness
+M1046,Milan Dubois,2026-09-04 10:27,Spinning
+M1018,Ellen Wouters,2026-09-04 13:29,Zwemmen
+M1056,Vince Hermans,2026-09-04 18:34,CrossTraining
+M1052,Stijn Vos,2026-09-04 20:59,Fitness
+M1046,Milan Dubois,2026-09-05 07:05,Fitness
+M1020,Emma Wouters,2026-09-05 09:09,Yoga
+M1007,Bart Goossens,2026-09-05 17:00,Fitness
+M1025,Ines Peeters,2026-09-05 19:06,Fitness
+M1011,Dries Hendrickx,2026-09-05 20:01,CrossTraining
+M1022,Glenn Hendrickx,2026-09-06 08:46,Body Pump
+M1005,Anouk Willems,2026-09-06 08:55,Body Pump
+M1058,Vince Michiels,2026-09-06 10:33,Fitness
+M1020,Emma Wouters,2026-09-06 11:21,Yoga
+M1028,Jana Vos,2026-09-06 18:33,Zwemmen
+M1019,Emma Vermeulen,2026-09-07 08:32,CrossTraining
+M1050,Sofie Smets,2026-09-07 10:00,CrossTraining
+M1011,Dries Hendrickx,2026-09-07 10:06,Spinning
+M1029,Jef Leemans,2026-09-07 19:07,Spinning
+M1038,Laura Vermeulen,2026-09-08 07:04,Yoga
+M1046,Milan Dubois,2026-09-08 07:33,Fitness
+M1018,Ellen Wouters,2026-09-08 07:49,Fitness
+M1050,Sofie Smets,2026-09-08 07:55,Spinning
+M1008,Bart Janssens,2026-09-08 10:01,CrossTraining
+M1009,Bart Peeters,2026-09-08 10:35,Body Pump
+M1011,Dries Hendrickx,2026-09-08 12:38,Spinning
+M1024,Glenn Vos,2026-09-08 13:16,Body Pump
+M1016,Ellen Goossens,2026-09-08 18:03,Body Pump
+M1047,Niels Lambrechts,2026-09-08 19:19,Zwemmen
+M1022,Glenn Hendrickx,2026-09-09 13:49,CrossTraining
+M1046,Milan Dubois,2026-09-09 19:44,Body Pump
+M1025,Ines Peeters,2026-09-10 07:05,Body Pump
+M1019,Emma Vermeulen,2026-09-10 08:21,Yoga
+M1032,Jonas Michiels,2026-09-10 19:42,Spinning
+M1028,Jana Vos,2026-09-10 20:16,Zwemmen
+M1029,Jef Leemans,2026-09-10 20:48,CrossTraining
+M1045,Marie Leemans,2026-09-11 07:26,Zwemmen
+M1044,Lotte Peeters,2026-09-11 08:39,Fitness
+M1045,Marie Leemans,2026-09-11 12:39,Spinning
+M1050,Sofie Smets,2026-09-11 12:53,Yoga
+M1006,Arne Janssens,2026-09-11 13:16,Body Pump
+M1026,Ines Willems,2026-09-11 20:12,CrossTraining
+M1038,Laura Vermeulen,2026-09-12 08:00,Fitness
+M1061,Wout Hermans,2026-09-12 08:52,Fitness
+M1020,Emma Wouters,2026-09-12 12:03,Fitness
+M1059,Vince Smets,2026-09-12 13:08,Fitness
+M1041,Lisa Willems,2026-09-12 17:50,Yoga
+M1037,Laura Janssens,2026-09-12 18:10,Zwemmen
+M1044,Lotte Peeters,2026-09-13 07:46,Spinning
+M1045,Marie Leemans,2026-09-13 07:48,Zwemmen
+M1037,Laura Janssens,2026-09-13 08:08,Spinning
+M1032,Jonas Michiels,2026-09-13 18:32,Zwemmen
+M1021,Glenn Coenen,2026-09-13 18:50,Zwemmen
+M1029,Jef Leemans,2026-09-13 20:28,Spinning
+M1025,Ines Peeters,2026-09-13 20:33,Spinning
+M1016,Ellen Goossens,2026-09-13 20:53,CrossTraining
+M1053,Stijn Wouters,2026-09-13 20:54,Zwemmen
+M1049,Robbe Wouters,2026-09-14 08:45,CrossTraining
+M1045,Marie Leemans,2026-09-14 12:17,Fitness
+M1003,Anouk Smets,2026-09-14 13:24,Yoga
+M1044,Lotte Peeters,2026-09-15 07:06,Spinning
+M1029,Jef Leemans,2026-09-15 17:12,Fitness
+M1055,Vince Dubois,2026-09-15 19:15,Body Pump
+M1001,Anouk Hendrickx,2026-09-16 13:05,CrossTraining
+M1053,Stijn Wouters,2026-09-17 12:52,Yoga
+M1050,Sofie Smets,2026-09-17 20:07,Fitness
+M1006,Arne Janssens,2026-09-17 20:21,Yoga
+M1037,Laura Janssens,2026-09-17 20:30,Zwemmen
+M1028,Jana Vos,2026-09-18 07:21,Zwemmen
+M1044,Lotte Peeters,2026-09-18 07:36,Spinning
+M1019,Emma Vermeulen,2026-09-18 08:47,Spinning
+M1012,Dries Maes,2026-09-18 13:02,Body Pump
+M1029,Jef Leemans,2026-09-19 12:03,Fitness
+M1023,Glenn Lambrechts,2026-09-19 12:18,Fitness
+M1018,Ellen Wouters,2026-09-19 18:47,Yoga
+M1044,Lotte Peeters,2026-09-20 06:11,Spinning
+M1020,Emma Wouters,2026-09-20 09:28,Yoga
+M1020,Emma Wouters,2026-09-20 12:56,Yoga
+M1029,Jef Leemans,2026-09-20 12:58,Zwemmen
+M1058,Vince Michiels,2026-09-21 07:22,CrossTraining
+M1005,Anouk Willems,2026-09-21 07:53,Yoga
+M1011,Dries Hendrickx,2026-09-21 17:26,Fitness
+M1026,Ines Willems,2026-09-22 10:03,Body Pump
+M1021,Glenn Coenen,2026-09-22 10:36,Fitness
+M1013,Elien Claes,2026-09-22 13:16,Yoga
+M1061,Wout Hermans,2026-09-23 08:48,Yoga
+M1041,Lisa Willems,2026-09-23 18:19,Zwemmen
+M1048,Nina Dubois,2026-09-23 18:56,Fitness
+M1029,Jef Leemans,2026-09-23 19:04,CrossTraining
+M1025,Ines Peeters,2026-09-23 19:26,Body Pump
+M1002,Anouk Maes,2026-09-23 19:28,Fitness
+M1029,Jef Leemans,2026-09-23 20:10,Spinning
+M1031,Jonas Claes,2026-09-23 22:58,Fitness
+M1029,Jef Leemans,2026-09-24 10:19,Spinning
+M1011,Dries Hendrickx,2026-09-24 10:33,Fitness
+M1038,Laura Vermeulen,2026-09-24 12:17,Fitness
+M1041,Lisa Willems,2026-09-24 17:52,Zwemmen
+M1045,Marie Leemans,2026-09-25 08:12,Spinning
+M1050,Sofie Smets,2026-09-25 08:46,Zwemmen
+M1061,Wout Hermans,2026-09-25 10:31,Yoga
+M1029,Jef Leemans,2026-09-25 20:33,Spinning
+M1020,Emma Wouters,2026-09-26 12:38,Yoga
+M1044,Lotte Peeters,2026-09-27 06:22,Spinning
+M1044,Lotte Peeters,2026-09-27 07:06,Body Pump
+M1021,Glenn Coenen,2026-09-27 10:58,CrossTraining
+M1055,Vince Dubois,2026-09-27 17:43,Zwemmen
+M1002,Anouk Maes,2026-09-27 20:50,Yoga
+M1031,Jonas Claes,2026-09-27 21:09,Fitness
+M1042,Lotte Aerts,2026-09-28 08:43,Zwemmen
+M1041,Lisa Willems,2026-09-28 17:21,Body Pump
+M1040,Lisa Dubois,2026-09-28 17:55,CrossTraining
+M1034,Julie Vos,2026-09-28 19:26,Fitness
+M1029,Jef Leemans,2026-09-29 07:30,CrossTraining
+M1011,Dries Hendrickx,2026-09-29 08:52,Yoga
+M1002,Anouk Maes,2026-09-29 12:50,Zwemmen
+M1042,Lotte Aerts,2026-09-29 18:01,CrossTraining
+M1045,Marie Leemans,2026-09-29 19:43,Body Pump
+M1011,Dries Hendrickx,2026-09-29 19:50,Spinning
+M1011,Dries Hendrickx,2026-09-30 07:01,Yoga
+M1028,Jana Vos,2026-09-30 08:58,CrossTraining
+M1005,Anouk Willems,2026-09-30 10:38,Zwemmen
+M1026,Ines Willems,2026-09-30 13:21,Body Pump
+M1024,Glenn Vos,2026-09-30 19:31,CrossTraining
+M1009,Bart Peeters,2026-09-30 20:12,Spinning
+M1031,Jonas Claes,2026-09-30 22:31,Fitness
+M1059,Vince Smets,2026-10-01 07:32,Zwemmen
+M1004,Anouk Vos,2026-10-01 12:54,Body Pump
+M1034,Julie Vos,2026-10-01 18:20,Spinning
+M1061,Wout Hermans,2026-10-02 07:16,Body Pump
+M1050,Sofie Smets,2026-10-02 10:35,Spinning
+M1054,Tibo Smets,2026-10-02 12:37,CrossTraining
+M1041,Lisa Willems,2026-10-02 17:40,CrossTraining
+M1051,Stijn Mertens,2026-10-02 19:14,Spinning
+M1044,Lotte Peeters,2026-10-03 07:36,Spinning
+M1016,Ellen Goossens,2026-10-03 08:40,Body Pump
+M1004,Anouk Vos,2026-10-03 10:46,Zwemmen
+M1012,Dries Maes,2026-10-03 18:44,Yoga
+M1031,Jonas Claes,2026-10-03 20:19,Fitness
+M1050,Sofie Smets,2026-10-03 20:33,Zwemmen
+M1031,Jonas Claes,2026-10-03 20:33,Fitness
+M1031,Jonas Claes,2026-10-03 20:48,Zwemmen
+M1011,Dries Hendrickx,2026-10-04 07:09,Yoga
+M1029,Jef Leemans,2026-10-04 20:46,CrossTraining
+M1050,Sofie Smets,2026-10-05 07:30,CrossTraining
+M1011,Dries Hendrickx,2026-10-05 17:14,Zwemmen
+M1061,Wout Hermans,2026-10-05 17:37,CrossTraining
+M1003,Anouk Smets,2026-10-05 20:25,Yoga
+M1054,Tibo Smets,2026-10-06 10:34,Yoga
+M1052,Stijn Vos,2026-10-07 13:21,Spinning
+M1051,Stijn Mertens,2026-10-07 17:07,Yoga
+M1013,Elien Claes,2026-10-07 20:15,CrossTraining
+M1041,Lisa Willems,2026-10-07 20:17,CrossTraining
+M1031,Jonas Claes,2026-10-07 22:23,Fitness
+M1044,Lotte Peeters,2026-10-08 06:21,Spinning
+M1012,Dries Maes,2026-10-08 07:13,Spinning
+M1032,Jonas Michiels,2026-10-08 12:59,CrossTraining
+M1011,Dries Hendrickx,2026-10-09 07:22,Body Pump
+M1044,Lotte Peeters,2026-10-09 08:03,Fitness
+M1045,Marie Leemans,2026-10-09 08:53,Spinning
+M1034,Julie Vos,2026-10-09 10:26,Zwemmen
+M1045,Marie Leemans,2026-10-09 12:07,Yoga
+M1006,Arne Janssens,2026-10-09 17:43,CrossTraining
+M1041,Lisa Willems,2026-10-09 17:54,Zwemmen
+M1027,Jana Michiels,2026-10-09 20:39,Body Pump
+M1042,Lotte Aerts,2026-10-10 08:08,Fitness
+M1061,Wout Hermans,2026-10-10 12:13,Spinning
+M1051,Stijn Mertens,2026-10-10 13:11,Zwemmen
+M1004,Anouk Vos,2026-10-11 07:41,Zwemmen
+M1052,Stijn Vos,2026-10-11 08:00,Yoga
+M1058,Vince Michiels,2026-10-11 10:02,Yoga
+M1058,Vince Michiels,2026-10-11 18:30,Spinning
+M1011,Dries Hendrickx,2026-10-12 08:28,Body Pump
+M1018,Ellen Wouters,2026-10-12 18:12,Fitness
+M1029,Jef Leemans,2026-10-13 10:51,Yoga
+M1041,Lisa Willems,2026-10-13 18:06,CrossTraining
+M1013,Elien Claes,2026-10-13 19:12,Fitness
+M1018,Ellen Wouters,2026-10-14 07:04,Fitness
+M1007,Bart Goossens,2026-10-14 10:06,Fitness
+M1011,Dries Hendrickx,2026-10-14 12:22,CrossTraining
+M1012,Dries Maes,2026-10-14 18:22,Body Pump
+M1003,Anouk Smets,2026-10-15 07:46,Fitness
+M1004,Anouk Vos,2026-10-15 13:21,Spinning
+M1058,Vince Michiels,2026-10-15 17:54,CrossTraining
+M1011,Dries Hendrickx,2026-10-16 08:24,Body Pump
+M1011,Dries Hendrickx,2026-10-16 17:51,Spinning
+M1038,Laura Vermeulen,2026-10-16 18:07,Zwemmen
+M1044,Lotte Peeters,2026-10-17 06:58,Spinning
+M1050,Sofie Smets,2026-10-17 08:19,Fitness
+M1039,Lien Goossens,2026-10-17 13:27,Yoga
+M1029,Jef Leemans,2026-10-17 17:57,Body Pump
+M1053,Stijn Wouters,2026-10-18 07:52,Fitness
+M1023,Glenn Lambrechts,2026-10-18 07:55,Zwemmen
+M1034,Julie Vos,2026-10-18 08:36,Zwemmen
+M1031,Jonas Claes,2026-10-18 20:28,Fitness
+M1031,Jonas Claes,2026-10-18 22:13,Yoga
+M1045,Marie Leemans,2026-10-19 10:14,Zwemmen
+M1031,Jonas Claes,2026-10-19 21:37,Fitness
+M1027,Jana Michiels,2026-10-20 07:54,Body Pump
+M1029,Jef Leemans,2026-10-20 18:17,Spinning
+M1055,Vince Dubois,2026-10-20 19:44,Yoga
+M1044,Lotte Peeters,2026-10-21 07:41,Spinning
+M1009,Bart Peeters,2026-10-21 07:51,Body Pump
+M1060,Wout Dubois,2026-10-21 07:57,CrossTraining
+M1036,Laura Goossens,2026-10-21 10:35,Body Pump
+M1013,Elien Claes,2026-10-21 18:52,CrossTraining
+M1018,Ellen Wouters,2026-10-21 19:16,Yoga
+M1044,Lotte Peeters,2026-10-22 07:30,Spinning
+M1026,Ines Willems,2026-10-22 07:51,Spinning
+M1061,Wout Hermans,2026-10-22 12:08,Yoga
+M1043,Lotte Claes,2026-10-22 13:32,CrossTraining
+M1038,Laura Vermeulen,2026-10-22 13:36,Fitness
+M1045,Marie Leemans,2026-10-22 18:42,CrossTraining
+M1011,Dries Hendrickx,2026-10-22 19:39,CrossTraining
+M1039,Lien Goossens,2026-10-23 18:17,Body Pump
+M1032,Jonas Michiels,2026-10-23 18:44,CrossTraining
+M1050,Sofie Smets,2026-10-23 19:06,Zwemmen
+M1038,Laura Vermeulen,2026-10-24 10:02,Yoga
+M1003,Anouk Smets,2026-10-24 10:22,CrossTraining
+M1043,Lotte Claes,2026-10-24 10:51,Fitness
+M1020,Emma Wouters,2026-10-24 12:53,Yoga
+M1013,Elien Claes,2026-10-24 13:14,Body Pump
+M1050,Sofie Smets,2026-10-24 13:46,Spinning
+M1011,Dries Hendrickx,2026-10-25 07:22,Zwemmen
+M1004,Anouk Vos,2026-10-26 13:36,Fitness
+M1041,Lisa Willems,2026-10-26 20:39,Spinning
+M1045,Marie Leemans,2026-10-27 10:30,Spinning
+M1045,Marie Leemans,2026-10-27 17:05,Fitness
+M1038,Laura Vermeulen,2026-10-27 18:20,Spinning
+M1030,Jef Vermeulen,2026-10-28 07:28,CrossTraining
+M1029,Jef Leemans,2026-10-28 08:01,Fitness
+M1011,Dries Hendrickx,2026-10-28 08:35,Spinning
+M1044,Lotte Peeters,2026-10-28 08:37,Spinning
+M1044,Lotte Peeters,2026-10-28 08:38,Spinning
+M1009,Bart Peeters,2026-10-28 13:21,Fitness
+M1001,Anouk Hendrickx,2026-10-28 13:32,CrossTraining
+M1050,Sofie Smets,2026-10-28 13:54,Fitness
+M1050,Sofie Smets,2026-10-29 10:27,Yoga
+M1001,Anouk Hendrickx,2026-10-29 10:38,Body Pump
+M1057,Vince Leemans,2026-10-29 12:05,Body Pump
+M1056,Vince Hermans,2026-10-29 12:51,Body Pump
+M1011,Dries Hendrickx,2026-10-29 19:37,CrossTraining
+M1021,Glenn Coenen,2026-10-29 20:28,Fitness
+M1038,Laura Vermeulen,2026-10-30 08:33,Fitness
+M1026,Ines Willems,2026-10-30 10:56,Spinning
+M1038,Laura Vermeulen,2026-10-30 13:14,Body Pump
+M1038,Laura Vermeulen,2026-10-30 13:59,Zwemmen
+M1045,Marie Leemans,2026-10-30 20:22,Fitness
+M1029,Jef Leemans,2026-10-31 07:44,CrossTraining
+M1018,Ellen Wouters,2026-10-31 08:28,Fitness
+M1020,Emma Wouters,2026-10-31 10:51,Yoga
+M1025,Ines Peeters,2026-10-31 18:22,Fitness
+M1034,Julie Vos,2026-10-31 19:48,Spinning
+M1050,Sofie Smets,2026-10-31 20:18,Yoga
+M1043,Lotte Claes,2026-11-01 07:04,Body Pump
+M1020,Emma Wouters,2026-11-01 12:46,Yoga
+M1032,Jonas Michiels,2026-11-01 18:56,CrossTraining
+M1022,Glenn Hendrickx,2026-11-01 20:41,CrossTraining
+M1031,Jonas Claes,2026-11-01 20:54,Fitness
+M1012,Dries Maes,2026-11-02 20:21,Zwemmen
+M1039,Lien Goossens,2026-11-03 07:02,Zwemmen
+M1038,Laura Vermeulen,2026-11-03 17:23,Spinning
+M1058,Vince Michiels,2026-11-03 19:58,CrossTraining
+M1061,Wout Hermans,2026-11-04 13:03,Fitness
+M1013,Elien Claes,2026-11-04 17:44,Yoga
+M1041,Lisa Willems,2026-11-04 18:22,Spinning
+M1050,Sofie Smets,2026-11-05 13:05,Yoga
+M1055,Vince Dubois,2026-11-05 18:16,Spinning
+M1038,Laura Vermeulen,2026-11-05 18:40,Yoga
+M1011,Dries Hendrickx,2026-11-05 20:07,Body Pump
+M1060,Wout Dubois,2026-11-06 17:08,Spinning
+M1026,Ines Willems,2026-11-06 18:28,Spinning
+M1013,Elien Claes,2026-11-06 20:11,Zwemmen
+M1061,Wout Hermans,2026-11-07 10:20,CrossTraining
+M1020,Emma Wouters,2026-11-07 12:29,Yoga
+M1008,Bart Janssens,2026-11-07 19:16,CrossTraining
+M1009,Bart Peeters,2026-11-07 20:45,Spinning
+M1031,Jonas Claes,2026-11-07 20:52,Fitness
+M1011,Dries Hendrickx,2026-11-07 20:59,Body Pump
+M1044,Lotte Peeters,2026-11-08 06:20,Zwemmen
+M1059,Vince Smets,2026-11-08 13:26,Yoga
+M1013,Elien Claes,2026-11-08 18:43,Fitness
+M1046,Milan Dubois,2026-11-09 10:23,Body Pump
+M1027,Jana Michiels,2026-11-09 10:41,Fitness
+M1061,Wout Hermans,2026-11-09 12:11,Fitness
+M1045,Marie Leemans,2026-11-09 12:16,Body Pump
+M1013,Elien Claes,2026-11-09 13:33,CrossTraining
+M1034,Julie Vos,2026-11-09 19:04,CrossTraining
+M1037,Laura Janssens,2026-11-10 12:03,CrossTraining
+M1012,Dries Maes,2026-11-10 13:47,Fitness
+M1054,Tibo Smets,2026-11-10 17:58,Zwemmen
+M1041,Lisa Willems,2026-11-11 17:06,Body Pump
+M1028,Jana Vos,2026-11-11 17:27,Spinning
+M1045,Marie Leemans,2026-11-11 18:57,Spinning
+M1029,Jef Leemans,2026-11-12 07:13,Yoga
+M1045,Marie Leemans,2026-11-12 07:15,Body Pump
+M1045,Marie Leemans,2026-11-12 08:38,CrossTraining
+M1026,Ines Willems,2026-11-12 10:39,Zwemmen
+M1016,Ellen Goossens,2026-11-12 12:02,Yoga
+M1025,Ines Peeters,2026-11-12 19:05,Fitness
+M1012,Dries Maes,2026-11-12 20:19,Zwemmen
+M1013,Elien Claes,2026-11-13 07:18,Spinning
+M1011,Dries Hendrickx,2026-11-13 07:30,Yoga
+M1001,Anouk Hendrickx,2026-11-13 10:09,Zwemmen
+M1027,Jana Michiels,2026-11-13 10:48,Fitness
+M1034,Julie Vos,2026-11-13 12:51,Body Pump
+M1038,Laura Vermeulen,2026-11-13 20:14,Body Pump
+M1013,Elien Claes,2026-11-13 20:29,Fitness
+M1061,Wout Hermans,2026-11-14 07:03,Yoga
+M1044,Lotte Peeters,2026-11-14 07:14,Spinning
+M1001,Anouk Hendrickx,2026-11-14 07:48,Zwemmen
+M1044,Lotte Peeters,2026-11-14 08:23,Spinning
+M1003,Anouk Smets,2026-11-14 13:35,Zwemmen
+M1056,Vince Hermans,2026-11-15 07:11,Spinning
+M1020,Emma Wouters,2026-11-15 09:11,Fitness
+M1011,Dries Hendrickx,2026-11-15 10:10,Spinning
+M1012,Dries Maes,2026-11-15 12:19,Spinning
+M1050,Sofie Smets,2026-11-15 13:09,Yoga
+M1050,Sofie Smets,2026-11-15 13:48,Yoga
+M1012,Dries Maes,2026-11-15 17:54,Spinning
+M1012,Dries Maes,2026-11-15 18:30,Yoga
+M1043,Lotte Claes,2026-11-15 19:40,Body Pump
+M1009,Bart Peeters,2026-11-15 19:58,Zwemmen
+M1045,Marie Leemans,2026-11-15 20:24,Fitness
+M1031,Jonas Claes,2026-11-15 21:28,Fitness
+M1041,Lisa Willems,2026-11-16 12:06,Fitness
+M1038,Laura Vermeulen,2026-11-16 17:31,Fitness
+M1029,Jef Leemans,2026-11-16 17:34,Spinning
+M1025,Ines Peeters,2026-11-16 18:18,Yoga
+M1053,Stijn Wouters,2026-11-16 18:49,Fitness
+M1061,Wout Hermans,2026-11-16 20:47,CrossTraining
+M1012,Dries Maes,2026-11-17 07:28,Zwemmen
+M1044,Lotte Peeters,2026-11-17 08:36,CrossTraining
+M1004,Anouk Vos,2026-11-17 08:53,Spinning
+M1027,Jana Michiels,2026-11-17 12:13,Body Pump
+M1048,Nina Dubois,2026-11-17 12:38,Zwemmen
+M1006,Arne Janssens,2026-11-17 13:14,Yoga
+M1038,Laura Vermeulen,2026-11-17 13:40,Fitness
+M1028,Jana Vos,2026-11-17 19:48,Zwemmen
+M1025,Ines Peeters,2026-11-17 20:56,CrossTraining
+M1031,Jonas Claes,2026-11-17 21:18,Zwemmen
+M1040,Lisa Dubois,2026-11-18 07:15,CrossTraining
+M1029,Jef Leemans,2026-11-18 07:28,Fitness
+M1043,Lotte Claes,2026-11-18 10:05,Fitness
+M1004,Anouk Vos,2026-11-18 12:30,Fitness
+M1036,Laura Goossens,2026-11-18 13:44,Yoga
+M1004,Anouk Vos,2026-11-18 18:09,CrossTraining
+M1004,Anouk Vos,2026-11-19 07:54,Zwemmen
+M1009,Bart Peeters,2026-11-19 08:59,Zwemmen
+M1022,Glenn Hendrickx,2026-11-19 17:04,CrossTraining
+M1007,Bart Goossens,2026-11-19 17:05,Zwemmen
+M1050,Sofie Smets,2026-11-19 20:16,Spinning
+M1012,Dries Maes,2026-11-19 20:56,Zwemmen
+M1059,Vince Smets,2026-11-20 08:44,Body Pump
+M1024,Glenn Vos,2026-11-20 19:25,CrossTraining
+M1062,Wout Lambrechts,2026-11-20 20:58,Zwemmen
+M1018,Ellen Wouters,2026-11-21 10:01,Fitness
+M1006,Arne Janssens,2026-11-21 18:25,Fitness
+M1016,Ellen Goossens,2026-11-21 20:22,CrossTraining
+M1023,Glenn Lambrechts,2026-11-22 08:52,Spinning
+M1024,Glenn Vos,2026-11-22 10:39,Body Pump
+M1058,Vince Michiels,2026-11-22 18:12,CrossTraining
+M1050,Sofie Smets,2026-11-22 18:47,Yoga
+M1012,Dries Maes,2026-11-22 19:43,Fitness
+M1011,Dries Hendrickx,2026-11-22 20:37,Zwemmen
+M1044,Lotte Peeters,2026-11-23 08:16,Spinning
+M1013,Elien Claes,2026-11-23 08:42,Yoga
+M1004,Anouk Vos,2026-11-24 10:05,Yoga
+M1048,Nina Dubois,2026-11-24 12:24,Yoga
+M1053,Stijn Wouters,2026-11-24 17:56,Fitness
+M1043,Lotte Claes,2026-11-24 18:56,Zwemmen
+M1013,Elien Claes,2026-11-24 20:10,Zwemmen
+M1044,Lotte Peeters,2026-11-25 06:46,Yoga
+M1044,Lotte Peeters,2026-11-25 08:36,Spinning
+M1026,Ines Willems,2026-11-25 17:55,Spinning
+M1029,Jef Leemans,2026-11-25 20:12,Body Pump
+M1061,Wout Hermans,2026-11-26 08:57,Body Pump
+M1004,Anouk Vos,2026-11-26 10:32,Fitness
+M1050,Sofie Smets,2026-11-26 18:14,Yoga
+M1007,Bart Goossens,2026-11-26 18:53,CrossTraining
+M1045,Marie Leemans,2026-11-26 19:55,Fitness
+M1038,Laura Vermeulen,2026-11-26 20:48,Zwemmen
+M1046,Milan Dubois,2026-11-27 08:09,Zwemmen
+M1046,Milan Dubois,2026-11-27 10:12,Spinning
+M1017,Ellen Hendrickx,2026-11-27 12:17,Spinning
+M1017,Ellen Hendrickx,2026-11-27 17:07,Yoga
+M1028,Jana Vos,2026-11-27 17:25,Fitness
+M1001,Anouk Hendrickx,2026-11-27 17:59,Fitness
+M1008,Bart Janssens,2026-11-27 20:43,Zwemmen
+M1044,Lotte Peeters,2026-11-28 06:49,CrossTraining
+M1044,Lotte Peeters,2026-11-28 06:52,Spinning
+M1041,Lisa Willems,2026-11-28 08:26,CrossTraining
+M1044,Lotte Peeters,2026-11-28 08:37,Spinning
+M1003,Anouk Smets,2026-11-28 13:01,CrossTraining
+M1028,Jana Vos,2026-11-28 13:42,Spinning
+M1061,Wout Hermans,2026-11-28 13:54,Yoga
+M1014,Ellen Aerts,2026-11-28 19:23,Spinning
+M1004,Anouk Vos,2026-11-28 19:27,Yoga
+M1061,Wout Hermans,2026-11-29 13:59,Zwemmen
+M1044,Lotte Peeters,2026-11-30 06:19,Spinning
+M1051,Stijn Mertens,2026-11-30 10:32,CrossTraining
+M1028,Jana Vos,2026-11-30 13:02,CrossTraining
+M1016,Ellen Goossens,2026-11-30 17:55,Yoga
+M1031,Jonas Claes,2026-11-30 22:40,Zwemmen
+M1047,Niels Lambrechts,2026-12-01 12:45,Zwemmen
+M1016,Ellen Goossens,2026-12-01 12:59,Zwemmen
+M1062,Wout Lambrechts,2026-12-01 18:29,CrossTraining
+M1031,Jonas Claes,2026-12-01 20:48,Fitness
+M1003,Anouk Smets,2026-12-02 07:59,CrossTraining
+M1011,Dries Hendrickx,2026-12-02 10:29,Fitness
+M1034,Julie Vos,2026-12-03 10:24,CrossTraining
+M1047,Niels Lambrechts,2026-12-03 12:01,Yoga
+M1061,Wout Hermans,2026-12-03 12:30,Fitness
+M1050,Sofie Smets,2026-12-03 13:07,Body Pump
+M1006,Arne Janssens,2026-12-03 19:25,Yoga
+M1044,Lotte Peeters,2026-12-04 07:13,Spinning
+M1021,Glenn Coenen,2026-12-04 10:00,Zwemmen
+M1062,Wout Lambrechts,2026-12-04 12:22,Body Pump
+M1058,Vince Michiels,2026-12-04 19:09,Yoga
+M1017,Ellen Hendrickx,2026-12-04 19:25,Fitness
+M1052,Stijn Vos,2026-12-05 08:42,CrossTraining
+M1062,Wout Lambrechts,2026-12-05 13:16,Zwemmen
+M1009,Bart Peeters,2026-12-05 17:23,Spinning
+M1010,Bram Aerts,2026-12-05 19:13,Yoga
+M1029,Jef Leemans,2026-12-05 19:25,Fitness
+M1020,Emma Wouters,2026-12-06 09:08,Yoga
+M1003,Anouk Smets,2026-12-06 12:49,Spinning
+M1054,Tibo Smets,2026-12-06 18:39,Yoga
+M1026,Ines Willems,2026-12-07 07:57,Body Pump
+M1032,Jonas Michiels,2026-12-07 08:29,Body Pump
+M1029,Jef Leemans,2026-12-07 18:31,Fitness
+M1029,Jef Leemans,2026-12-08 08:31,Zwemmen
+M1032,Jonas Michiels,2026-12-08 12:27,Body Pump
+M1031,Jonas Claes,2026-12-08 21:35,Fitness
+M1062,Wout Lambrechts,2026-12-09 08:46,Fitness
+M1044,Lotte Peeters,2026-12-09 08:52,Spinning
+M1001,Anouk Hendrickx,2026-12-09 10:59,Spinning
+M1028,Jana Vos,2026-12-09 17:52,Zwemmen
+M1035,Julie Willems,2026-12-09 19:44,Zwemmen
+M1059,Vince Smets,2026-12-10 07:19,Spinning
+M1011,Dries Hendrickx,2026-12-10 17:32,Yoga
+M1040,Lisa Dubois,2026-12-10 18:32,Yoga
+M1003,Anouk Smets,2026-12-10 20:08,Fitness
+M1011,Dries Hendrickx,2026-12-10 20:20,Yoga
+M1041,Lisa Willems,2026-12-11 10:21,Zwemmen
+M1025,Ines Peeters,2026-12-11 10:24,Zwemmen
+M1058,Vince Michiels,2026-12-11 10:46,Yoga
+M1018,Ellen Wouters,2026-12-11 13:00,Body Pump
+M1004,Anouk Vos,2026-12-11 13:12,Spinning
+M1034,Julie Vos,2026-12-11 13:59,Fitness
+M1062,Wout Lambrechts,2026-12-11 17:02,Body Pump
+M1028,Jana Vos,2026-12-11 20:33,Body Pump
+M1031,Jonas Claes,2026-12-11 22:34,Zwemmen
+M1044,Lotte Peeters,2026-12-12 06:53,Spinning
+M1044,Lotte Peeters,2026-12-12 07:44,Spinning
+M1020,Emma Wouters,2026-12-12 10:30,Yoga
+M1050,Sofie Smets,2026-12-12 13:25,Spinning
+M1044,Lotte Peeters,2026-12-13 08:00,Spinning
+M1030,Jef Vermeulen,2026-12-13 08:33,Zwemmen
+M1050,Sofie Smets,2026-12-13 17:18,Zwemmen
+M1028,Jana Vos,2026-12-13 19:34,Fitness
+M1016,Ellen Goossens,2026-12-13 19:59,Body Pump
+M1013,Elien Claes,2026-12-13 20:33,Body Pump
+M1031,Jonas Claes,2026-12-13 21:47,CrossTraining
+M1002,Anouk Maes,2026-12-14 07:08,Body Pump
+M1002,Anouk Maes,2026-12-14 08:35,CrossTraining
+M1038,Laura Vermeulen,2026-12-14 08:50,Body Pump
+M1010,Bram Aerts,2026-12-14 10:07,Spinning
+M1034,Julie Vos,2026-12-14 18:20,Fitness
+M1006,Arne Janssens,2026-12-14 20:33,Spinning
+M1048,Nina Dubois,2026-12-15 13:28,Zwemmen
+M1009,Bart Peeters,2026-12-15 18:09,Yoga
+M1055,Vince Dubois,2026-12-15 19:28,Body Pump
+M1060,Wout Dubois,2026-12-16 08:07,Body Pump
+M1011,Dries Hendrickx,2026-12-16 08:29,CrossTraining
+M1001,Anouk Hendrickx,2026-12-16 13:28,Yoga
+M1021,Glenn Coenen,2026-12-16 17:02,CrossTraining
+M1016,Ellen Goossens,2026-12-16 17:34,Body Pump
+M1006,Arne Janssens,2026-12-16 19:58,Zwemmen
+M1029,Jef Leemans,2026-12-16 20:13,Body Pump
+M1031,Jonas Claes,2026-12-16 22:03,CrossTraining
+M1031,Jonas Claes,2026-12-16 22:25,Yoga
+M1044,Lotte Peeters,2026-12-17 06:05,Spinning
+M1044,Lotte Peeters,2026-12-17 08:05,Spinning
+M1018,Ellen Wouters,2026-12-18 13:07,Body Pump
+M1028,Jana Vos,2026-12-18 17:17,Body Pump
+M1043,Lotte Claes,2026-12-18 17:30,Zwemmen
+M1012,Dries Maes,2026-12-18 19:27,Fitness
+M1044,Lotte Peeters,2026-12-19 08:50,Spinning
+M1020,Emma Wouters,2026-12-19 10:57,Yoga
+M1044,Lotte Peeters,2026-12-20 08:13,Spinning
+M1011,Dries Hendrickx,2026-12-20 12:25,Spinning
+M1014,Ellen Aerts,2026-12-20 12:29,Zwemmen
+M1031,Jonas Claes,2026-12-20 20:01,Fitness
+M1042,Lotte Aerts,2026-12-21 08:17,Yoga
+M1029,Jef Leemans,2026-12-21 10:01,Body Pump
+M1038,Laura Vermeulen,2026-12-21 10:35,Body Pump
+M1052,Stijn Vos,2026-12-21 10:47,CrossTraining
+M1007,Bart Goossens,2026-12-21 12:34,Fitness
+M1046,Milan Dubois,2026-12-21 13:20,CrossTraining
+M1009,Bart Peeters,2026-12-21 17:08,CrossTraining
+M1024,Glenn Vos,2026-12-21 18:13,CrossTraining
+M1013,Elien Claes,2026-12-22 08:58,Fitness
+M1029,Jef Leemans,2026-12-22 13:22,CrossTraining
+M1045,Marie Leemans,2026-12-22 18:05,Zwemmen
+M1037,Laura Janssens,2026-12-22 18:24,CrossTraining
+M1031,Jonas Claes,2026-12-22 21:00,Fitness
+M1044,Lotte Peeters,2026-12-23 08:39,Spinning
+M1044,Lotte Peeters,2026-12-23 08:55,Spinning
+M1050,Sofie Smets,2026-12-23 13:48,Body Pump
+M1038,Laura Vermeulen,2026-12-23 18:42,Body Pump
+M1055,Vince Dubois,2026-12-23 20:49,Spinning
+M1012,Dries Maes,2026-12-24 13:45,CrossTraining
+M1026,Ines Willems,2026-12-24 17:53,Spinning
+M1044,Lotte Peeters,2026-12-25 08:22,Spinning
+M1038,Laura Vermeulen,2026-12-25 17:12,Fitness
+M1041,Lisa Willems,2026-12-25 18:54,Body Pump
+M1016,Ellen Goossens,2026-12-26 07:59,Fitness
+M1041,Lisa Willems,2026-12-26 07:59,Spinning
+M1020,Emma Wouters,2026-12-26 09:22,Yoga
+M1029,Jef Leemans,2026-12-26 10:13,Yoga
+M1057,Vince Leemans,2026-12-26 10:29,Zwemmen
+M1026,Ines Willems,2026-12-26 18:04,Fitness
+M1004,Anouk Vos,2026-12-26 18:50,Fitness
+M1054,Tibo Smets,2026-12-26 19:11,Body Pump
+M1038,Laura Vermeulen,2026-12-26 19:36,Zwemmen
+M1037,Laura Janssens,2026-12-26 19:52,Body Pump
+M1050,Sofie Smets,2026-12-26 20:27,CrossTraining
+M1022,Glenn Hendrickx,2026-12-27 07:27,Spinning
+M1010,Bram Aerts,2026-12-27 12:19,Body Pump
+M1038,Laura Vermeulen,2026-12-28 17:57,CrossTraining
+M1045,Marie Leemans,2026-12-29 07:13,Spinning
+M1041,Lisa Willems,2026-12-29 10:26,Yoga
+M1026,Ines Willems,2026-12-29 17:45,Yoga
+M1013,Elien Claes,2026-12-30 13:00,Spinning
+M1013,Elien Claes,2026-12-30 13:34,Zwemmen
+M1029,Jef Leemans,2026-12-30 13:40,Spinning
+M1056,Vince Hermans,2026-12-30 17:21,Body Pump
+M1037,Laura Janssens,2026-12-30 19:53,Body Pump
+M1055,Vince Dubois,2026-12-31 12:53,Body Pump

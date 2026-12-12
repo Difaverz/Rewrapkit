@@ -1,0 +1,15 @@
+# Project config for Codex. Codex loads it only after you trust this folder
+# (run `codex` once in this folder at 10:00 and accept). Claude also passes the
+# same values on every MCP call, so this file is a safety net.
+
+approval_policy = "never"          # don't stop to ask; the sandbox below sets the limits
+sandbox_mode = "workspace-write"   # may write only inside this project folder
+model_reasoning_effort = "medium"  # "high" only for tricky code
+
+[sandbox_workspace_write]
+network_access = false             # Claude runs npm install; Codex doesn't need the internet
+
+# Only if Codex reports a Windows sandbox error, uncomment the two lines below
+# (see learn.chatgpt.com/docs/windows/windows-sandbox):
+# [windows]
+# sandbox = "unelevated"
