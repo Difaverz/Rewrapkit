@@ -50,7 +50,7 @@ Report: files changed, checks with results, deviations.
 
 1. Read the diff (`git diff --stat`, then risky hunks), not whole files, to save usage.
 2. Re-run `npm run build` and `npx vitest run` yourself. Never trust a claimed pass.
-3. Check the AGENTS.md rules: Dutch copy only from copy.ts, no data leaves the browser, no new deps.
+3. Check the AGENTS.md rules: English copy only from copy.ts, design rules of AGENTS.md 8b, no data leaves the browser, no new deps.
 4. Accept: `git add -A && git commit -m "<step>: <what>"` and `git tag demo-ok-<n>` (local only, never push).
    Reject: send a precise fix list via `codex-reply`.
 
@@ -65,6 +65,6 @@ Report: files changed, checks with results, deviations.
 
 ## Never
 
-- Start `npm run dev` or other long-running servers (Ivan runs them).
+- Start long-running servers outside the in-app preview (use preview_start with .claude/launch.json, port 5174; Ivan allowed this).
 - Deploy, push, or touch files outside the project.
 - Add features that are not in PLAN.md without asking Ivan.

@@ -37,7 +37,9 @@ Cut features before you cut quality. A small thing that works beats a big thing 
 - Customer data never leaves the browser: no network calls with uploaded data. (This is a pitch point.)
 - No new dependency without a clear reason. Allowed: `papaparse`, `html-to-image`, `qrcode`, `vitest`
   and their `@types/*`; inside `mcp/` only: `@modelcontextprotocol/sdk` and `zod`. Anything else: ask the lead first.
-- All user-facing text is Dutch (Flemish-friendly) and comes from `src/engine/copy.ts` (section 8).
+- All user-facing text is ENGLISH (Ivan's decision, 12 Dec 11:45) and comes from `src/engine/copy.ts` (section 8).
+- Design: the owner screens are a plain, useful tool, not a marketing page (section 8b). No decorative gradients, glows,
+  blobs, grain, emoji or hype copy. Motion only for feedback and state change.
   Do not invent other copy; if you need new text, add it to `copy.ts` and flag it in your answer.
 - Never start a long-running dev server. Ivan runs `npm run dev` himself. Verify with
   `npm run build` and `npx vitest run`.
@@ -63,7 +65,7 @@ src/engine/parse.ts       CSV -> string table (papaparse, auto delimiter, UTF-8,
 src/engine/detect.ts      column role detection -> Mapping + confidence
 src/engine/normalize.ts   dates, times, amounts -> canonical rows
 src/engine/stats.ts       per-customer stats, ranking, persona
-src/engine/copy.ts        ALL Dutch strings and formatters (months, weekdays, numbers)
+src/engine/copy.ts        ALL user-facing strings (English) and formatters (months, weekdays, numbers)
 src/engine/engine.test.ts tests (section 9)
 src/ui/owner/*.tsx        Upload, Mapping, Settings, CustomerList, Editor
 src/ui/player/*.tsx       WrapPlayer, slides, ShareCard, Reward, JuryQr
@@ -118,7 +120,12 @@ Per customer, rows of the chosen year:
 - `lowActivity` = count < 5. Then: no rank slide, no persona slide, friendly copy only. Never show negative framing.
 - `rewardCode` = `WRAP26-` + 4 uppercase alphanumerics from a stable hash of customerKey.
 
-## 8. Dutch copy (put exactly this in copy.ts; `{x}` = variable)
+## 8. Copy (`{x}` = variable)
+
+The UI is now English. The Dutch table below is kept as the meaning reference; the English texts in
+`src/engine/copy.ts` are the source of truth. Money stays in euro, formatted `en-IE` (e.g. `€1,648.55`).
+
+### 8a. Original Dutch reference
 
 Unit by business type (owner picks): visits -> "Je kwam {n} keer langs." / orders -> "Je bestelde {n} keer bij ons." /
 bookings -> "Je boekte {n} keer bij ons."
@@ -151,6 +158,14 @@ Owner UI: "Wrapped voor elke zaak" · "Upload je klantenbestand (CSV)" · "Sleep
 "Naam van je zaak" · "Type" ("Bezoeken" "Bestellingen" "Boekingen") · "Cadeau voor je klanten"
 (default "10% korting op je volgende bezoek in januari") · "Merkkleur" · "Klanten" · "Bekijk Wrapped" ·
 "Je data blijft in je browser. Er wordt niets geüpload." · "{n} rijen overgeslagen (onleesbare datum)".
+
+## 8b. Design principles (Ivan, 12 Dec)
+
+- Owner screens (upload, mapping, customer list, editor) are a work tool: light neutral background, dark text, one
+  accent colour, clear hierarchy, real tables, tabular numbers, visible focus states, empty/error states. No hero
+  slogans, no gradients, no decorative animation. Follow the website-polish checklist.
+- The customer story (player, share card) may be bold: solid colours from the brand colour, big type, motion only to
+  explain state (slide entrance, count-up, chart growing, progress). No emoji, no grain, no blobs.
 
 ## 9. Acceptance tests (engine.test.ts must assert these)
 
