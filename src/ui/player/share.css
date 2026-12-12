@@ -1,4 +1,5 @@
 .share-card {
+  --share-unit: 1px;
   position: fixed;
   top: 0;
   left: -10000px;
@@ -8,9 +9,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 48px;
+  gap: calc(48 * var(--share-unit));
   overflow: hidden;
-  padding: 104px 86px 88px;
+  padding: calc(104 * var(--share-unit)) calc(86 * var(--share-unit)) calc(88 * var(--share-unit));
   color: #fff8f4;
   background:
     radial-gradient(ellipse at 98% 7%, #ff8a7b86 0%, transparent 36%),
@@ -22,14 +23,14 @@
 .share-card__header {
   display: grid;
   justify-items: start;
-  gap: 34px;
+  gap: calc(34 * var(--share-unit));
 }
 
 .share-card__logo {
   width: auto;
   height: auto;
-  max-width: 260px;
-  max-height: 120px;
+  max-width: calc(260 * var(--share-unit));
+  max-height: calc(120 * var(--share-unit));
   object-fit: contain;
 }
 
@@ -46,7 +47,7 @@
 
 .share-card__header h1 {
   margin: 0;
-  font-size: 84px;
+  font-size: calc(84 * var(--share-unit));
   line-height: 1;
   letter-spacing: -.06em;
   font-weight: 850;
@@ -56,7 +57,7 @@
 .share-card__total strong {
   display: block;
   color: #ffd2b2;
-  font-size: 244px;
+  font-size: calc(244 * var(--share-unit));
   font-weight: 900;
   letter-spacing: -.09em;
   line-height: .96;
@@ -64,8 +65,8 @@
 }
 
 .share-card__total p {
-  margin: 22px 0 0;
-  font-size: 54px;
+  margin: calc(22 * var(--share-unit)) 0 0;
+  font-size: calc(54 * var(--share-unit));
   line-height: 1.1;
   letter-spacing: -.03em;
   font-weight: 700;
@@ -73,29 +74,38 @@
 
 .share-card__highlights {
   display: grid;
-  gap: 16px;
+  gap: calc(16 * var(--share-unit));
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 .share-card__highlights li {
-  padding: 27px 32px;
-  border: 2px solid #fff3fe47;
-  border-radius: 30px;
+  padding: calc(27 * var(--share-unit)) calc(32 * var(--share-unit));
+  border: calc(2 * var(--share-unit)) solid #fff3fe47;
+  border-radius: calc(30 * var(--share-unit));
   background: #fff3fe19;
-  font-size: 43px;
+  font-size: calc(43 * var(--share-unit));
   line-height: 1.15;
   font-weight: 700;
 }
 
 .share-card__footer {
-  border-top: 2px solid #fff3fe50;
-  padding-top: 30px;
+  border-top: calc(2 * var(--share-unit)) solid #fff3fe50;
+  padding-top: calc(30 * var(--share-unit));
   color: #f0d7ef;
-  font-size: 38px;
+  font-size: calc(38 * var(--share-unit));
   font-weight: 650;
   line-height: 1.1;
+}
+
+.share-card--preview {
+  --share-unit: calc(100cqw / 1080);
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(46 * var(--share-unit));
 }
 
 .share-qr-image {

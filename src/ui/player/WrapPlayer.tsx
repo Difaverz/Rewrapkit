@@ -16,7 +16,7 @@ interface WrapPlayerProps {
 }
 
 const slideDuration = 6000;
-const hueOffsets = [0, 32, 90, 150, 210, 265, 312, 345];
+const hueOffsets = [0, 25, -25, 35, -35, 18, -18, 8];
 
 function brandHue(color: string) {
   if (!/^#[\da-f]{6}$/i.test(color)) return 262;
@@ -125,12 +125,13 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
     setPointerHeld(false);
   }
 
-  const hue = brandHue(settings.brandColor) + (hueOffsets[current] ?? 0);
+  const hue = brandHue(settings.brandColor);
   return (
     <div className={`wrap-stage ${preview ? 'wrap-stage--preview' : 'wrap-stage--standalone'}`}>
       <div
         className="story-frame"
-        style={{ '--story-hue': hue, '--story-duration': `${slideDuration}ms` } as CSSProperties}
+        data-slide={slide?.id}
+        style={{ '--story-hue': hue, '--story-slide-hue': hue + (hueOffsets[current] ?? 0), '--story-duration': `${slideDuration}ms` } as CSSProperties}
         ref={frameRef}
         tabIndex={0}
         onPointerDown={onPointerDown}
@@ -185,7 +186,7 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
           </div>
         </header>
         {slide ? (
-          <Slide key={slide.id} slide={slide} stats={stats} settings={settings} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
+          <Slide key={slide.id} slide={slide} stats={stats} settings={settings} ctx={ctx} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
         ) : <p className="story-frame__empty">{PLAYER.noSlides}</p>}
         {slide && !playing && (
           <div className="story-start">

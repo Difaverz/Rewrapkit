@@ -158,6 +158,10 @@ export function slideVars(stats: CustomerStats, settings: Settings, ctx: WrapCon
   };
 }
 
+function capitalizeTitle(title: string): string {
+  return title.replace(/^(\s*)(\p{L})/u, (_, space: string, letter: string) => space + letter.toLocaleUpperCase('nl-BE'));
+}
+
 export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapContext): SlideText[] {
   const vars = slideVars(stats, settings, ctx);
   const slides: SlideText[] = [];
@@ -192,7 +196,7 @@ export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapCo
     const slideVariables = { ...vars, count };
     slides.push({
       id,
-      title: fillTemplate(override?.title ?? title, slideVariables),
+      title: capitalizeTitle(fillTemplate(override?.title ?? title, slideVariables)),
       subtitle: fillTemplate(override?.subtitle ?? subtitle, slideVariables),
     });
   }

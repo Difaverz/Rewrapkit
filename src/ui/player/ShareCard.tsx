@@ -12,10 +12,11 @@ interface ShareCardProps {
   stats: CustomerStats;
   settings: Settings;
   ctx: WrapContext;
+  preview?: boolean;
 }
 
 export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(function ShareCard(
-  { stats, settings, ctx },
+  { stats, settings, ctx, preview = false },
   ref,
 ) {
   const vars = slideVars(stats, settings, ctx);
@@ -29,7 +30,7 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(function Sha
   return (
     <div
       ref={ref}
-      className="share-card"
+      className={preview ? 'share-card share-card--preview' : 'share-card'}
       style={{ '--share-brand': settings.brandColor } as CSSProperties}
       aria-hidden="true"
     >

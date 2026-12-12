@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { fillTemplate, formatNumber, MONTHS, PLAYER, SHARE_COPY } from '../../engine/copy';
-import type { CustomerStats, Persona, Settings, SlideText } from '../../engine/types';
+import type { CustomerStats, Persona, Settings, SlideText, WrapContext } from '../../engine/types';
+import { ShareCard } from './ShareCard';
 
 const personaEmoji: Record<Persona, string> = {
   vroegeVogel: '🐦',
@@ -15,6 +16,7 @@ interface SlideProps {
   slide: SlideText;
   stats: CustomerStats;
   settings: Settings;
+  ctx: WrapContext;
   active: boolean;
   onShare?: () => void;
   rewardSlot?: ReactNode;
@@ -63,9 +65,22 @@ function MonthChart({ stats }: { stats: CustomerStats }) {
   );
 }
 
-export function Slide({ slide, stats, settings, active, onShare, rewardSlot }: SlideProps) {
+export function Slide({ slide, stats, settings, ctx, active, onShare, rewardSlot }: SlideProps) {
   let visual: ReactNode;
   switch (slide.id) {
+    case 'intro':
+      visual = settings.logo
+        ? <img className="story-slide__logo" src={settings.logo} alt="" />
+        : (
+          <div className="story-slide__intro" aria-hidden="true">
+            <strong>{ctx.year}</strong>
+            <span>{settings.businessName}</span>
+          </div>
+        );
+      break;
+    case 'totaal':
+      visual = <AnimatedCount count={stats.count} active={active} />;
+      break;
     case 'favoriet':
       visual = <span className="story-slide__sticker" aria-hidden="true">{stats.topItem}</span>;
       break;
@@ -77,7 +92,7 @@ export function Slide({ slide, stats, settings, active, onShare, rewardSlot }: S
       break;
     case 'rang':
       visual = (
-        <span className="story-slide__rank" aria-hidden="true">
+        <span className="story-slide__rank" data-first={stats.rank === 1} aria-hidden="true">
           {stats.rank === 1 ? '#1' : fillTemplate(PLAYER.top, { top: formatNumber(stats.topPercent, 0) })}
         </span>
       );
@@ -88,24 +103,26 @@ export function Slide({ slide, stats, settings, active, onShare, rewardSlot }: S
       );
       break;
     case 'deelkaart':
-      visual = onShare && <button className="story-action" type="button" onClick={onShare}>{SHARE_COPY.share}</button>;
+      visual = (
+        <div className="story-share-preview">
+          <ShareCard stats={stats} settings={settings} ctx={ctx} preview />
+        </div>
+      );
       break;
   }
 
   return (
     <section className={`story-slide story-slide--${slide.id}`} aria-live="polite">
-      {slide.id === 'intro' && (
-        <div className="story-slide__intro" aria-hidden="true">
-          {settings.logo && <img className="story-slide__logo" src={settings.logo} alt="" />}
-          <span className="story-slide__name">{stats.firstName}</span>
-        </div>
-      )}
-      {slide.id === 'totaal' && <AnimatedCount count={stats.count} active={active} />}
-      <h1 className="story-slide__title">{slide.title}</h1>
-      {slide.subtitle && (slide.id !== 'intro' || slide.subtitle !== PLAYER.start) && (
-        <p className="story-slide__subtitle">{slide.subtitle}</p>
-      )}
-      {visual && <div className="story-slide__visual">{visual}</div>}
+      <div className="story-slide__visual">{visual}</div>
+      <div className="story-slide__copy">
+        <h1 className="story-slide__title">{slide.title}</h1>
+        {slide.subtitle && (slide.id !== 'intro' || slide.subtitle !== PLAYER.start) && (
+          <p className="story-slide__subtitle">{slide.subtitle}</p>
+        )}
+        {slide.id === 'deelkaart' && onShare && (
+          <button className="story-action" type="button" onClick={onShare}>{SHARE_COPY.share}</button>
+        )}
+      </div>
     </section>
   );
 }

@@ -12,19 +12,30 @@
 .story-frame {
   position: relative;
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
   width: min(100%, 51.75dvh);
   height: min(92dvh, calc(100vw * 16 / 9));
   overflow: hidden;
   border-radius: 2rem;
   color: #fffaf3;
-  background: linear-gradient(147deg,
-    hsl(calc(var(--story-hue) + 35) 77% 12%) 5%,
-    hsl(var(--story-hue) 79% 25%) 51%,
-    hsl(calc(var(--story-hue) - 48) 83% 30%) 100%);
+  --story-angle: 147deg;
+  --story-mid-lightness: 26%;
+  background: linear-gradient(var(--story-angle),
+    hsl(var(--story-hue) 72% 13%) 3%,
+    hsl(var(--story-slide-hue) 76% var(--story-mid-lightness)) 53%,
+    hsl(var(--story-hue) 71% 21%) 100%);
   box-shadow: 0 1.6rem 5rem #100719a0;
   touch-action: pan-y;
 }
+
+.story-frame[data-slide='totaal'],
+.story-frame[data-slide='rang'] { --story-angle: 174deg; --story-mid-lightness: 32%; }
+
+.story-frame[data-slide='favoriet'],
+.story-frame[data-slide='topmaand'] { --story-angle: 118deg; --story-mid-lightness: 29%; }
+
+.story-frame[data-slide='ritme'],
+.story-frame[data-slide='deelkaart'] { --story-angle: 202deg; --story-mid-lightness: 34%; }
 
 .story-frame:focus:not(:focus-visible) { outline: none; }
 
@@ -40,7 +51,8 @@
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: repeating-linear-gradient(130deg, #fff0 0 19px, #ffffff0f 20px, #fff0 21px 42px);
+  background-image: repeating-radial-gradient(circle at 0 0, #ffffff15 0 .45px, transparent .6px 2.8px);
+  background-size: 4px 5px;
   pointer-events: none;
 }
 
@@ -53,20 +65,20 @@
   border-radius: 40% 60% 65% 35%;
   filter: blur(55px);
   opacity: .8;
-  animation: story-drift 14s ease-in-out infinite alternate;
+  animation: story-drift 22s ease-in-out infinite alternate;
 }
 
 .story-frame__texture::before {
   top: -25%;
   right: -60%;
-  background: hsl(calc(var(--story-hue) + 41) 92% 61% / .65);
+  background: hsl(var(--story-slide-hue) 86% 60% / .58);
 }
 
 .story-frame__texture::after {
   bottom: -34%;
   left: -54%;
-  background: hsl(calc(var(--story-hue) - 43) 95% 58% / .66);
-  animation-delay: -7s;
+  background: hsl(var(--story-hue) 91% 55% / .36);
+  animation-delay: -11s;
 }
 
 .story-frame__header {
@@ -128,85 +140,88 @@
 
 .story-slide {
   position: absolute;
-  inset: 4.65rem 0 max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-  align-items: flex-start;
-  gap: clamp(.55rem, 3cqw, 1rem);
-  padding: .4rem clamp(1.25rem, 7cqw, 2.35rem) 1rem;
-  overflow-y: auto;
+  inset: max(4.5rem, calc(env(safe-area-inset-top) + 4rem)) 0 max(6cqh, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: minmax(0, 7fr) minmax(min-content, 4fr);
   overflow-wrap: anywhere;
-  scrollbar-width: thin;
+}
+
+.story-slide__visual {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  animation: story-reveal .65s .08s ease-out both;
+}
+
+.story-slide__copy {
+  align-self: end;
+  display: grid;
+  gap: clamp(.55rem, 3cqw, 1rem);
+  min-width: 0;
+  padding-inline: 8%;
 }
 
 .story-slide__title,
 .story-slide__subtitle { margin: 0; }
 
 .story-slide__title {
-  font-size: clamp(2rem, 10.2cqw, 4.2rem);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: clamp(1.6rem, min(10cqw, 6.7cqh), 4.2rem);
   letter-spacing: -.06em;
-  line-height: .96;
+  line-height: .99;
   text-wrap: balance;
-  animation: story-reveal .58s .06s ease-out both;
+  animation: story-reveal .58s .16s ease-out both;
 }
 
 .story-slide__subtitle {
-  max-width: 28ch;
-  color: #fff9ec;
-  font-size: clamp(.95rem, 5cqw, 1.35rem);
+  max-width: 34ch;
+  color: rgb(255 249 236 / 85%);
+  font-size: clamp(.9rem, min(4.8cqw, 3.2cqh), 1.45rem);
   font-weight: 560;
-  line-height: 1.35;
+  line-height: 1.3;
   text-wrap: pretty;
-  animation: story-reveal .58s .17s ease-out both;
-}
-
-.story-slide__intro,
-.story-slide__number,
-.story-slide__visual {
-  animation: story-reveal .65s .24s ease-out both;
+  animation: story-reveal .58s .27s ease-out both;
 }
 
 .story-slide__intro {
   display: grid;
-  gap: .8rem;
-  max-width: 100%;
+  justify-items: center;
+  gap: .75rem;
+  max-width: 84%;
+  text-align: center;
+}
+
+.story-slide__intro strong,
+.story-slide__number {
+  display: block;
+  color: #ffdaac;
+  font-size: clamp(3rem, min(38cqw, 27cqh), 15rem);
+  font-weight: 900;
+  letter-spacing: -.09em;
+  line-height: .88;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-slide__intro strong { font-size: clamp(3rem, min(32cqw, 23cqh), 13rem); }
+
+.story-slide__intro span {
+  color: #fff9ec;
+  font-size: clamp(.9rem, 4.8cqw, 1.35rem);
+  letter-spacing: .03em;
+  font-weight: 700;
 }
 
 .story-slide__logo {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 9rem;
-  max-height: 4rem;
+  width: 65cqw;
+  height: 28cqh;
   object-fit: contain;
 }
 
-.story-slide__name {
-  display: block;
-  font-size: clamp(3rem, 19cqw, 8rem);
-  font-weight: 900;
-  letter-spacing: -.09em;
-  line-height: .85;
-  color: #ffdaac;
-}
-
-.story-slide__number {
-  display: block;
-  font-size: clamp(4rem, 31cqw, 10rem);
-  font-weight: 900;
-  letter-spacing: -.09em;
-  line-height: .85;
-  font-variant-numeric: tabular-nums;
-  color: #ffdaac;
-}
-
 .story-count-static { display: none; }
-
-.story-slide__visual {
-  max-width: 100%;
-  margin-top: clamp(.3rem, 3cqw, 1.25rem);
-}
 
 .story-slide__sticker,
 .story-slide__code {
@@ -221,27 +236,30 @@
 }
 
 .story-slide__sticker {
+  width: 70cqw;
+  max-height: 35cqh;
+  overflow: hidden;
   border: 3px solid #fffaf3;
   transform: rotate(-6deg);
   box-shadow: 0 .45rem #22142b85;
-  font-size: clamp(1.35rem, 9.5cqw, 3rem);
+  font-size: clamp(1.35rem, min(11cqw, 6.8cqh), 3.8rem);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .story-slide__emoji {
   display: block;
-  font-size: clamp(3.2rem, 24cqw, 8rem);
-  line-height: 1.15;
+  font-size: clamp(3.2rem, min(45cqw, 35cqh), 15rem);
+  line-height: 1.1;
   filter: drop-shadow(0 .55rem .65rem #11091c82);
 }
 
-.story-slide--topmaand .story-slide__visual { width: 100%; }
-
 .story-months {
-  width: 100%;
-  min-height: clamp(5.5rem, 34cqw, 11rem);
+  width: 85cqw;
+  height: min(35cqh, 90%);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: .25rem;
+  gap: .35rem;
 }
 
 .story-month {
@@ -249,7 +267,7 @@
   grid-template-rows: 1fr auto;
   text-align: center;
   color: #ffffffcf;
-  font-size: clamp(.58rem, 3cqw, .82rem);
+  font-size: clamp(.65rem, 3.4cqw, 1rem);
   font-weight: 700;
 }
 
@@ -279,27 +297,49 @@
   background: linear-gradient(116deg, #ffdbad 35%, #fff 49%, #ffdbad 63%) 100% / 230% 100%;
   background-clip: text;
   color: transparent;
-  font-size: clamp(3.4rem, 20cqw, 7rem);
+  font-size: clamp(2.6rem, min(21cqw, 22cqh), 9rem);
   font-weight: 900;
   letter-spacing: -.08em;
   line-height: 1;
+  white-space: nowrap;
   animation: story-shine 4s ease-in-out infinite;
 }
 
+.story-slide__rank[data-first='true'] {
+  font-size: clamp(3.4rem, min(40cqw, 33cqh), 15rem);
+}
+
 .story-slide__code {
+  max-width: 84cqw;
   font-family: ui-monospace, Consolas, monospace;
   font-size: clamp(.9rem, 5.5cqw, 1.4rem);
 }
+
+.story-slide__visual .reward-qr .share-qr-image { width: min(55cqw, 34cqh); }
+
+.story-share-preview {
+  width: min(70cqw, 25.3cqh);
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  transform: rotate(-6deg);
+  box-shadow: 0 .9rem 2.5rem #11091ca0;
+  border-radius: .65rem;
+}
+
+.story-slide__copy .story-action { justify-self: start; }
 
 .story-start {
   position: absolute;
   z-index: 2;
   inset: 0;
   display: grid;
-  place-items: end center;
-  padding: 1rem 1rem max(2rem, env(safe-area-inset-bottom));
-  background: linear-gradient(0deg, #1d112eee, transparent 40%);
+  justify-items: center;
+  align-items: start;
+  padding-top: 57cqh;
+  pointer-events: none;
 }
+
+.story-start .story-action { pointer-events: auto; }
 
 .story-action {
   min-height: 3rem;
@@ -342,8 +382,6 @@
 
   .story-slide__title,
   .story-slide__subtitle,
-  .story-slide__intro,
-  .story-slide__number,
   .story-slide__visual,
   .story-month__bar { animation-name: story-fade; }
 
