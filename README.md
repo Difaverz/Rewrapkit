@@ -1,4 +1,14 @@
-# Rewrapkit
+<p align="center">
+  <img src="docs/header.svg" alt="Rewrapkit: a Wrapped-style year in review for every customer of any business" width="100%">
+</p>
+
+<p align="center">
+  <b>Upload a CSV &middot; design the story &middot; show it on any website or app</b><br>
+  <a href="#use-it-in-your-website-or-app">Add it to your site</a> &middot;
+  <a href="#design-the-story-constructor">Design the story</a> &middot;
+  <a href="#let-claude-design-the-wrap">Let Claude design it</a> &middot;
+  <a href="docs/FORMAT.md">Package format</a>
+</p>
 
 Rewrapkit turns a CSV of customer activity into a personalised year-in-review story for each customer. Businesses design the slides in a drag-and-drop constructor, add a reward, and export a portable package or shareable story image.
 

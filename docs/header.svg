@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3a0d3f"/>
+      <stop offset=".35" stop-color="#e0352b"/>
+      <stop offset=".65" stop-color="#f0a23a"/>
+      <stop offset="1" stop-color="#c94bd8"/>
+    </linearGradient>
+    <radialGradient id="aurora" cx=".5" cy=".55" r=".7">
+      <stop offset="0" stop-color="#19d3b0"/>
+      <stop offset=".45" stop-color="#0b5f52"/>
+      <stop offset="1" stop-color="#03110f"/>
+    </radialGradient>
+    <linearGradient id="waves" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1530"/>
+      <stop offset="1" stop-color="#2f5fae"/>
+    </linearGradient>
+    <clipPath id="screen"><rect width="196" height="400" rx="30"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="470" fill="#14161c"/>
+
+  <g transform="translate(72 0)">
+    <rect y="132" width="52" height="52" rx="12" fill="#e4572e"/>
+    <text x="26" y="170" font-size="32" font-weight="800" fill="#fff" text-anchor="middle">R</text>
+    <text x="72" y="172" font-size="46" font-weight="800" fill="#f3f4f6" letter-spacing="-.5">Rewrapkit</text>
+    <text y="236" font-size="26" font-weight="600" fill="#e9ecf1">A Wrapped-style year in review</text>
+    <text y="270" font-size="26" font-weight="600" fill="#e9ecf1">for every customer of any business.</text>
+    <text y="318" font-size="19" fill="#a3aab6">One CSV in. One line of HTML out.</text>
+    <text y="346" font-size="19" fill="#a3aab6">Data stays in the browser.</text>
+  </g>
+
+  <!-- three story screens -->
+  <g transform="translate(640 34) rotate(-6 98 200)" filter="url(#shadow)">
+    <g clip-path="url(#screen)">
+      <rect width="196" height="400" fill="url(#waves)"/>
+      <path d="M0 250 C60 215 120 290 196 240 V400 H0Z" fill="#3d6cc0" opacity=".45"/>
+      <path d="M0 310 C70 285 130 345 196 300 V400 H0Z" fill="#5b86d6" opacity=".4"/>
+      <text x="20" y="128" font-size="62" font-weight="800" fill="#fff">118</text>
+      <text x="20" y="158" font-size="15" font-weight="700" fill="#fff">visits this year, Lotte</text>
+    </g>
+    <rect width="196" height="400" rx="30" fill="none" stroke="#0a0a0b" stroke-width="8"/>
+  </g>
+
+  <g transform="translate(850 20)" filter="url(#shadow)">
+    <g clip-path="url(#screen)">
+      <rect width="196" height="400" fill="url(#silk)"/>
+      <text x="20" y="96" font-size="15" font-weight="700" fill="#fff" opacity=".85">Your top month</text>
+      <text x="20" y="136" font-size="40" font-weight="800" fill="#fff">June</text>
+      <g fill="#fff">
+        <rect x="22" y="300" width="10" height="30" rx="2" opacity=".6"/>
+        <rect x="36" y="290" width="10" height="40" rx="2" opacity=".6"/>
+        <rect x="50" y="280" width="10" height="50" rx="2" opacity=".6"/>
+        <rect x="64" y="285" width="10" height="45" rx="2" opacity=".6"/>
+        <rect x="78" y="270" width="10" height="60" rx="2" opacity=".6"/>
+        <rect x="92" y="240" width="10" height="90" rx="2"/>
+        <rect x="106" y="262" width="10" height="68" rx="2" opacity=".6"/>
+        <rect x="120" y="275" width="10" height="55" rx="2" opacity=".6"/>
+        <rect x="134" y="283" width="10" height="47" rx="2" opacity=".6"/>
+        <rect x="148" y="278" width="10" height="52" rx="2" opacity=".6"/>
+        <rect x="162" y="292" width="10" height="38" rx="2" opacity=".6"/>
+      </g>
+    </g>
+    <rect width="196" height="400" rx="30" fill="none" stroke="#0a0a0b" stroke-width="8"/>
+  </g>
+
+  <g transform="translate(1060 34) rotate(6 98 200)" filter="url(#shadow)">
+    <g clip-path="url(#screen)">
+      <rect width="196" height="400" fill="url(#aurora)"/>
+      <path d="M-10 230 C50 170 130 290 210 200" stroke="#7ff5dc" stroke-width="3" fill="none" opacity=".8"/>
+      <text x="20" y="104" font-size="15" font-weight="700" fill="#fff" opacity=".85">Top</text>
+      <text x="20" y="150" font-size="52" font-weight="800" fill="#fff">1%</text>
+      <rect x="48" y="282" width="100" height="100" rx="8" fill="#fff"/>
+      <g fill="#111">
+        <rect x="58" y="292" width="24" height="24"/><rect x="114" y="292" width="24" height="24"/><rect x="58" y="348" width="24" height="24"/>
+        <rect x="90" y="300" width="8" height="8"/><rect x="98" y="316" width="8" height="8"/><rect x="90" y="332" width="16" height="8"/>
+        <rect x="114" y="332" width="8" height="16"/><rect x="130" y="348" width="8" height="8"/><rect x="98" y="356" width="8" height="16"/>
+      </g>
+    </g>
+    <rect width="196" height="400" rx="30" fill="none" stroke="#0a0a0b" stroke-width="8"/>
+  </g>
+</svg>
