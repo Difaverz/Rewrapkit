@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SETTINGS, loadDataset, UI } from './engine';
-import type { BusinessType, Dataset, Mapping as ColumnMapping, Settings } from './engine';
+import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
 import type { Example } from './ui/owner/Upload';
 import { WrapPlayer } from './ui/player/WrapPlayer';
+import { ShareCard, shareCard } from './ui/player/ShareCard';
+import { RewardPage, RewardQr } from './ui/player/Reward';
+import { JuryQr } from './ui/player/JuryQr';
 
 type Route =
   | { page: 'wrapped'; customerKey: string }
-  | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'reward' | 'unknown' };
+  | { page: 'reward'; code: string }
+  | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'unknown' };
 
 const settingsKey = 'wrapped.settings';
 
@@ -51,7 +55,8 @@ function readRoute(): Route {
   if (hash === '#/kolommen') return { page: 'mapping' };
   if (hash === '#/klanten') return { page: 'customers' };
   if (hash === '#/editor') return { page: 'editor' };
-  if (/^#\/reward\/[^/]+$/.test(hash)) return { page: 'reward' };
+  const reward = /^#\/reward\/([^/]+)$/.exec(hash);
+  if (reward) return { page: 'reward', code: reward[1] };
   const wrapped = /^#\/wrap\/([^/]+)$/.exec(hash);
   if (wrapped) {
     try {
@@ -120,7 +125,7 @@ export default function App() {
       );
       if (dataset && customer) {
         return (
-          <WrapPlayer
+          <WrapView
             key={route.customerKey}
             stats={customer}
             settings={isDemo ? exampleSettings('gym', DEFAULT_SETTINGS) : settings}
@@ -134,11 +139,19 @@ export default function App() {
         );
       }
     }
+    if (route.page === 'reward') {
+      return <RewardPage code={route.code} settings={settings} />;
+    }
     if (route.page === 'upload' || route.page === 'mapping' || route.page === 'customers') {
-      return <Upload onLoad={loadCsv} />;
+      return (
+        <>
+          <Upload onLoad={loadCsv} />
+          <JuryQr />
+        </>
+      );
     }
 
-    const title = route.page === 'editor' ? UI.editorTitle : route.page === 'reward' ? UI.rewardTitle : UI.unknownRoute;
+    const title = route.page === 'editor' ? UI.editorTitle : UI.unknownRoute;
     return (
       <section className="route-card" aria-labelledby="route-title">
         <h1 id="route-title">{title}</h1>
@@ -148,4 +161,18 @@ export default function App() {
   }
 
   return <main className="app">{renderRoute()}</main>;
+}
+
+function WrapView(props: { stats: CustomerStats; settings: Settings; ctx: WrapContext; onExit: () => void }) {
+  const card = useRef<HTMLDivElement>(null);
+  return (
+    <>
+      <WrapPlayer
+        {...props}
+        rewardSlot={<RewardQr code={props.stats.rewardCode} />}
+        onShare={() => { if (card.current) void shareCard(card.current, props.stats.firstName); }}
+      />
+      <ShareCard ref={card} stats={props.stats} settings={props.settings} ctx={props.ctx} />
+    </>
+  );
 }
