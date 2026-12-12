@@ -1,4 +1,4 @@
-# STATUS (13:30) · last tag demo-ok-6 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
+# STATUS (13:30) · last tag demo-ok-7 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
 
 Done: engine + tests (18), English tool UI, editor, story player + palette, share card, reward QR, jury QR, 3D phone,
 Wrap package / CSV / settings export (engine), README, docs/FORMAT.md, MCP server (4 tools),
@@ -14,5 +14,5 @@ embed kit (demo-ok-2), owner visual pass (demo-ok-3), slide constructor: blocks,
 | P5 | Demo prep: video recording (#/showcase + real flow), pitch text, final deploy demo-ok-N | Ivan + Claude | 15:30 | video recorded, link live |
 | -- | 15:30 feature freeze · 15:50 stop building | | | |
 
-Doing: Codex 016 validates customSlides on import + docs (worker stalled, requeued 13:29).
+Doing: nothing queued. Codex 016 (custom slides import checks + docs) merged as demo-ok-7.
 Known issues: none open. Not yet tested on a real phone.
