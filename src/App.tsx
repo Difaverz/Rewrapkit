@@ -63,15 +63,10 @@ function HomeShowcase() {
     return { ...base, customSlides: pick };
   }, []);
   const lotte = demo.stats.customers.find(({ name }) => name === 'Lotte Peeters') ?? demo.stats.customers[0];
-  const [cycle, setCycle] = useState(0);
-  useEffect(() => {
-    const timer = window.setInterval(() => setCycle((n) => n + 1), settings.customSlides.length * 6000 + 1200);
-    return () => window.clearInterval(timer);
-  }, [settings]);
   if (!lotte) return null;
   return (
     <Phone3D fill={0.92}>
-      <WrapPlayer key={cycle} stats={lotte} settings={settings} ctx={wrapContext(demo)} autoplay muted keyboardScope="frame" />
+      <WrapPlayer stats={lotte} settings={settings} ctx={wrapContext(demo)} autoplay muted loop keyboardScope="frame" />
     </Phone3D>
   );
 }

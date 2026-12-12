@@ -18,6 +18,8 @@ interface WrapPlayerProps {
   autoplay?: boolean;
   muted?: boolean;
   keyboardScope?: 'window' | 'frame';
+  /** Wrap around at both ends (home showcase). */
+  loop?: boolean;
   onShare?: () => void;
   rewardSlot?: ReactNode;
   onExit?: () => void;
@@ -31,7 +33,7 @@ function isInteractive(target: EventTarget | null) {
 
 export function WrapPlayer({
   stats, settings, ctx, preview = false, startAt, storySlides,
-  autoplay = false, muted: audioDisabled = false, keyboardScope = 'window', onShare, rewardSlot, onExit,
+  autoplay = false, muted: audioDisabled = false, keyboardScope = 'window', loop = false, onShare, rewardSlot, onExit,
 }: WrapPlayerProps) {
   type Entry = { id: string; text?: SlideText; custom?: CustomSlide };
   const custom = settings.customSlides;
@@ -60,8 +62,12 @@ export function WrapPlayer({
   }, [startAt, requestedPosition]);
 
   const navigate = useCallback((delta: number) => {
-    setPosition((previous) => Math.max(0, Math.min(last, Math.min(previous, last) + delta)));
-  }, [last]);
+    setPosition((previous) => {
+      const next = Math.min(previous, last) + delta;
+      if (loop && last > 0) return (next + last + 1) % (last + 1);
+      return Math.max(0, Math.min(last, next));
+    });
+  }, [last, loop]);
 
   function start() {
     setStarted(true);
@@ -171,7 +177,7 @@ export function WrapPlayer({
                   <span
                     className="story-progress__fill story-progress__fill--timed"
                     style={{ animationPlayState: paused ? 'paused' : 'running' }}
-                    onAnimationEnd={() => { if (current < last) navigate(1); }}
+                    onAnimationEnd={() => { if (loop || current < last) navigate(1); }}
                   />
                 )}
               </span>

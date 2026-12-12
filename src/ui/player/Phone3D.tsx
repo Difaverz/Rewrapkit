@@ -350,7 +350,11 @@ export function Phone3D({ children, className, fill = 0.85 }: Phone3DProps) {
         fallback.hidden = true;
         layers.hidden = false;
         // Fade the finished phone in after its first frame, instead of showing a half-built one.
-        requestAnimationFrame(() => { if (!disposed) host.classList.add('is-ready'); });
+        requestAnimationFrame(() => {
+          if (disposed) return;
+          host.classList.add('is-ready');
+          window.dispatchEvent(new Event('phone3d-ready'));
+        });
         observer.observe(host);
         window.addEventListener('pointermove', onPointerMove, { passive: true });
         window.addEventListener('blur', resetPivot);
