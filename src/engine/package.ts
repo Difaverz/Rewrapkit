@@ -1,4 +1,5 @@
 import { MONTHS, SLIDE_IDS, slideTexts, UI } from './copy';
+import { SLIDE_LAYOUTS } from './layout';
 import type {
   Block, BlockKind, CustomerStats, CustomSlide, Dataset, Mapping, Role, Settings,
   SlideId, SlideOverride, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
@@ -34,6 +35,9 @@ export function buildPackage(
     }));
   }
   if (exportSettings.examples) exportSettings.examples = { ...exportSettings.examples };
+  if (exportSettings.colors) exportSettings.colors = exportSettings.colors.map((color) => ({ ...color }));
+  if (exportSettings.images) exportSettings.images = exportSettings.images.map((image) => ({ ...image }));
+  if (exportSettings.values) exportSettings.values = exportSettings.values.map((value) => ({ ...value }));
 
   const { normalized, stats } = dataset;
   const ctx = { year: normalized.year, hasAmount: normalized.hasAmount, totalCustomers: stats.totalCustomers };
@@ -91,6 +95,22 @@ function inRange(value: unknown, min: number, max: number): value is number {
   return isNumber(value) && value >= min && value <= max;
 }
 
+function limitedString(value: unknown, max: number): value is string {
+  return typeof value === 'string' && value.length <= max;
+}
+
+function optionalId(value: unknown): boolean {
+  return value === undefined || limitedString(value, 64);
+}
+
+function namedEntry(value: unknown): value is Record<string, unknown> & { id: string; name: string } {
+  return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string';
+}
+
+function optionalList(value: unknown, max: number, check: (entry: unknown) => boolean): boolean {
+  return value === undefined || (Array.isArray(value) && value.length <= max && arrayOf(value, check));
+}
+
 function isBlockImage(value: unknown): value is string {
   if (typeof value !== 'string' || value.length >= maxBlockImageBytes) return false;
   if (value === '') return true;
@@ -109,6 +129,7 @@ function isBlock(value: unknown): value is Block {
   if (!isRecord(value) || typeof value.id !== 'string' || !member(blockKinds, value.kind)) return false;
   const { x, y, w, h, text, size, weight, align, color, italic, uppercase, src } = value;
   return [x, y, w, h].every((position) => inRange(position, -50, 150))
+    && optionalId(value.colorId) && optionalId(value.imageId)
     && (text === undefined || (typeof text === 'string' && text.length <= 500))
     && (size === undefined || inRange(size, 0.5, 80))
     && (weight === undefined || (inRange(weight, 100, 900) && Number.isInteger(weight)))
@@ -122,6 +143,8 @@ function isBlock(value: unknown): value is Block {
 function isCustomSlide(value: unknown): value is CustomSlide {
   return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string'
     && member(slideThemes, value.theme)
+    && optionalId(value.bgColorId)
+    && (value.layout === undefined || member(SLIDE_LAYOUTS, value.layout))
     && (value.show === undefined || member(slideShows, value.show))
     && Array.isArray(value.blocks) && value.blocks.length <= 40 && arrayOf(value.blocks, isBlock);
 }
@@ -138,11 +161,14 @@ function isSettings(value: unknown): value is Settings {
     || typeof value.brandColor !== 'string' || !/^#[\da-f]{6}$/i.test(value.brandColor)) return false;
 
   if (value.logo !== undefined && !isLogo(value.logo)) return false;
-  const { customSlides, examples } = value;
-  if (customSlides !== undefined && (!Array.isArray(customSlides) || customSlides.length > 40 || !arrayOf(customSlides, isCustomSlide))) {
-    return false;
-  }
+  const { customSlides, examples, colors, images, values } = value;
+  if (!optionalList(customSlides, 40, isCustomSlide)) return false;
   if (examples !== undefined && !isExamples(examples)) return false;
+  if (!optionalList(colors, 40, (color) => namedEntry(color) && color.name.length <= 40
+    && typeof color.value === 'string' && /^#[\da-f]{6}$/i.test(color.value))) return false;
+  if (!optionalList(images, 20, (image) => namedEntry(image) && image.src !== '' && isBlockImage(image.src))) return false;
+  if (!optionalList(values, 60, (entry) => namedEntry(entry) && /^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(entry.name)
+    && limitedString(entry.value, 200))) return false;
   if (value.slideOrder !== undefined && !arrayOf(value.slideOrder, isSlideId)) return false;
   if (value.slides !== undefined) {
     if (!isRecord(value.slides)) return false;

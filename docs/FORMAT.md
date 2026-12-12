@@ -89,10 +89,18 @@ The IDs in default order are `intro`, `totaal`, `favoriet`, `ritme`, `topmaand`,
 
 When `settings.customSlides` is present, the player uses it in place of `customers[].slides`. An exported package still includes the standard rendered slide texts for consumers that use them. A Wrap can contain up to 40 custom slides, each with up to 40 blocks.
 
+| Optional settings field | Entry fields | Limits |
+| --- | --- | --- |
+| `colors` | `id`, `name`, `value` strings | Up to 40 entries. Names have up to 40 characters. Values are `#RRGGBB`. |
+| `images` | `id`, `name`, `src` strings | Up to 20 entries. Each `src` is a non-empty image data URL with the same format and size limit as block images. |
+| `values` | `id`, `name`, `value` strings | Up to 60 entries. Names start with an ASCII letter and contain up to 32 ASCII letters, digits or underscores. Values have up to 200 characters. Use `{name}` to refer to the value in block text. |
+
 | `CustomSlide` field | Type | Meaning |
 | --- | --- | --- |
 | `id`, `name` | String | Slide identifier and editor label |
 | `theme` | `ink`, `brand` or `tint` | Slide palette based on the brand colour |
+| `bgColorId` | Optional string, up to 64 characters | ID of the named colour used as the background, overriding the theme background |
+| `layout` | Optional `center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart` | Last layout preset applied. The block positions define the rendered arrangement. |
 | `show` | Optional visibility rule | `always` or omitted shows the slide to everyone. `regulars` requires at least five activity rows. `top` requires at least five rows and `topPercent <= 30`. `hasItem` requires a favourite item. |
 | `blocks` | Array of `Block` objects | Elements on the slide |
 
@@ -106,8 +114,10 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `weight` | Optional integer from 100 to 900 | Font weight |
 | `align` | Optional `left`, `center` or `right` | Text alignment |
 | `color` | Optional `#RRGGBB` string or empty string | Text colour. Empty uses the theme colour. |
+| `colorId` | Optional string, up to 64 characters | ID of the named text colour, overriding `color` |
 | `italic`, `uppercase` | Optional booleans | Text styling |
 | `src` | Optional image data URL or empty string | PNG, JPEG or SVG. The URL must be under 1,400,000 UTF-8 bytes. Empty or omitted uses the business logo. |
+| `imageId` | Optional string, up to 64 characters | ID of the named image, overriding `src` |
 
 Block text accepts `{firstName}`, `{year}`, `{business}`, `{n}`, `{perWeek}`, `{amount}`, `{item}`, `{topItemCount}`, `{month}`, `{topMonthCount}`, `{weekday}`, `{streak}`, `{pct}`, `{personaTitle}`, `{personaText}`, `{rank}`, `{top}`, `{rankTitle}`, `{totalCustomers}`, `{reward}` and `{code}`. The player resolves these from customer and business data. `settings.examples` applies only to the editor preview.
 

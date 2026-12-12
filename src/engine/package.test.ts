@@ -60,4 +60,32 @@ describe('constructor package settings', () => {
     expect(parseSettings({ ...settings, examples: Object.fromEntries(Array.from({ length: 61 }, (_, i) => [i, 'x'])) })).toBeNull();
     expect(parseSettings({ ...settings, examples: { firstName: 'A'.repeat(201) } })).toBeNull();
   });
+
+  it('round-trips named colours, images, values and layout references with independent copies', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides;
+    const namedSettings = {
+      ...settings,
+      colors: [{ id: 'ink', name: 'Ink', value: '#25294a' }],
+      images: [{ id: 'logo', name: 'Logo', src: 'data:image/png;base64,AAAA' }],
+      values: [{ id: 'season', name: 'season_name', value: 'Summer' }],
+      customSlides: [{
+        ...slide,
+        bgColorId: 'ink',
+        layout: 'center' as const,
+        blocks: [{ ...slide.blocks[0], kind: 'image' as const, colorId: 'ink', imageId: 'logo' }],
+      }],
+    };
+    const pkg = buildPackage(dataset, namedSettings);
+    expect(parsePackage(JSON.parse(JSON.stringify(pkg)))?.settings).toEqual(namedSettings);
+    for (const field of ['colors', 'images', 'values'] as const) {
+      expect(pkg.settings[field]).not.toBe(namedSettings[field]);
+      expect(pkg.settings[field]?.[0]).not.toBe(namedSettings[field][0]);
+    }
+  });
+
+  it('rejects a named value whose name starts with a digit', () => {
+    const settings = { ...constructorSettings(), values: [{ id: 'one', name: '1bad', value: 'example' }] };
+    expect(parseSettings(settings)).toBeNull();
+  });
 });
