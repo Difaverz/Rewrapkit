@@ -56,6 +56,15 @@ export const UI = {
   uploadError: 'Dit bestand kon niet worden gelezen. Probeer het opnieuw.',
 } as const;
 
+export const PLAYER = {
+  start: 'Tik om te starten',
+  close: 'Sluiten',
+  mute: 'Geluid uitzetten',
+  unmute: 'Geluid aanzetten',
+  top: 'Top {top}%',
+  noSlides: 'Er zijn geen slides om te tonen.',
+} as const;
+
 export const MONTHS = [
   'januari', 'februari', 'maart', 'april', 'mei', 'juni',
   'juli', 'augustus', 'september', 'oktober', 'november', 'december',
@@ -96,7 +105,7 @@ const unitTitles = {
 };
 
 export const DEFAULT_SLIDES: Record<SlideId, TextTemplate> = {
-  intro: { title: '{voornaam}, dit was jouw {jaar} bij {zaak}.', subtitle: 'Tik om te starten' },
+  intro: { title: '{voornaam}, dit was jouw {jaar} bij {zaak}.', subtitle: PLAYER.start },
   totaal: { title: unitTitles.visits, subtitle: 'Dat is gemiddeld {perWeek} keer per week.' },
   favoriet: { title: 'Jouw favoriet: {item}', subtitle: '{count} keer gekozen. Een vaste waarde.' },
   ritme: PERSONA_TEXT.trouweFan,

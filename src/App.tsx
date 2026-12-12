@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { DEFAULT_SETTINGS, loadDataset, slideTexts, UI } from './engine';
+import { DEFAULT_SETTINGS, loadDataset, UI } from './engine';
 import type { BusinessType, Dataset, Mapping as ColumnMapping, Settings } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
 import type { Example } from './ui/owner/Upload';
+import { WrapPlayer } from './ui/player/WrapPlayer';
 
 type Route =
   | { page: 'wrapped'; customerKey: string }
@@ -118,19 +119,18 @@ export default function App() {
         isDemo ? entry.name === 'Lotte Peeters' : entry.customerKey === route.customerKey,
       );
       if (dataset && customer) {
-        const slides = slideTexts(customer, isDemo ? exampleSettings('gym', DEFAULT_SETTINGS) : settings, {
-          year: dataset.normalized.year,
-          hasAmount: dataset.normalized.hasAmount,
-          totalCustomers: dataset.stats.totalCustomers,
-        });
         return (
-          <section className="route-card" aria-labelledby="route-title">
-            <h1 id="route-title">{customer.name}</h1>
-            <ol className="route-card__slides">
-              {slides.map(({ id, title }) => <li key={id}>{title}</li>)}
-            </ol>
-            <a className="pill" href={isDemo ? '#/' : '#/klanten'}>{isDemo ? UI.backToUpload : UI.customers}</a>
-          </section>
+          <WrapPlayer
+            key={route.customerKey}
+            stats={customer}
+            settings={isDemo ? exampleSettings('gym', DEFAULT_SETTINGS) : settings}
+            ctx={{
+              year: dataset.normalized.year,
+              hasAmount: dataset.normalized.hasAmount,
+              totalCustomers: dataset.stats.totalCustomers,
+            }}
+            onExit={() => { window.location.hash = isDemo ? '#/' : '#/klanten'; }}
+          />
         );
       }
     }

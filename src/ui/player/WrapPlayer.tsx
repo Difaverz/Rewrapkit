@@ -1,0 +1,198 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties, PointerEvent, ReactNode } from 'react';
+import { PLAYER, slideTexts } from '../../engine/copy';
+import type { CustomerStats, Settings, WrapContext } from '../../engine/types';
+import { Slide } from './Slide';
+import './player.css';
+
+interface WrapPlayerProps {
+  stats: CustomerStats;
+  settings: Settings;
+  ctx: WrapContext;
+  preview?: boolean;
+  onShare?: () => void;
+  rewardSlot?: ReactNode;
+  onExit?: () => void;
+}
+
+const slideDuration = 6000;
+const hueOffsets = [0, 32, 90, 150, 210, 265, 312, 345];
+
+function brandHue(color: string) {
+  if (!/^#[\da-f]{6}$/i.test(color)) return 262;
+  const [red, green, blue] = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16));
+  const max = Math.max(red, green, blue);
+  const delta = max - Math.min(red, green, blue);
+  if (!delta) return 262;
+  if (max === red) return (60 * (green - blue) / delta + 360) % 360;
+  if (max === green) return 60 * (blue - red) / delta + 120;
+  return 60 * (red - green) / delta + 240;
+}
+
+function isInteractive(target: EventTarget | null) {
+  return target instanceof Element && target.closest('a, button, input, select, textarea, [contenteditable], [role="button"]');
+}
+
+export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rewardSlot, onExit }: WrapPlayerProps) {
+  const slides = slideTexts(stats, settings, ctx);
+  const [position, setPosition] = useState(0);
+  const [started, setStarted] = useState(false);
+  const [pointerHeld, setPointerHeld] = useState(false);
+  const [hidden, setHidden] = useState(() => document.hidden);
+  const [audioAvailable, setAudioAvailable] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const press = useRef<{ id: number; time: number; x: number; y: number }>(null);
+  const last = slides.length - 1;
+  const current = Math.min(position, last);
+  const slide = slides[current];
+  const playing = started || preview;
+  const paused = pointerHeld || hidden;
+
+  const navigate = useCallback((delta: number) => {
+    setPosition((previous) => Math.max(0, Math.min(last, Math.min(previous, last) + delta)));
+  }, [last]);
+
+  function start() {
+    setStarted(true);
+    frameRef.current?.focus({ preventScroll: true });
+    const audio = new Audio(`${import.meta.env.BASE_URL}music.mp3`);
+    audioRef.current = audio;
+    audio.loop = true;
+    audio.volume = 0.6;
+    audio.addEventListener('error', () => {
+      if (audioRef.current === audio) setAudioAvailable(false);
+    }, { once: true });
+    void audio.play().then(
+      () => { if (audioRef.current === audio) setAudioAvailable(true); },
+      () => { if (audioRef.current === audio) setAudioAvailable(false); },
+    );
+  }
+
+  function toggleMute() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    setMuted(audio.muted);
+  }
+
+  useEffect(() => {
+    function onVisibilityChange() {
+      setHidden(document.hidden);
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      const audio = audioRef.current;
+      audioRef.current = null;
+      audio?.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (preview || !playing || event.defaultPrevented || isInteractive(event.target)) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.code === 'Space') {
+        event.preventDefault();
+        if (!event.repeat) navigate(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    }
+    if (!preview) window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate, playing, preview]);
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!playing || !slide || !event.isPrimary || event.button !== 0 || isInteractive(event.target)) return;
+    press.current = { id: event.pointerId, time: performance.now(), x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setPointerHeld(true);
+  }
+
+  function onPointerUp(event: PointerEvent<HTMLDivElement>) {
+    const down = press.current;
+    if (!down || down.id !== event.pointerId) return;
+    press.current = null;
+    setPointerHeld(false);
+    if (performance.now() - down.time >= 350 || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 10) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    navigate(event.clientX - bounds.left < bounds.width / 3 ? -1 : 1);
+  }
+
+  function cancelPointer(event: PointerEvent<HTMLDivElement>) {
+    if (press.current?.id !== event.pointerId) return;
+    press.current = null;
+    setPointerHeld(false);
+  }
+
+  const hue = brandHue(settings.brandColor) + (hueOffsets[current] ?? 0);
+  return (
+    <div className={`wrap-stage ${preview ? 'wrap-stage--preview' : 'wrap-stage--standalone'}`}>
+      <div
+        className="story-frame"
+        style={{ '--story-hue': hue, '--story-duration': `${slideDuration}ms` } as CSSProperties}
+        ref={frameRef}
+        tabIndex={0}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={cancelPointer}
+        onLostPointerCapture={cancelPointer}
+        onKeyDown={preview ? (event) => {
+          if (isInteractive(event.target)) return;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.code === 'Space') {
+            event.preventDefault();
+            if (!event.repeat) navigate(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        } : undefined}
+      >
+        <div className="story-frame__texture" aria-hidden="true" />
+        <header className="story-frame__header">
+          <div className="story-progress" aria-hidden="true" key={slide?.id}>
+            {slides.map(({ id }, index) => (
+              <span className="story-progress__track" key={id}>
+                {(index < current || (preview && index === current)) && <span className="story-progress__fill" />}
+                {(started && !preview && index === current) && (
+                  <span
+                    className="story-progress__fill story-progress__fill--timed"
+                    style={{ animationPlayState: paused ? 'paused' : 'running' }}
+                    onAnimationEnd={() => { if (current < last) navigate(1); }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
+          <div className="story-frame__controls">
+            {audioAvailable && !preview && (
+              <button
+                type="button"
+                className="story-icon"
+                aria-label={muted ? PLAYER.unmute : PLAYER.mute}
+                onClick={toggleMute}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 9v6h4l5 4V5L8 9H4z" strokeLinejoin="round" />
+                  {muted ? <path d="m16 10 5 5m0-5-5 5" /> : <path d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" />}
+                </svg>
+              </button>
+            )}
+            {onExit && (
+              <button type="button" className="story-icon" aria-label={PLAYER.close} onClick={onExit}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            )}
+          </div>
+        </header>
+        {slide ? (
+          <Slide key={slide.id} slide={slide} stats={stats} settings={settings} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
+        ) : <p className="story-frame__empty">{PLAYER.noSlides}</p>}
+        {slide && !playing && (
+          <div className="story-start">
+            <button type="button" className="story-action" onClick={start}>{PLAYER.start}</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
