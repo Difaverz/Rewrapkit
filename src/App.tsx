@@ -165,6 +165,7 @@ export default function App() {
   useEffect(() => {
     if (route.page === 'legacy') window.location.replace('#/');
     if (route.page === 'columns' && !draft) window.location.replace('#/new');
+    if ('id' in route && draft) setDraft(null);
   }, [route.page, draft]);
 
   function changeWraps(next: SavedWrap[], debounce = false) {
@@ -231,8 +232,9 @@ export default function App() {
             onSettingsChange={(settings) => setDraft({ ...draft, settings })}
             onConfirm={(mapping, destination) => {
               const { dataset: _initialData, ...details } = draft;
+              // The draft is cleared once the new route is active (see the effect above); clearing it here
+              // would race the hash change and bounce the user back to the upload step.
               createAndOpen({ ...details, mapping }, destination === 'editor' ? 'design' : 'customers');
-              setDraft(null);
             }}
           />
         </OwnerLayout>
