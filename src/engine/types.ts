@@ -129,6 +129,15 @@ export interface Block {
   radius?: number; // rect corner radius, % of the shorter side (0..50)
   chartType?: ChartType; // chart blocks, default 'bar'
   chartData?: ChartData; // chart blocks, default 'months'
+  outline?: string; // text/number outline hex; '' = none
+  outlineColorId?: string; // NamedColor id; wins over outline
+  outlineWidth?: number; // % of slide width (0..3), default 0.6
+  boxFill?: string; // background box behind any non-shape block, hex; '' = none
+  boxFillColorId?: string; // NamedColor id; wins over boxFill
+  boxOpacity?: number; // 0..1, default 1 (only the box, not the content)
+  boxRadius?: number; // corner rounding, % of slide width (0..30), default 3
+  boxSoft?: number; // edge softness (blur), % of slide width (0..10), default 0 = sharp
+  boxPad?: number; // how far the box reaches past the block, % of slide width (0..10), default 2
 }
 
 /** A named audio file (data URL), e.g. story music. */

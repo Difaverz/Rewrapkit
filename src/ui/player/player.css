@@ -379,3 +379,7 @@
 
 /* Generated moving background (FlowBackground). */
 .story-block-slide__flow { display: block; }
+
+/* Background box behind a block (BlockBox): sits under the content, inside the block's stacking context. */
+.story-block { isolation: isolate; }
+.story-block__box { position: absolute; z-index: -1; pointer-events: none; }

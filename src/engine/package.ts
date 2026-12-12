@@ -155,6 +155,15 @@ function checkBlock(value: unknown, path: string, check: Check) {
     if (value[key] !== undefined) check(`${path}.${key}`, typeof value[key] === 'boolean', 'must be a boolean');
   }
   if (value.text !== undefined) check(`${path}.text`, stringUpTo(value.text, 500), stringRule(500));
+  for (const key of ['outline', 'boxFill']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, value[key] === '' || hexColor(value[key]), 'must be a #RRGGBB colour or an empty string');
+  }
+  for (const key of ['outlineColorId', 'boxFillColorId']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, stringUpTo(value[key], 64), stringRule(64));
+  }
+  for (const [key, min, max] of [['outlineWidth', 0, 3], ['boxOpacity', 0, 1], ['boxRadius', 0, 30], ['boxSoft', 0, 10], ['boxPad', 0, 10]] as const) {
+    if (value[key] !== undefined) check(`${path}.${key}`, inRange(value[key], min, max), `must be a number from ${min} to ${max}`);
+  }
   if (value.weight !== undefined) check(`${path}.weight`, inRange(value.weight, 100, 900) && Number.isInteger(value.weight), 'must be an integer from 100 to 900');
   if (value.src !== undefined) check(`${path}.src`, isBlockImage(value.src), 'must be an image data URL under 1,400,000 bytes or an empty string');
 }

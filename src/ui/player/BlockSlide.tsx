@@ -118,6 +118,12 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
       fontStyle: block.italic ? 'italic' : undefined,
       textTransform: block.uppercase ? 'uppercase' : undefined,
     };
+    const outline = block.outlineColorId || block.outline ? namedColor(settings, block.outlineColorId, block.outline) : '';
+    if (outline && outline !== 'transparent') {
+      // Stroke painted under the fill, so the letters keep their shape and get a clean outer edge.
+      style.WebkitTextStroke = `${(block.outlineWidth ?? 0.6) * 2}cqw ${outline}`;
+      style.paintOrder = 'stroke fill';
+    }
     switch (block.kind) {
       case 'text':
         return <p className="story-block__text" style={style}>{text}</p>;
@@ -192,6 +198,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
             onPointerUp={editing ? end : undefined}
             onPointerCancel={editing ? end : undefined}
           >
+            {block.kind !== 'shape' && <BlockBox block={block} settings={settings} />}
             {content(block)}
             {selected && editing?.selectedIds.length === 1 && (
               <span
@@ -278,4 +285,25 @@ function Shape({ block, settings }: { block: Block; settings: Settings }) {
   }
   const radius = kind === 'ellipse' ? '50%' : `calc(min(${block.w}cqw, ${block.h}cqh) * ${(block.radius ?? 0) / 100})`;
   return <span className="story-shape" style={{ background: fill, border: stroke !== 'transparent' ? `${width} solid ${stroke}` : undefined, borderRadius: radius }} />;
+}
+
+/** Optional background box behind a block: colour, transparency, rounded corners, soft edges. */
+function BlockBox({ block, settings }: { block: Block; settings: Settings }) {
+  if (!block.boxFillColorId && !block.boxFill) return null;
+  const fill = namedColor(settings, block.boxFillColorId, block.boxFill);
+  const pad = block.boxPad ?? 2;
+  const soft = block.boxSoft ?? 0;
+  return (
+    <span
+      className="story-block__box"
+      aria-hidden="true"
+      style={{
+        inset: `-${pad}cqw`,
+        background: fill,
+        opacity: block.boxOpacity ?? 1,
+        borderRadius: `${block.boxRadius ?? 3}cqw`,
+        filter: soft ? `blur(${soft}cqw)` : undefined,
+      }}
+    />
+  );
 }

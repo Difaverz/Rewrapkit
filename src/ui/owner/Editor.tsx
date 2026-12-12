@@ -395,6 +395,21 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
               </div>
             </Section>
           )}
+          {block.kind !== 'shape' && (
+            <Section title={BUILDER.boxSection} open={isOpen(`${key}:bgbox`)} onToggle={() => toggle(`${key}:bgbox`)}>
+              <div className="builder-grid">
+                {colorField(BUILDER.boxFill, block.boxFillColorId, block.boxFill, (colorId, hex) => updateBlock(slide.id, block.id, { boxFillColorId: colorId, boxFill: hex }), '#000000')}
+                {(block.boxFillColorId || block.boxFill) && (
+                  <>
+                    <NumberField label={BUILDER.boxOpacity} step={10} value={Math.round((block.boxOpacity ?? 1) * 100)} onChange={(percent) => updateBlock(slide.id, block.id, { boxOpacity: Math.max(0, Math.min(100, percent)) / 100 })} />
+                    <NumberField label={BUILDER.boxRadius} step={1} value={block.boxRadius ?? 3} onChange={(boxRadius) => updateBlock(slide.id, block.id, { boxRadius: Math.max(0, Math.min(30, boxRadius)) })} />
+                    <NumberField label={BUILDER.boxSoft} step={0.5} value={block.boxSoft ?? 0} onChange={(boxSoft) => updateBlock(slide.id, block.id, { boxSoft: Math.max(0, Math.min(10, boxSoft)) })} />
+                    <NumberField label={BUILDER.boxPad} step={0.5} value={block.boxPad ?? 2} onChange={(boxPad) => updateBlock(slide.id, block.id, { boxPad: Math.max(0, Math.min(10, boxPad)) })} />
+                  </>
+                )}
+              </div>
+            </Section>
+          )}
           {isText && (
             <Section title={BUILDER.textStyle} open={isOpen(`${key}:style`)} onToggle={() => toggle(`${key}:style`)}>
               <div className="builder-grid">
@@ -433,6 +448,10 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                   <input type="checkbox" checked={!!block.uppercase} onChange={(event) => updateBlock(slide.id, block.id, { uppercase: event.currentTarget.checked })} />
                   {BUILDER.uppercase}
                 </label>
+                {colorField(BUILDER.outline, block.outlineColorId, block.outline, (colorId, hex) => updateBlock(slide.id, block.id, { outlineColorId: colorId, outline: hex }), '#000000')}
+                {(block.outlineColorId || block.outline) && (
+                  <NumberField label={BUILDER.outlineWidth} step={0.1} value={block.outlineWidth ?? 0.6} onChange={(outlineWidth) => updateBlock(slide.id, block.id, { outlineWidth: Math.max(0, Math.min(3, outlineWidth)) })} />
+                )}
               </div>
             </Section>
           )}
