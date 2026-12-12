@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { DEFAULT_SETTINGS, loadDataset, UI } from './engine';
 import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
@@ -16,6 +17,32 @@ type Route =
   | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'unknown' };
 
 const settingsKey = 'wrapped.settings';
+
+const ownerSteps = [
+  { id: 'upload', label: UI.stepUpload },
+  { id: 'mapping', label: UI.stepColumns },
+  { id: 'customers', label: UI.customers },
+] as const;
+
+function OwnerLayout({ step, children }: { step: typeof ownerSteps[number]['id']; children: ReactNode }) {
+  return (
+    <div className="owner-layout">
+      <header className="owner-topbar">
+        <div className="owner-topbar__inner">
+          <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
+          <nav aria-label={UI.progressLabel}>
+            <ol className="owner-steps">
+              {ownerSteps.map(({ id, label }) => (
+                <li key={id} aria-current={id === step ? 'step' : undefined}>{label}</li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      </header>
+      <div className="owner-layout__content">{children}</div>
+    </div>
+  );
+}
 
 const exampleTypes: Record<Example, BusinessType> = {
   gym: 'visits',
@@ -76,6 +103,7 @@ export default function App() {
   const demo = useMemo(() => isDemo ? loadDataset(examples.gym.text) : null, [isDemo]);
 
   useEffect(() => {
+    document.title = UI.appTitle;
     function onHashChange() {
       setRoute(readRoute());
     }
@@ -100,9 +128,12 @@ export default function App() {
   }, [route.page, source]);
 
   function loadCsv(_name: string, text: string, example?: Example) {
-    setSource({ text, dataset: loadDataset(text) });
+    const dataset = loadDataset(text);
+    if (dataset.table.rows.length === 0) return false;
+    setSource({ text, dataset });
     if (example) setSettings((current) => exampleSettings(example, current));
     window.location.hash = '#/kolommen';
+    return true;
   }
 
   function confirmMapping(mapping: ColumnMapping) {
@@ -113,10 +144,18 @@ export default function App() {
 
   function renderRoute() {
     if (route.page === 'mapping' && source) {
-      return <Mapping dataset={source.dataset} settings={settings} onSettingsChange={setSettings} onConfirm={confirmMapping} />;
+      return (
+        <OwnerLayout step="mapping">
+          <Mapping dataset={source.dataset} settings={settings} onSettingsChange={setSettings} onConfirm={confirmMapping} />
+        </OwnerLayout>
+      );
     }
     if (route.page === 'customers' && source) {
-      return <CustomerList customers={source.dataset.stats.customers} />;
+      return (
+        <OwnerLayout step="customers">
+          <CustomerList customers={source.dataset.stats.customers} businessType={settings.businessType} />
+        </OwnerLayout>
+      );
     }
     if (route.page === 'wrapped') {
       const dataset = demo ?? source?.dataset;
@@ -144,23 +183,29 @@ export default function App() {
     }
     if (route.page === 'upload' || route.page === 'mapping' || route.page === 'customers') {
       return (
-        <>
-          <Upload onLoad={loadCsv} />
-          <JuryQr />
-        </>
+        <OwnerLayout step="upload">
+          <div className="owner-upload-layout">
+            <Upload onLoad={loadCsv} />
+            <aside className="owner-upload-layout__demo"><JuryQr /></aside>
+          </div>
+        </OwnerLayout>
       );
     }
 
     const title = route.page === 'editor' ? UI.editorTitle : UI.unknownRoute;
     return (
-      <section className="route-card" aria-labelledby="route-title">
-        <h1 id="route-title">{title}</h1>
-        <a className="pill" href="#/">{UI.backToUpload}</a>
-      </section>
+      <OwnerLayout step={route.page === 'editor' ? 'customers' : 'upload'}>
+        <section className="owner-screen" aria-labelledby="route-title">
+          <header className="owner-screen__header">
+            <h1 id="route-title">{title}</h1>
+            <a className="pill" href="#/">{UI.backToUpload}</a>
+          </header>
+        </section>
+      </OwnerLayout>
     );
   }
 
-  return <main className="app">{renderRoute()}</main>;
+  return <main className="app" style={{ '--owner-accent': settings.brandColor } as CSSProperties}>{renderRoute()}</main>;
 }
 
 function WrapView(props: { stats: CustomerStats; settings: Settings; ctx: WrapContext; onExit: () => void }) {

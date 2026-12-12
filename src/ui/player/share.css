@@ -136,40 +136,44 @@
 }
 
 .jury-qr {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-self: center;
-  gap: .9rem;
+  justify-content: space-between;
+  gap: var(--space-3);
   max-width: 100%;
-  padding: .55rem .85rem .55rem .55rem;
-  border: 1px solid #f9d1ff38;
-  border-radius: 1.2rem;
-  background: #21142cdd;
-  color: #fff8f4;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
+  transition: background-color 160ms, border-color 160ms, transform 120ms;
 }
 
-.jury-qr:hover { border-color: #ffbbdf; }
+.jury-qr:hover {
+  border-color: var(--control-line);
+  background: var(--page);
+}
+.jury-qr:active { transform: scale(.97); }
 
 .jury-qr .share-qr-image {
-  flex: 0 0 5.25rem;
-  width: 5.25rem;
-  padding: .15rem;
-  border-radius: .7rem;
+  flex: 0 0 80px;
+  width: 80px;
+  padding: var(--space-1);
+  border-radius: var(--radius-inner);
 }
 
 .jury-qr__copy {
   display: grid;
-  gap: .15rem;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
   text-align: left;
 }
 
 .jury-qr__copy > span {
-  color: #e4d3e9;
-  font-size: .88rem;
+  color: var(--muted);
+  font-size: var(--type-small);
 }
-
-.app:has(> .reward-page) { padding: 0; }
 
 .reward-page {
   width: 100%;
@@ -177,61 +181,65 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: clamp(1.25rem, 6vw, 4rem);
-  color: #fff8f4;
-  background:
-    radial-gradient(ellipse at 87% 2%, #fe887b83, transparent 48%),
-    linear-gradient(155deg, var(--share-brand, #7c3aed), #211239 61%, #120d20);
+  padding: clamp(var(--space-4), 6vw, var(--space-7));
+  color: var(--text);
+  background: var(--page);
 }
 
 .reward-page__content {
-  width: min(100%, 44rem);
+  width: min(100%, 36rem);
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .reward-page__business {
-  margin: 0 0 .7rem;
-  color: #fff0fb;
-  font-weight: 750;
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+  font-weight: 650;
 }
 
 .reward-page__content h1 {
-  margin: 0 0 clamp(1.5rem, 5vw, 3rem);
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  font-weight: 850;
-  letter-spacing: -.065em;
-  line-height: 1;
+  margin: 0 0 var(--space-5);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 .reward-page__ticket {
   display: grid;
   justify-items: center;
-  gap: .85rem;
-  padding: clamp(1.1rem, 4vw, 2rem);
-  border: 2px dashed #e2bef2;
-  border-radius: 1.35rem;
-  background: #fff8f4;
-  color: #211239;
-  box-shadow: 0 1.4rem 4rem #10091b70;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed var(--control-line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .reward-page__ticket strong {
-  font-family: ui-monospace, 'Courier New', monospace;
-  font-size: clamp(1.65rem, 6vw, 3.65rem);
-  line-height: 1;
+  max-width: 100%;
+  font-size: clamp(1.5rem, 6vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+  line-height: 1.15;
 }
 
-.reward-page__ticket span {
-  padding: .35rem .7rem;
-  border-radius: 999px;
-  background: #c9f6d4;
-  color: #17482c;
-  font-weight: 750;
+.reward-page__status {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-inner);
+  background: color-mix(in srgb, var(--share-brand, #ff5a1f) 16%, var(--page));
+  color: var(--text);
+  font-size: var(--type-small);
+  font-weight: 650;
 }
 
 .reward-page__instruction {
-  margin: 1.1rem 0 0;
-  color: #f3def3;
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jury-qr { transition: none; }
+  .jury-qr:active { transform: none; }
 }

@@ -13,10 +13,10 @@ export * from './stats';
 export * from './types';
 
 export const DEFAULT_SETTINGS: Settings = {
-  businessName: 'Jouw zaak',
+  businessName: 'Your business',
   businessType: 'visits',
   reward: UI.rewardDefault,
-  brandColor: '#7c3aed',
+  brandColor: '#ff5a1f',
 };
 
 export function loadDataset(text: string, confirmedMapping?: Mapping): Dataset {

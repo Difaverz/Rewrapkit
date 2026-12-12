@@ -58,9 +58,9 @@ describe('dates and copy', () => {
     expect(parseDate('31/02/2026')).toBeNull();
   });
 
-  it('formats Belgian euros and preserves unknown template variables', () => {
-    expect(fillTemplate('{naam} {onbekend}', { naam: 'Lotte' })).toBe('Lotte {onbekend}');
-    expect(formatMoney(1648.55).replace(/[\u00A0\u202F]/g, ' ')).toBe('€ 1.648,55');
+  it('formats euros for English copy and preserves unknown template variables', () => {
+    expect(fillTemplate('{firstName} {unknown}', { firstName: 'Lotte' })).toBe('Lotte {unknown}');
+    expect(formatMoney(1648.55)).toBe('€1,648.55');
   });
 
   it('renders Lotte’s seven story slides and final share card', () => {
@@ -73,6 +73,6 @@ describe('dates and copy', () => {
     expect(slides.map((slide) => slide.id)).toEqual([
       'intro', 'totaal', 'favoriet', 'ritme', 'topmaand', 'rang', 'cadeau', 'deelkaart',
     ]);
-    expect(slides[0].title).toBe('Lotte, dit was jouw 2026 bij Jouw zaak.');
+    expect(slides[0].title).toBe('Lotte, this was your 2026 at Your business');
   });
 });

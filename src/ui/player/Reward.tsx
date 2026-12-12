@@ -59,7 +59,7 @@ export function RewardPage({ code, settings }: { code: string; settings: Setting
         <h1 id="reward-title">{settings.reward}</h1>
         <div className="reward-page__ticket">
           <strong>{code}</strong>
-          <span>{SHARE.rewardValid}</span>
+          <span className="reward-page__status">{SHARE.rewardValid}</span>
         </div>
         <p className="reward-page__instruction">{SHARE.rewardInstruction}</p>
       </div>
