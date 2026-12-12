@@ -52,7 +52,12 @@ function OwnerLayout({ step, active, storageError, children }: {
         <div className="owner-topbar__inner">
           <div className="owner-workspace__brand">
             <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
-            {active && <span>{active.wrap.name}</span>}
+            {active && (
+              <>
+                <span className="owner-workspace__separator" aria-hidden="true">/</span>
+                <span className="owner-workspace__nameplate">{active.wrap.name}</span>
+              </>
+            )}
           </div>
           {step && (
             <nav aria-label={UI.progressLabel}>
@@ -63,16 +68,16 @@ function OwnerLayout({ step, active, storageError, children }: {
               </ol>
             </nav>
           )}
+          {active && (
+            <nav className="owner-workspace__tabs" aria-label={WORKSPACE.tabLabel}>
+              {tabs.map(({ id, label }) => (
+                <a key={id} aria-current={active.tab === id ? 'page' : undefined} href={wrapHref(active.wrap.id, id)}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
         </div>
-        {active && (
-          <nav className="owner-workspace__tabs" aria-label={WORKSPACE.tabLabel}>
-            {tabs.map(({ id, label }) => (
-              <a key={id} aria-current={active.tab === id ? 'page' : undefined} href={wrapHref(active.wrap.id, id)}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        )}
       </header>
       <div className="owner-layout__content">
         {storageError && <p className="owner-panel owner-workspace__message owner-workspace__banner" role="alert">{WORKSPACE.storageError}</p>}
