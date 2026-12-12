@@ -235,7 +235,7 @@ export function Phone3D({ children, className }: Phone3DProps) {
       const nx = MathUtils.clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
       const ny = MathUtils.clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
       targetY = MathUtils.degToRad(nx * 14);
-      targetX = MathUtils.degToRad(-ny * 8);
+      targetX = MathUtils.degToRad(ny * 8);
     }
 
     const observer = new ResizeObserver(resize);
@@ -282,8 +282,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
         }
 
         // The screen mesh includes the black bezel: inset the live content so the bezel stays visible.
-        const contentWidth = size.x * 0.935;
-        const contentHeight = size.y * 0.968;
+        const contentWidth = size.x * 0.962;
+        const contentHeight = size.y * 0.982;
         screenElement.style.width = `${screenPixelWidth}px`;
         screenElement.style.height = `${screenPixelWidth * contentHeight / contentWidth}px`;
         screenObject = new CSS3DObject(screenElement);
