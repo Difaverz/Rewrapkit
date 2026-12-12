@@ -7,6 +7,7 @@ import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
 import type { Example } from './ui/owner/Upload';
 import { WrapPlayer } from './ui/player/WrapPlayer';
+import { Phone3D } from './ui/player/Phone3D';
 import { ShareCard, shareCard } from './ui/player/ShareCard';
 import { RewardPage, RewardQr } from './ui/player/Reward';
 import { JuryQr } from './ui/player/JuryQr';
@@ -14,7 +15,7 @@ import { JuryQr } from './ui/player/JuryQr';
 type Route =
   | { page: 'wrapped'; customerKey: string }
   | { page: 'reward'; code: string }
-  | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'unknown' };
+  | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'showcase' | 'unknown' };
 
 const settingsKey = 'rewrap.settings.v2';
 
@@ -82,6 +83,7 @@ function readRoute(): Route {
   if (hash === '#/kolommen') return { page: 'mapping' };
   if (hash === '#/klanten') return { page: 'customers' };
   if (hash === '#/editor') return { page: 'editor' };
+  if (hash === '#/showcase') return { page: 'showcase' };
   const reward = /^#\/reward\/([^/]+)$/.exec(hash);
   if (reward) return { page: 'reward', code: reward[1] };
   const wrapped = /^#\/wrap\/([^/]+)$/.exec(hash);
@@ -100,7 +102,8 @@ export default function App() {
   const [source, setSource] = useState<{ text: string; dataset: Dataset } | null>(null);
   const [settings, setSettings] = useState(readSettings);
   const isDemo = route.page === 'wrapped' && route.customerKey === 'demo';
-  const demo = useMemo(() => isDemo ? loadDataset(examples.gym.text) : null, [isDemo]);
+  const usesGymDemo = isDemo || route.page === 'showcase';
+  const demo = useMemo(() => usesGymDemo ? loadDataset(examples.gym.text) : null, [usesGymDemo]);
 
   useEffect(() => {
     document.title = UI.appTitle;
@@ -149,6 +152,23 @@ export default function App() {
           <Mapping dataset={source.dataset} settings={settings} onSettingsChange={setSettings} onConfirm={confirmMapping} />
         </OwnerLayout>
       );
+    }
+    if (route.page === 'showcase' && demo) {
+      const lotte = demo.stats.customers.find(({ name }) => name === 'Lotte Peeters');
+      if (lotte) {
+        return (
+          <section className="phone-showcase">
+            <Phone3D>
+              <WrapPlayer
+                stats={lotte}
+                settings={exampleSettings('gym', DEFAULT_SETTINGS)}
+                ctx={{ year: demo.normalized.year, hasAmount: demo.normalized.hasAmount, totalCustomers: demo.stats.totalCustomers }}
+                preview
+              />
+            </Phone3D>
+          </section>
+        );
+      }
     }
     if (route.page === 'customers' && source) {
       return (

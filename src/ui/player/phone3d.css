@@ -1,0 +1,55 @@
+.app:has(> .phone-showcase) { padding: 0; }
+
+.phone-showcase {
+  width: 100%;
+  height: 100dvh;
+  background: #e8e8e8;
+}
+
+.phone-3d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+}
+
+.phone-3d__layers,
+.phone-3d__layers > canvas,
+.phone-3d__dom-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.phone-3d__fallback {
+  height: min(85cqh, 170cqw);
+  aspect-ratio: 4.02 / 8.69;
+  background: #0a0a0b;
+  border: clamp(.3rem, 1.4cqw, .65rem) solid #0a0a0b;
+  border-radius: 22% / 10%;
+  box-shadow: 0 .4rem 1rem #0002;
+}
+
+.phone-3d__fallback[hidden] { display: none; }
+
+.phone-3d__screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 13% / 6%;
+  overflow: hidden;
+  background: #0a0a0b;
+  pointer-events: auto;
+}
+
+.phone-3d__screen > .wrap-stage { height: 100%; }
+
+.phone-3d__screen .story-frame {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
