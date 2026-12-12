@@ -16,6 +16,8 @@ Run `npm run build` and open `embed-demo.html` on your deployed site to see two 
 
 Playback in the embed is silent. If the customer's package record contains an HTTP or HTTPS `rewardUrl`, the reward slide shows a QR code linked to it. Otherwise it displays the reward code.
 
+The embed renders `settings.customSlides` when present, using the matched customer's stats for slide visibility and template variables.
+
 ## Pass a package object
 
 Once the element is registered, assign a parsed package object to its `package` property. It takes precedence over `src`. Set it to `null` or `undefined` to return to the URL.

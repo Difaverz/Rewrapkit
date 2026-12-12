@@ -1,10 +1,16 @@
 import { MONTHS, SLIDE_IDS, slideTexts, UI } from './copy';
 import type {
-  CustomerStats, Dataset, Mapping, Role, Settings, SlideId, SlideOverride, SlideText, WrapPackage, WrapPackageCustomer,
+  Block, BlockKind, CustomerStats, CustomSlide, Dataset, Mapping, Role, Settings,
+  SlideId, SlideOverride, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
 } from './types';
 
 const mappingRoles: Role[] = ['customerKey', 'customerName', 'date', 'time', 'item', 'amount'];
 const maxPackageLogoBytes = 200_000;
+const maxBlockImageBytes = 1_400_000;
+const blockKinds: readonly BlockKind[] = ['text', 'number', 'chart', 'image', 'qr', 'icon', 'share'];
+const slideThemes: readonly SlideTheme[] = ['ink', 'brand', 'tint'];
+const slideShows: readonly SlideShow[] = ['always', 'regulars', 'top', 'hasItem'];
+const blockAlignments = ['left', 'center', 'right'] as const;
 
 export function buildPackage(
   dataset: Dataset,
@@ -20,6 +26,14 @@ export function buildPackage(
       if (override) exportSettings.slides[id] = { ...override };
     }
   }
+
+  if (exportSettings.customSlides) {
+    exportSettings.customSlides = exportSettings.customSlides.map((slide) => ({
+      ...slide,
+      blocks: slide.blocks.map((block) => ({ ...block })),
+    }));
+  }
+  if (exportSettings.examples) exportSettings.examples = { ...exportSettings.examples };
 
   const { normalized, stats } = dataset;
   const ctx = { year: normalized.year, hasAmount: normalized.hasAmount, totalCustomers: stats.totalCustomers };
@@ -69,12 +83,66 @@ function isLogo(value: unknown): value is string {
   return typeof value === 'string' && /^data:image\/(?:png|jpeg|svg\+xml);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
 }
 
+function member<T>(values: readonly T[], candidate: unknown): candidate is T {
+  return values.some((value) => value === candidate);
+}
+
+function inRange(value: unknown, min: number, max: number): value is number {
+  return isNumber(value) && value >= min && value <= max;
+}
+
+function isBlockImage(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length >= maxBlockImageBytes) return false;
+  if (value === '') return true;
+
+  const match = /^data:image\/(?:png|jpeg|svg\+xml)(?:;charset=[\w.-]+)?(;base64)?,([\s\S]+)$/i.exec(value);
+  if (!match || new TextEncoder().encode(value).byteLength >= maxBlockImageBytes) return false;
+  const [, base64, payload] = match;
+  if (base64) {
+    const data = /^[A-Za-z0-9+/]+(={0,2})$/.exec(payload);
+    return data !== null && (data[1] ? payload.length % 4 === 0 : payload.length % 4 !== 1);
+  }
+  return !/%(?![\da-f]{2})/i.test(payload);
+}
+
+function isBlock(value: unknown): value is Block {
+  if (!isRecord(value) || typeof value.id !== 'string' || !member(blockKinds, value.kind)) return false;
+  const { x, y, w, h, text, size, weight, align, color, italic, uppercase, src } = value;
+  return [x, y, w, h].every((position) => inRange(position, -50, 150))
+    && (text === undefined || (typeof text === 'string' && text.length <= 500))
+    && (size === undefined || inRange(size, 0.5, 80))
+    && (weight === undefined || (inRange(weight, 100, 900) && Number.isInteger(weight)))
+    && (align === undefined || member(blockAlignments, align))
+    && (color === undefined || (typeof color === 'string' && (color === '' || /^#[\da-f]{6}$/i.test(color))))
+    && (italic === undefined || typeof italic === 'boolean')
+    && (uppercase === undefined || typeof uppercase === 'boolean')
+    && (src === undefined || isBlockImage(src));
+}
+
+function isCustomSlide(value: unknown): value is CustomSlide {
+  return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string'
+    && member(slideThemes, value.theme)
+    && (value.show === undefined || member(slideShows, value.show))
+    && Array.isArray(value.blocks) && value.blocks.length <= 40 && arrayOf(value.blocks, isBlock);
+}
+
+function isExamples(value: unknown): value is Record<string, string> {
+  if (!isRecord(value)) return false;
+  const entries = Object.values(value);
+  return entries.length <= 60 && entries.every((field) => typeof field === 'string' && field.length <= 200);
+}
+
 function isSettings(value: unknown): value is Settings {
   if (!isRecord(value) || typeof value.businessName !== 'string' || typeof value.reward !== 'string'
     || (value.businessType !== 'visits' && value.businessType !== 'orders' && value.businessType !== 'bookings')
     || typeof value.brandColor !== 'string' || !/^#[\da-f]{6}$/i.test(value.brandColor)) return false;
 
   if (value.logo !== undefined && !isLogo(value.logo)) return false;
+  const { customSlides, examples } = value;
+  if (customSlides !== undefined && (!Array.isArray(customSlides) || customSlides.length > 40 || !arrayOf(customSlides, isCustomSlide))) {
+    return false;
+  }
+  if (examples !== undefined && !isExamples(examples)) return false;
   if (value.slideOrder !== undefined && !arrayOf(value.slideOrder, isSlideId)) return false;
   if (value.slides !== undefined) {
     if (!isRecord(value.slides)) return false;

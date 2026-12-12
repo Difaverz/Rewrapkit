@@ -27,6 +27,8 @@ A Wrap package is a UTF-8 JSON document with rendered customer stories and the s
 | `logo` | Optional image data URL | PNG, JPEG or SVG. Package exports omit encoded logos of 200 kB or more |
 | `slideOrder` | Optional array of slide IDs | Preferred order. Missing IDs follow in default order |
 | `slides` | Optional object keyed by slide ID | Overrides with optional `enabled` (boolean), `title` (string) and `subtitle` (string) |
+| `customSlides` | Optional array of `CustomSlide` objects | Block-built story, in playback order |
+| `examples` | Optional object mapping variable names to strings | Editor preview values, with up to 60 entries and 200 characters per value |
 
 ### Customer entries
 
@@ -82,6 +84,32 @@ Two customers with one rendered slide shown for each.
 ## Slide templates
 
 The IDs in default order are `intro`, `totaal`, `favoriet`, `ritme`, `topmaand`, `rang`, `cadeau` and `deelkaart`. A disabled or ineligible slide is omitted. In a title or subtitle override, `{firstName}`, `{year}`, `{business}`, `{reward}` and other known variables are replaced by the engine. Unrecognised placeholders stay visible. The exported slide text is already rendered. Use `slideVariables(id)` for the variable suggestions for a specific slide.
+
+## Custom slides
+
+When `settings.customSlides` is present, the player uses it in place of `customers[].slides`. An exported package still includes the standard rendered slide texts for consumers that use them. A Wrap can contain up to 40 custom slides, each with up to 40 blocks.
+
+| `CustomSlide` field | Type | Meaning |
+| --- | --- | --- |
+| `id`, `name` | String | Slide identifier and editor label |
+| `theme` | `ink`, `brand` or `tint` | Slide palette based on the brand colour |
+| `show` | Optional visibility rule | `always` or omitted shows the slide to everyone. `regulars` requires at least five activity rows. `top` requires at least five rows and `topPercent <= 30`. `hasItem` requires a favourite item. |
+| `blocks` | Array of `Block` objects | Elements on the slide |
+
+| `Block` field | Type | Meaning |
+| --- | --- | --- |
+| `id` | String | Block identifier |
+| `kind` | `text`, `number`, `chart`, `image`, `qr`, `icon` or `share` | Content to render |
+| `x`, `y`, `w`, `h` | Finite numbers from −50 to 150 | Position and dimensions on the 9:16 slide. `x` and `w` are percentages of slide width. `y` and `h` are percentages of slide height. The origin is the top left. |
+| `text` | Optional string, up to 500 characters | Text or number template with `{variables}` |
+| `size` | Optional finite number from 0.5 to 80 | Font size as a percentage of slide width |
+| `weight` | Optional integer from 100 to 900 | Font weight |
+| `align` | Optional `left`, `center` or `right` | Text alignment |
+| `color` | Optional `#RRGGBB` string or empty string | Text colour. Empty uses the theme colour. |
+| `italic`, `uppercase` | Optional booleans | Text styling |
+| `src` | Optional image data URL or empty string | PNG, JPEG or SVG. The URL must be under 1,400,000 UTF-8 bytes. Empty or omitted uses the business logo. |
+
+Block text accepts `{firstName}`, `{year}`, `{business}`, `{n}`, `{perWeek}`, `{amount}`, `{item}`, `{topItemCount}`, `{month}`, `{topMonthCount}`, `{weekday}`, `{streak}`, `{pct}`, `{personaTitle}`, `{personaText}`, `{rank}`, `{top}`, `{rankTitle}`, `{totalCustomers}`, `{reward}` and `{code}`. The player resolves these from customer and business data. `settings.examples` applies only to the editor preview.
 
 ## Customer CSV
 
