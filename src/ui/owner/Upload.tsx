@@ -5,14 +5,16 @@ import webshopCsv from '../../../data/demo-webshop-bestellingen.csv?raw';
 import simracingCsv from '../../../data/demo-simracing-boekingen.csv?raw';
 import { UI } from '../../engine/copy';
 
-const examples = [
-  { label: UI.exampleGym, name: 'demo-gym-checkins.csv', text: gymCsv },
-  { label: UI.exampleWebshop, name: 'demo-webshop-bestellingen.csv', text: webshopCsv },
-  { label: UI.exampleSimracing, name: 'demo-simracing-boekingen.csv', text: simracingCsv },
-];
+export type Example = 'gym' | 'webshop' | 'simracing';
+
+export const examples = {
+  gym: { label: UI.exampleGym, name: 'demo-gym-checkins.csv', text: gymCsv },
+  webshop: { label: UI.exampleWebshop, name: 'demo-webshop-bestellingen.csv', text: webshopCsv },
+  simracing: { label: UI.exampleSimracing, name: 'demo-simracing-boekingen.csv', text: simracingCsv },
+} satisfies Record<Example, { label: string; name: string; text: string }>;
 
 interface UploadProps {
-  onLoad(name: string, text: string): void;
+  onLoad(name: string, text: string, example?: Example): void;
 }
 
 export function Upload({ onLoad }: UploadProps) {
@@ -81,17 +83,17 @@ export function Upload({ onLoad }: UploadProps) {
         <div className="upload__examples">
           <p>{UI.examplesLabel}</p>
           <div className="upload__example-buttons">
-            {examples.map(({ name, label, text }) => (
+            {(Object.keys(examples) as Example[]).map((example) => (
               <button
                 type="button"
-                key={name}
+                key={example}
                 className="pill"
                 onClick={() => {
                   ++loadAttempt.current;
-                  onLoad(name, text);
+                  onLoad(examples[example].name, examples[example].text, example);
                 }}
               >
-                {label}
+                {examples[example].label}
               </button>
             ))}
           </div>

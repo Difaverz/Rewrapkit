@@ -38,6 +38,21 @@ export const UI = {
   unknownRoute: 'Pagina niet gevonden',
   backToUpload: 'Terug naar upload',
   csvLineCount: '{n} regels',
+  searchPlaceholder: 'Zoek een klant',
+  activityCount: '{n} keer',
+  noCustomers: 'Geen klanten gevonden.',
+  personaLabels: {
+    vroegeVogel: 'vroege vogel',
+    nachtuil: 'nachtuil',
+    weekendStrijder: 'weekendstrijder',
+    nietTeStoppen: 'niet te stoppen',
+    trouweFan: 'trouwe fan',
+  },
+  exampleBusinessNames: {
+    gym: 'FitLab Hasselt',
+    webshop: 'Koffiebar Bonen',
+    simracing: 'Apex Simracing',
+  },
   uploadError: 'Dit bestand kon niet worden gelezen. Probeer het opnieuw.',
 } as const;
 
