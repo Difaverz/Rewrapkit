@@ -1011,7 +1011,7 @@ textarea.owner-field { resize: vertical; }
 .builder__phone[data-view='flat'] .builder-stage .story-frame { width: 100%; height: 100%; max-width: none; border-radius: 1.5rem; box-shadow: 0 0 0 1px var(--line); }
 .builder-stage__empty { position: absolute; inset: auto 10% 45%; margin: 0; text-align: center; font-size: 4cqw; opacity: .7; pointer-events: none; }
 
-.builder__panel { display: grid; gap: var(--space-2); min-width: 0; padding-bottom: var(--space-7); }
+.builder__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; padding-bottom: var(--space-7); }
 .builder-section { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .builder-section .builder-section { border-radius: var(--radius-inner); }
 .builder-section__head { display: flex; align-items: center; gap: var(--space-1); min-height: 40px; padding-right: var(--space-1); }
@@ -1063,3 +1063,5 @@ textarea.owner-field { resize: vertical; }
   .owner-topbar__actions { padding-bottom: var(--space-2); }
 }
 @media (prefers-reduced-motion: reduce) { .builder-section__toggle svg { transition: none; } }
+.builder-field .owner-field, .builder-section__body select { width: 100%; min-width: 0; }
+.builder-slides, .builder-blocks, .builder-section__body, .builder-slide__body { grid-template-columns: minmax(0, 1fr); }
