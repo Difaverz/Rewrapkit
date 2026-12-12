@@ -203,7 +203,7 @@ export const BUILDER = {
   noMusic: 'None',
   fileTooBig: 'This file is bigger than 1 MB. Use a smaller file.',
   animation: 'Animation',
-  anims: { none: 'None', fade: 'Fade in', rise: 'Rise', pop: 'Pop', slide: 'Slide in' },
+  anims: { none: 'None', fade: 'Fade in', rise: 'Rise', pop: 'Pop', slide: 'Slide in', zoom: 'Zoom in', wipe: 'Wipe' },
   transition: 'Transition',
   transitions: { none: 'None', fade: 'Fade', slide: 'Slide', zoom: 'Zoom' },
   shapeSection: 'Shape',

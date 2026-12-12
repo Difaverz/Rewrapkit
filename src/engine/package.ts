@@ -135,7 +135,7 @@ function isBase64(payload: string): boolean {
   return data !== null && data[0] === payload && (data[1] ? payload.length % 4 === 0 : payload.length % 4 !== 1);
 }
 
-function isBlockImage(value: unknown, allowGif = false): value is string {
+function isBlockImage(value: unknown, allowGif = true): value is string {
   if (typeof value !== 'string' || value.length >= maxBlockImageBytes) return false;
   if (value === '') return true;
 

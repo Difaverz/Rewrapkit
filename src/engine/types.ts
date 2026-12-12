@@ -86,7 +86,7 @@ export interface Settings {
 export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share' | 'shape';
 export type ShapeKind = 'rect' | 'ellipse' | 'triangle' | 'line';
 /** Block entrance: none = no animation at all (numbers do not count up, charts do not grow). */
-export type BlockAnim = 'none' | 'fade' | 'rise' | 'pop' | 'slide';
+export type BlockAnim = 'none' | 'fade' | 'rise' | 'pop' | 'slide' | 'zoom' | 'wipe';
 export type SlideTransition = 'none' | 'fade' | 'slide' | 'zoom';
 export type ChartType = 'bar' | 'line' | 'area' | 'donut';
 /** Chart data: visits per month (12), per weekday (7, Monday first), or time of day shares (early, day, late). */
@@ -115,6 +115,10 @@ export interface Block {
   imageId?: string; // NamedImage id for image blocks; wins over src
   rotation?: number; // degrees, any block
   anim?: BlockAnim; // default 'rise'
+  animMs?: number; // entrance duration in ms (100..5000); numbers count up and charts grow over this time. Default 600, numbers/charts 1200
+  animDelay?: number; // ms before the entrance starts (0..5000); default 120 + 90 * block index
+  chartValues?: boolean; // chart blocks: print the value on each bar/point/segment. Default false
+  chartLabels?: boolean; // chart blocks: axis/legend labels. Default true
   opacity?: number; // 0..1, any block
   shape?: ShapeKind; // shape blocks
   fill?: string; // shape fill hex; '' = none

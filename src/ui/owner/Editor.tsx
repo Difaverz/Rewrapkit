@@ -34,7 +34,7 @@ const shapeKinds = Object.keys(BUILDER.shapes) as ShapeKind[];
 const valueName = (name: string) => name.replace(/[^A-Za-z0-9_]/g, '').replace(/^[^A-Za-z]+/, '').slice(0, 32);
 const themes = Object.keys(BUILDER.themes) as SlideTheme[];
 
-const imageTypes = /^image\/(?:png|jpeg|svg\+xml)$/;
+const imageTypes = /^image\/(?:png|jpeg|gif|svg\+xml)$/;
 const backgroundTypes = /^image\/(?:png|jpeg|gif)$/;
 const audioTypes = /^audio\/(?:mpeg|mp3|wav|ogg|mp4|aac)$/;
 const maxFileBytes = 1_000_000; // data URLs live in localStorage (about 5 MB per site)
@@ -320,7 +320,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
               </select>
               <label className="pill">
                 {BUILDER.uploadImage}
-                <input type="file" accept="image/png,image/jpeg,image/svg+xml" hidden onChange={(event) => {
+                <input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml" hidden onChange={(event) => {
                   addImage(event.currentTarget.files?.[0], (image) => updateBlock(slide.id, block.id, { imageId: image.id }));
                   event.currentTarget.value = '';
                 }} />
@@ -490,7 +490,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
               </li>
             ))}
           </ul>
-          {fileButton(BUILDER.addImage, 'image/png,image/jpeg,image/svg+xml', (file) => addImage(file))}
+          {fileButton(BUILDER.addImage, 'image/png,image/jpeg,image/gif,image/svg+xml', (file) => addImage(file))}
         </Section>
 
         <Section title={`${BUILDER.backgroundsSection} (${backgrounds.length})`} open={isOpen('backgrounds')} onToggle={() => toggle('backgrounds')}>
