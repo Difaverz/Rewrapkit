@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ACESFilmicToneMapping, Box3, DirectionalLight, Group, MathUtils, Mesh, MeshStandardMaterial,
-  PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace, Texture, Vector3, WebGLRenderer,
+  PerspectiveCamera, PMREMGenerator, Quaternion, Scene, SRGBColorSpace, Texture, Vector3, WebGLRenderer,
 } from 'three';
 import type { BufferGeometry, Material, Object3D, WebGLRenderTarget } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -11,9 +11,8 @@ import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import './phone3d.css';
 
-const screenName = 'Material.001';
-const glassName = '17ProMax_glass';
-const groundName = 'Material.003';
+const screenName = 'COLOUR_Black_Screen';
+const groundName = '__none__'; // the current model has no ground plane
 const phoneHeight = 10;
 const screenPixelWidth = 390;
 
@@ -46,10 +45,35 @@ function collectResources(root: Object3D) {
   };
 }
 
+// Turn the model so its screen faces +Z (the camera) with the camera lenses at the top, whatever the file's axes.
+function orientToViewer(body: Group, screen: Mesh) {
+  body.updateMatrixWorld(true);
+  const normals = screen.geometry.getAttribute('normal');
+  const normal = new Vector3();
+  const item = new Vector3();
+  if (normals) for (let i = 0; i < normals.count; i += 1) normal.add(item.fromBufferAttribute(normals, i));
+  if (normal.lengthSq() === 0) return;
+  normal.transformDirection(screen.matrixWorld);
+  body.quaternion.premultiply(new Quaternion().setFromUnitVectors(normal, new Vector3(0, 0, 1)));
+  body.updateMatrixWorld(true);
+
+  const zAxis = new Vector3(0, 0, 1);
+  const screenSize = new Box3().setFromObject(screen, true).getSize(new Vector3());
+  if (screenSize.x > screenSize.y) body.rotateOnWorldAxis(zAxis, Math.PI / 2);
+  body.updateMatrixWorld(true);
+
+  const lens = new Box3();
+  body.traverse((object) => {
+    if (object instanceof Mesh && [object.material].flat().some(({ name }) => /lens/i.test(name))) lens.expandByObject(object, true);
+  });
+  const centre = new Box3().setFromObject(body, true).getCenter(new Vector3());
+  if (!lens.isEmpty() && lens.getCenter(new Vector3()).y < centre.y) body.rotateOnWorldAxis(zAxis, Math.PI);
+  body.updateMatrixWorld(true);
+}
+
 function preparePhone(model: Object3D, matte: MeshStandardMaterial) {
   const body = new Group();
   body.add(model);
-  body.rotation.y = Math.PI;
 
   const screenMeshes: Mesh[] = [];
   const groundMeshes: Mesh[] = [];
@@ -61,20 +85,11 @@ function preparePhone(model: Object3D, matte: MeshStandardMaterial) {
       return;
     }
     if (materials.some(({ name }) => name === screenName)) screenMeshes.push(object);
-    for (const material of materials) {
-      if (material.name === glassName && material instanceof MeshStandardMaterial) {
-        material.roughness = 1;
-        material.roughnessMap = null;
-        material.transparent = true;
-        material.opacity = 0.06;
-        material.depthWrite = false;
-        material.needsUpdate = true;
-      }
-    }
     const replacement = materials.map((material) => material.name === screenName ? matte : material);
     object.material = Array.isArray(object.material) ? replacement : replacement[0];
   });
   for (const mesh of groundMeshes) mesh.removeFromParent();
+  if (screenMeshes.length) orientToViewer(body, screenMeshes[0]);
 
   body.updateMatrixWorld(true);
   const original = new Box3().setFromObject(body, true);
@@ -282,8 +297,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
         }
 
         // The screen mesh includes the black bezel: inset the live content so the bezel stays visible.
-        const contentWidth = size.x * 0.962;
-        const contentHeight = size.y * 0.982;
+        const contentWidth = size.x * 0.995;
+        const contentHeight = size.y * 0.997;
         screenElement.style.width = `${screenPixelWidth}px`;
         screenElement.style.height = `${screenPixelWidth * contentHeight / contentWidth}px`;
         screenObject = new CSS3DObject(screenElement);
