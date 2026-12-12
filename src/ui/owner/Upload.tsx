@@ -14,25 +14,32 @@ export const examples = {
 } satisfies Record<Example, { label: string; name: string; text: string }>;
 
 interface UploadProps {
-  onLoad(name: string, text: string, example?: Example): void;
+  onLoad(name: string, text: string, example?: Example): boolean;
 }
 
 export function Upload({ onLoad }: UploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const loadAttempt = useRef(0);
   const [dragging, setDragging] = useState(false);
-  const [readFailed, setReadFailed] = useState(false);
+  const [error, setError] = useState('');
 
   async function loadFile(file?: File) {
     if (!file) return;
     const attempt = ++loadAttempt.current;
-    setReadFailed(false);
+    setError('');
+
+    if (!/\.csv$/i.test(file.name)) {
+      setError(UI.uploadWrongType);
+      return;
+    }
 
     try {
       const text = await file.text();
-      if (attempt === loadAttempt.current) onLoad(file.name, text);
+      if (attempt !== loadAttempt.current) return;
+      if (text.includes('\0')) setError(UI.uploadError);
+      else if (!text.trim() || !onLoad(file.name, text)) setError(UI.uploadEmpty);
     } catch {
-      if (attempt === loadAttempt.current) setReadFailed(true);
+      if (attempt === loadAttempt.current) setError(UI.uploadError);
     }
   }
 
@@ -43,10 +50,9 @@ export function Upload({ onLoad }: UploadProps) {
   }
 
   return (
-    <section className="upload" aria-labelledby="upload-heading">
-      <header className="upload__intro">
-        <h1 id="upload-heading">{UI.appTitle}</h1>
-        <p>{UI.pitch}</p>
+    <section className="owner-screen upload" aria-labelledby="upload-heading">
+      <header className="owner-screen__header">
+        <h1 id="upload-heading">{UI.uploadTitle}</h1>
       </header>
 
       <div className="upload__panel">
@@ -74,11 +80,12 @@ export function Upload({ onLoad }: UploadProps) {
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
         >
-          <span className="upload__symbol" aria-hidden="true">↑</span>
-          <strong>{UI.uploadTitle}</strong>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 16V4m-5 5 5-5 5 5M5 16v4h14v-4" />
+          </svg>
           <span className="upload__hint">{UI.uploadHint}</span>
         </button>
-        {readFailed && <p className="upload__error" role="alert">{UI.uploadError}</p>}
+        {error && <p className="upload__error" role="alert">{error}</p>}
 
         <div className="upload__examples">
           <p>{UI.examplesLabel}</p>

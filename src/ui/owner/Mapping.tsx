@@ -45,8 +45,15 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
       </header>
 
       <div className="owner-mapping__grid">
-        <div className="owner-panel owner-mapping__roles">
-          {roles.map(([role, label]) => {
+        <table className="owner-table owner-mapping__roles">
+          <thead>
+            <tr>
+              <th scope="col">{UI.mappingRole}</th>
+              <th scope="col">{UI.mappingColumn}</th>
+              <th scope="col">{UI.mappingSample}</th>
+            </tr>
+          </thead>
+          <tbody>{roles.map(([role, label]) => {
             const selected = mapping[role];
             const column = selected === null ? -1 : table.headers.indexOf(selected);
             const samples: string[] = [];
@@ -59,9 +66,9 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
             }
 
             return (
-              <div className="owner-mapping__role" key={role}>
-                <label htmlFor={`column-${role}`}>{label}</label>
-                <div className="owner-mapping__sampled">
+              <tr key={role}>
+                <th scope="row"><label htmlFor={`column-${role}`}>{label}</label></th>
+                <td>
                   <select
                     className="owner-field"
                     id={`column-${role}`}
@@ -71,14 +78,21 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
                     <option value="">{UI.none}</option>
                     {table.headers.map((header, index) => header && <option key={index} value={header}>{header}</option>)}
                   </select>
-                  {samples.length > 0 && <p className="owner-mapping__samples">{samples.join(' · ')}</p>}
-                </div>
-              </div>
+                </td>
+                <td>
+                  {samples.length > 0 && (
+                    <ul className="owner-mapping__samples">
+                      {samples.map((value, index) => <li key={index}>{value}</li>)}
+                    </ul>
+                  )}
+                </td>
+              </tr>
             );
-          })}
-        </div>
+          })}</tbody>
+        </table>
 
-        <div className="owner-panel owner-mapping__settings">
+        <section className="owner-panel owner-mapping__settings" aria-labelledby="owner-settings-title">
+          <h2 id="owner-settings-title">{UI.settings}</h2>
           <label>
             {UI.businessName}
             <input
@@ -121,12 +135,13 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
               onChange={(event) => onSettingsChange({ ...settings, brandColor: event.currentTarget.value })}
             />
           </label>
-        </div>
+        </section>
       </div>
 
       <footer className="owner-mapping__footer">
         {skipped > 0 && <p role="status">{fillTemplate(UI.skippedRows, { n: formatNumber(skipped, 0) })}</p>}
-        <button className="pill pill--primary" type="submit" disabled={!canConfirm}>{UI.confirmMapping}</button>
+        {!canConfirm && <p id="mapping-required">{UI.mappingRequired}</p>}
+        <button className="pill pill--primary" type="submit" disabled={!canConfirm} aria-describedby={canConfirm ? undefined : 'mapping-required'}>{UI.confirmMapping}</button>
       </footer>
     </form>
   );

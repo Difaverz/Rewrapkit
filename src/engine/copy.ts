@@ -1,84 +1,100 @@
 import type { CustomerStats, Persona, Settings, SlideId, SlideText, WrapContext } from './types';
 
-// ALL user-facing Dutch text lives here (AGENTS.md section 8). W1 adds slide copy, formatters and slideTexts below.
-
+// All user-facing copy and display formats live here.
 export const UI = {
-  appTitle: 'Wrapped voor elke zaak',
-  pitch: 'Grote merken bouwen hun Wrapped van nul. Wij maken er één CSV-upload van.',
-  uploadTitle: 'Upload je klantenbestand (CSV)',
-  uploadHint: 'Sleep je bestand hierheen of klik om te kiezen',
-  examplesLabel: 'Of probeer een voorbeeld:',
-  exampleGym: 'Sportschool',
+  appTitle: 'Rewrapkit',
+  uploadTitle: 'Upload customer activity (CSV)',
+  uploadHint: 'Drop a file here or click to choose. One row per visit, order or booking.',
+  examplesLabel: 'Or try a sample:',
+  exampleGym: 'Gym',
   exampleWebshop: 'Webshop',
-  exampleSimracing: 'Simracing',
-  privacy: 'Je data blijft in je browser. Er wordt niets geüpload.',
-  mappingTitle: 'We herkenden deze kolommen',
-  roleCustomerKey: 'Klant',
-  roleCustomerName: 'Naam',
-  roleDate: 'Datum',
-  roleTime: 'Tijd',
-  roleItem: 'Product of activiteit',
-  roleAmount: 'Bedrag',
-  none: '(geen)',
-  confirmMapping: 'Klopt dit? Ga verder',
-  businessName: 'Naam van je zaak',
+  exampleSimracing: 'Sim racing',
+  privacy: 'Your data stays in this browser. Nothing is uploaded.',
+  mappingTitle: 'Check the detected columns',
+  roleCustomerKey: 'Customer ID',
+  roleCustomerName: 'Name',
+  roleDate: 'Date',
+  roleTime: 'Time',
+  roleItem: 'Product or activity',
+  roleAmount: 'Amount',
+  none: '(none)',
+  confirmMapping: 'Continue',
+  mappingRequired: 'Choose a customer and a date column',
+  mappingRole: 'Role',
+  mappingColumn: 'Column',
+  mappingSample: 'Sample values',
+  settings: 'Settings',
+  businessName: 'Business name',
   businessType: 'Type',
-  typeVisits: 'Bezoeken',
-  typeOrders: 'Bestellingen',
-  typeBookings: 'Boekingen',
-  reward: 'Cadeau voor je klanten',
-  rewardDefault: '10% korting op je volgende bezoek in januari',
-  brandColor: 'Merkkleur',
-  customers: 'Klanten',
-  viewWrapped: 'Bekijk Wrapped',
-  skippedRows: '{n} rijen overgeslagen (onleesbare datum)',
-  wrapTitle: 'Jouw Wrapped',
-  editorTitle: 'Pas je Wrapped aan',
-  rewardTitle: 'Jouw cadeau',
-  unknownRoute: 'Pagina niet gevonden',
-  backToUpload: 'Terug naar upload',
-  csvLineCount: '{n} regels',
-  searchPlaceholder: 'Zoek een klant',
-  activityCount: '{n} keer',
-  noCustomers: 'Geen klanten gevonden.',
+  typeVisits: 'Visits',
+  typeOrders: 'Orders',
+  typeBookings: 'Bookings',
+  reward: 'Customer reward',
+  rewardDefault: '10% off your next visit in January',
+  brandColor: 'Brand colour',
+  customers: 'Customers',
+  viewWrapped: 'View Wrapped',
+  skippedRows: '{n} rows skipped (unreadable date)',
+  wrapTitle: 'Your Wrapped',
+  editorTitle: 'Customise your Wrapped',
+  rewardTitle: 'Your reward',
+  unknownRoute: 'Page not found',
+  backToUpload: 'Back to upload',
+  csvLineCount: '{n} rows',
+  searchPlaceholder: 'Search customers',
+  activityCount: '{n}',
+  noCustomers: 'No customers found',
+  noCustomersMatch: 'No customers match "{q}"',
+  customerResults: '{n} of {total} customers',
+  rankColumn: '#',
+  customerColumn: 'Customer',
+  personaColumn: 'Persona',
+  favouriteColumn: 'Favourite',
+  actionsColumn: 'Actions',
+  noFavourite: '—',
+  progressLabel: 'Setup progress',
+  stepUpload: 'Upload',
+  stepColumns: 'Columns',
   personaLabels: {
-    vroegeVogel: 'vroege vogel',
-    nachtuil: 'nachtuil',
-    weekendStrijder: 'weekendstrijder',
-    nietTeStoppen: 'niet te stoppen',
-    trouweFan: 'trouwe fan',
+    vroegeVogel: 'Early bird',
+    nachtuil: 'Night owl',
+    weekendStrijder: 'Weekend warrior',
+    nietTeStoppen: 'Unstoppable',
+    trouweFan: 'True regular',
   },
   exampleBusinessNames: {
     gym: 'FitLab Hasselt',
     webshop: 'Koffiebar Bonen',
     simracing: 'Apex Simracing',
   },
-  uploadError: 'Dit bestand kon niet worden gelezen. Probeer het opnieuw.',
+  uploadWrongType: 'Choose a file with a .csv extension.',
+  uploadEmpty: 'This CSV has no activity rows. Choose a file with customer activity.',
+  uploadError: 'This file could not be read. Choose another CSV file.',
 } as const;
 
 export const PLAYER = {
-  start: 'Tik om te starten',
-  close: 'Sluiten',
-  mute: 'Geluid uitzetten',
-  unmute: 'Geluid aanzetten',
+  start: 'Tap to start',
+  close: 'Close',
+  mute: 'Mute',
+  unmute: 'Unmute',
   top: 'Top {top}%',
-  noSlides: 'Er zijn geen slides om te tonen.',
+  noSlides: 'No slides to show',
 } as const;
 
 export const MONTHS = [
-  'januari', 'februari', 'maart', 'april', 'mei', 'juni',
-  'juli', 'augustus', 'september', 'oktober', 'november', 'december',
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ] as const;
-export const WEEKDAYS = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'] as const;
+export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
 
 export function formatNumber(value: number, decimals = 1): string {
-  return new Intl.NumberFormat('nl-BE', {
+  return new Intl.NumberFormat('en-IE', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   }).format(value);
 }
 
-const moneyFormat = new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR' });
+const moneyFormat = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 
 export function formatMoney(value: number): string {
   return moneyFormat.format(value);
@@ -91,34 +107,34 @@ export function formatPercent(share: number): string {
 type TextTemplate = Omit<SlideText, 'id'>;
 
 export const PERSONA_TEXT: Record<Persona, TextTemplate> = {
-  vroegeVogel: { title: 'Jij bent een vroege vogel.', subtitle: '{pct}% van je bezoeken was vóór 9 uur.' },
-  nachtuil: { title: 'Jij bent een nachtuil.', subtitle: '{pct}% van je bezoeken was na 19 uur.' },
-  weekendStrijder: { title: 'Jij bent een weekendstrijder.', subtitle: '{pct}% van je bezoeken viel in het weekend.' },
-  nietTeStoppen: { title: 'Niet te stoppen.', subtitle: '{streak} weken op rij minstens één keer.' },
-  trouweFan: { title: 'Een echte trouwe fan.', subtitle: 'Je favoriete dag was {weekdag}.' },
+  vroegeVogel: { title: "You're an early bird", subtitle: '{pct}% of your visits were before 9 am' },
+  nachtuil: { title: "You're a night owl", subtitle: '{pct}% of your visits were after 7 pm' },
+  weekendStrijder: { title: "You're a weekend warrior", subtitle: '{pct}% of your visits were on a weekend' },
+  nietTeStoppen: { title: 'Unstoppable', subtitle: '{streak} weeks in a row' },
+  trouweFan: { title: 'A true regular', subtitle: 'Your favourite day was {weekday}' },
 };
 
 const unitTitles = {
-  visits: 'Je kwam {n} keer langs.',
-  orders: 'Je bestelde {n} keer bij ons.',
-  bookings: 'Je boekte {n} keer bij ons.',
+  visits: 'You visited {n} times',
+  orders: 'You ordered {n} times',
+  bookings: 'You booked {n} times',
 };
 
 export const DEFAULT_SLIDES: Record<SlideId, TextTemplate> = {
-  intro: { title: '{voornaam}, dit was jouw {jaar} bij {zaak}.', subtitle: PLAYER.start },
-  totaal: { title: unitTitles.visits, subtitle: 'Dat is gemiddeld {perWeek} keer per week.' },
-  favoriet: { title: 'Jouw favoriet: {item}', subtitle: '{count} keer gekozen. Een vaste waarde.' },
+  intro: { title: '{firstName}, this was your {year} at {business}', subtitle: PLAYER.start },
+  totaal: { title: unitTitles.visits, subtitle: "That's {perWeek} times a week on average" },
+  favoriet: { title: 'Your favourite: {item}', subtitle: 'Chosen {count} times' },
   ritme: PERSONA_TEXT.trouweFan,
-  topmaand: { title: '{maand} was jouw maand.', subtitle: '{count} keer in één maand.' },
-  rang: { title: 'Top {top}% van al onze klanten.', subtitle: 'Je hoort bij de vaste kern van {zaak}.' },
-  cadeau: { title: 'Bedankt voor een topjaar!', subtitle: '{beloning}' },
-  deelkaart: { title: '{voornaam} x {zaak} {jaar}', subtitle: '' },
+  topmaand: { title: '{month} was your month', subtitle: '{count} times in one month' },
+  rang: { title: 'Top {top}% of all our customers', subtitle: "You're part of the core of {business}" },
+  cadeau: { title: 'Thanks for a great year', subtitle: '{reward}' },
+  deelkaart: { title: '{firstName} x {business} {year}', subtitle: '' },
 };
 
 export const SHARE_COPY = {
   code: 'Code: {code}',
-  share: 'Deel als story',
-  download: 'Download afbeelding',
+  share: 'Share as story',
+  download: 'Download image',
 } as const;
 
 export function fillTemplate(template: string, vars: Record<string, string>): string {
@@ -136,21 +152,21 @@ export function slideVars(stats: CustomerStats, settings: Settings, ctx: WrapCon
     trouweFan: null,
   }[stats.persona];
   return {
-    voornaam: stats.firstName,
-    jaar: String(ctx.year),
-    zaak: settings.businessName,
+    firstName: stats.firstName,
+    year: String(ctx.year),
+    business: settings.businessName,
     n: formatNumber(stats.count, 0),
     perWeek: formatNumber(stats.perWeek),
-    bedrag: ctx.hasAmount ? formatMoney(stats.totalAmount ?? 0) : '',
+    amount: ctx.hasAmount ? formatMoney(stats.totalAmount ?? 0) : '',
     item: stats.topItem ?? '',
     count: formatNumber(stats.count, 0),
-    maand: MONTHS[stats.topMonth] ?? '',
+    month: MONTHS[stats.topMonth] ?? '',
     top: String(stats.topPercent),
-    beloning: settings.reward,
+    reward: settings.reward,
     code: stats.rewardCode,
     pct: personaShare === null ? '' : formatPercent(personaShare),
     streak: String(stats.longestWeekStreak),
-    weekdag: WEEKDAYS[stats.topWeekday] ?? '',
+    weekday: WEEKDAYS[stats.topWeekday] ?? '',
     rank: String(stats.rank),
     totalCustomers: String(ctx.totalCustomers),
     topItemCount: formatNumber(stats.topItemCount, 0),
@@ -173,8 +189,8 @@ export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapCo
     switch (id) {
       case 'totaal':
         title = unitTitles[settings.businessType];
-        if (stats.lowActivity) subtitle = 'Elke keer telt. Tot volgend jaar!';
-        else if (settings.businessType === 'orders' && ctx.hasAmount) subtitle = 'Samen goed voor {bedrag}.';
+        if (stats.lowActivity) subtitle = 'Every visit counts. See you next year';
+        else if (settings.businessType === 'orders' && ctx.hasAmount) subtitle = 'Worth {amount} in total';
         break;
       case 'favoriet':
         count = vars.topItemCount;
@@ -186,7 +202,7 @@ export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapCo
         count = vars.topMonthCount;
         break;
       case 'rang':
-        if (stats.rank === 1) title = 'Nummer 1 van al onze klanten.';
+        if (stats.rank === 1) title = 'Number 1 of all our customers';
         break;
     }
     const slideVariables = { ...vars, count };
@@ -200,8 +216,8 @@ export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapCo
 }
 
 export const SHARE = {
-  juryTitle: 'Scan maar mee',
-  juryHint: 'Open de Wrapped van Lotte op je gsm',
-  rewardValid: 'Geldig',
-  rewardInstruction: 'Toon dit aan de balie.',
+  juryTitle: 'Scan for the live demo',
+  juryHint: "Opens Lotte's Wrapped on your phone",
+  rewardValid: 'Valid',
+  rewardInstruction: 'Show this at the counter',
 } as const;
