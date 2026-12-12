@@ -30,7 +30,7 @@ try {
 
   const wrap = await call('get_customer_wrap', { csvPath, customer: 'Lótte Peeters', businessName: 'FitLab Hasselt' });
   assert.equal(wrap.stats.count, 118);
-  assert.equal(wrap.slides[0]?.title, 'Lotte, dit was jouw 2026 bij FitLab Hasselt.');
+  assert.equal(wrap.slides[0]?.title, 'Lotte, this was your 2026 at FitLab Hasselt');
 } finally {
   await client.close();
 }

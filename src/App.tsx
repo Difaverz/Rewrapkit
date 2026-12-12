@@ -16,7 +16,7 @@ type Route =
   | { page: 'reward'; code: string }
   | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'unknown' };
 
-const settingsKey = 'wrapped.settings';
+const settingsKey = 'rewrap.settings.v2';
 
 const ownerSteps = [
   { id: 'upload', label: UI.stepUpload },
