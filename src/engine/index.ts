@@ -5,6 +5,7 @@ import { parseCsv } from './parse';
 import { computeStats } from './stats';
 import type { Dataset, Mapping, Settings } from './types';
 
+export * from './blocks';
 export * from './copy';
 export * from './detect';
 export * from './normalize';

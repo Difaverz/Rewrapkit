@@ -70,6 +70,41 @@ export interface Settings {
   logo?: string; // data URL, memory only
   slides?: Partial<Record<SlideId, SlideOverride>>;
   slideOrder?: SlideId[]; // editor order; missing ids keep default order at the end
+  /** Block-built slides from the constructor. When present, the player shows these instead of the standard story. */
+  customSlides?: CustomSlide[];
+  /** Example values for {variables}, used only by the editor preview. */
+  examples?: Record<string, string>;
+}
+
+export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share';
+export type SlideTheme = 'ink' | 'brand' | 'tint';
+/** Which customers see a slide: everyone, regulars (5+ visits), top 30%, or customers with a favourite item. */
+export type SlideShow = 'always' | 'regulars' | 'top' | 'hasItem';
+
+/** One element on a slide. Position and size are % of the 9:16 slide. */
+export interface Block {
+  id: string;
+  kind: BlockKind;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  text?: string; // text and number blocks; may contain {variables}
+  size?: number; // font size, % of slide width
+  weight?: number; // 400..900
+  align?: 'left' | 'center' | 'right';
+  color?: string; // hex; empty = theme text colour
+  italic?: boolean;
+  uppercase?: boolean;
+  src?: string; // image data URL; empty = the business logo
+}
+
+export interface CustomSlide {
+  id: string;
+  name: string;
+  theme: SlideTheme;
+  show?: SlideShow;
+  blocks: Block[];
 }
 
 /** Final texts for one slide, variables already filled in. */
