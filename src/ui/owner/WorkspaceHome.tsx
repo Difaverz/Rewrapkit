@@ -111,7 +111,7 @@ export function WorkspaceHome({ wraps, onNew, onSample, onDuplicate, onRemove, o
               {rows.map(({ wrap, count }) => (
                 <tr key={wrap.id} role="row">
                   <th scope="row" role="rowheader" className="owner-workspace__name">
-                    <a href={wrapHref(wrap.id, 'customers')}>{wrap.name}</a>
+                    <a href={wrapHref(wrap.id, 'customers')}><span className="owner-workspace__swatch" style={{ background: wrap.settings.brandColor }} aria-hidden="true" />{wrap.name}</a>
                   </th>
                   <td role="cell">
                     {wrap.settings.businessName}

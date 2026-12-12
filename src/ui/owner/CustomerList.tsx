@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { EDITOR, fillTemplate, formatNumber, UI } from '../../engine/copy';
 import type { BusinessType, CustomerStats } from '../../engine/types';
@@ -16,6 +17,7 @@ function searchable(value: string) {
 export function CustomerList({ customers, businessType, wrapId }: { customers: CustomerStats[]; businessType: BusinessType; wrapId: string }) {
   const [query, setQuery] = useState('');
   const search = searchable(query.trim());
+  const most = Math.max(1, ...customers.map((customer) => customer.count));
   const visible = customers.filter(({ name }) => searchable(name).includes(search));
   const countLabel = countLabels[businessType];
 
@@ -67,6 +69,7 @@ export function CustomerList({ customers, businessType, wrapId }: { customers: C
                 <td role="cell" className="owner-table__number owner-customers__count">
                   <span className="owner-customers__cell-label" aria-hidden="true">{countLabel}</span>
                   {fillTemplate(UI.activityCount, { n: formatNumber(customer.count, 0) })}
+                  <span className="owner-customers__bar" style={{ '--share': customer.count / most } as CSSProperties} aria-hidden="true" />
                 </td>
                 <td role="cell" className="owner-customers__persona">
                   <span className="owner-customers__cell-label" aria-hidden="true">{UI.personaColumn}</span>

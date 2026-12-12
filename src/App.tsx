@@ -41,6 +41,37 @@ const tabs: { id: WrapTab; label: string }[] = [
   { id: 'export', label: WORKSPACE.export },
 ];
 
+const THEME_KEY = 'rewrap.theme';
+type Theme = 'light' | 'dark';
+function initialTheme(): Theme {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch { /* storage blocked: follow the system */ }
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+document.documentElement.dataset.theme = initialTheme();
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
+  const label = theme === 'dark' ? UI.lightMode : UI.darkMode;
+  function flip() {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* not saved, still switched */ }
+    setTheme(next);
+  }
+  return (
+    <button type="button" className="owner-theme" aria-label={label} title={label} onClick={flip}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {theme === 'dark'
+          ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>
+          : <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />}
+      </svg>
+    </button>
+  );
+}
+
 function OwnerLayout({ step, active, storageError, children, actions }: {
   actions?: ReactNode;
   step?: 'new' | 'columns';
@@ -53,13 +84,14 @@ function OwnerLayout({ step, active, storageError, children, actions }: {
       <header className="owner-topbar">
         <div className="owner-topbar__inner">
           <div className="owner-workspace__brand">
-            <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
+            <a className="owner-topbar__brand" href="#/"><span className="owner-topbar__mark" aria-hidden="true">R</span>{UI.appTitle}</a>
             {active && (
               <>
                 <span className="owner-workspace__separator" aria-hidden="true">/</span>
                 <span className="owner-workspace__nameplate">{active.wrap.name}</span>
               </>
             )}
+            <ThemeToggle />
           </div>
           {step && (
             <nav aria-label={UI.progressLabel}>

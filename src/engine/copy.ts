@@ -3,6 +3,8 @@ import type { CustomerStats, Persona, Settings, SlideId, SlideText, WrapContext 
 // All user-facing copy and display formats live here.
 export const UI = {
   appTitle: 'Rewrapkit',
+  darkMode: 'Dark mode',
+  lightMode: 'Light mode',
   uploadTitle: 'Upload customer activity (CSV)',
   uploadHint: 'Drop a file here or click to choose. One row per visit, order or booking.',
   examplesLabel: 'Or try a sample:',
