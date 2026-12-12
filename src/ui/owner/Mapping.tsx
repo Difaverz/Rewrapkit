@@ -36,7 +36,7 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
     >
       <header className="owner-screen__header">
         <h1 id="mapping-heading">{UI.mappingTitle}</h1>
-        <a className="pill" href="#/">{UI.backToUpload}</a>
+        <a className="pill" href="#/new">{UI.backToUpload}</a>
       </header>
 
       <div className="owner-mapping__grid">

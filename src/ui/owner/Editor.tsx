@@ -9,8 +9,11 @@ import { WrapPlayer } from '../player/WrapPlayer';
 import { Phone3D } from '../player/Phone3D';
 import { BrandFields } from './BrandFields';
 import { acceptsLogo, parseEditorSettings } from './editorSettings';
+import { parseSettings } from './packageApi';
+import { wrapHref } from './workspace';
 
 interface EditorProps {
+  wrapId: string;
   dataset: Dataset;
   settings: Settings;
   onSettingsChange: Dispatch<SetStateAction<Settings>>;
@@ -19,7 +22,7 @@ interface EditorProps {
 type Field = 'title' | 'subtitle';
 const knownVariables = SLIDE_IDS.flatMap(slideVariables);
 
-export function Editor({ dataset, settings, onSettingsChange }: EditorProps) {
+export function Editor({ dataset, settings, onSettingsChange, wrapId }: EditorProps) {
   const { customers, totalCustomers } = dataset.stats;
   const [customerKey, setCustomerKey] = useState(customers[0]?.customerKey ?? '');
   const [expanded, setExpanded] = useState<SlideId | null>(null);
@@ -101,7 +104,8 @@ export function Editor({ dataset, settings, onSettingsChange }: EditorProps) {
     if (!file) return;
     const attempt = ++importAttempt.current;
     try {
-      const imported = parseEditorSettings(JSON.parse(await file.text()));
+      const input: unknown = JSON.parse(await file.text());
+      const imported = parseSettings(input) ?? parseEditorSettings(input);
       if (!imported) throw new Error();
       if (attempt !== importAttempt.current) return;
       if (Object.hasOwn(imported, 'logo')) {
@@ -146,7 +150,7 @@ export function Editor({ dataset, settings, onSettingsChange }: EditorProps) {
     <section className="owner-screen owner-editor" aria-labelledby="editor-heading">
       <header className="owner-screen__header">
         <h1 id="editor-heading">{EDITOR.title}</h1>
-        <a className="pill" href="#/klanten">{EDITOR.backToCustomers}</a>
+        <a className="pill" href={wrapHref(wrapId, 'customers')}>{EDITOR.backToCustomers}</a>
       </header>
 
       <div className="owner-editor__grid">

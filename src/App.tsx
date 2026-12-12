@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
-import { DEFAULT_SETTINGS, EDITOR, loadDataset, UI } from './engine';
-import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, Settings, WrapContext } from './engine';
+import type { CSSProperties, ReactNode, SetStateAction } from 'react';
+import { DEFAULT_SETTINGS, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
+import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, SavedWrap, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Editor } from './ui/owner/Editor';
-import { parseEditorSettings } from './ui/owner/editorSettings';
+import { ExportTab } from './ui/owner/ExportTab';
 import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
 import type { Example } from './ui/owner/Upload';
+import { WorkspaceHome } from './ui/owner/WorkspaceHome';
+import { createWrap, duplicateWrap, loadWraps, removeWrap, saveWraps, updateWrap, wrapHref } from './ui/owner/workspace';
+import type { WrapTab } from './ui/owner/workspace';
 import { WrapPlayer } from './ui/player/WrapPlayer';
 import { Phone3D } from './ui/player/Phone3D';
 import { ShareCard, shareCard } from './ui/player/ShareCard';
@@ -15,35 +18,64 @@ import { RewardPage, RewardQr } from './ui/player/Reward';
 import { JuryQr } from './ui/player/JuryQr';
 
 type Route =
-  | { page: 'wrapped'; customerKey: string }
+  | { page: 'wrapped'; id: string; customerKey: string }
+  | { page: 'workspace'; id: string; tab: WrapTab }
   | { page: 'reward'; code: string }
-  | { page: 'upload' | 'mapping' | 'customers' | 'editor' | 'showcase' | 'unknown' };
+  | { page: 'home' | 'new' | 'columns' | 'demo' | 'showcase' | 'legacy' | 'unknown' };
 
-const settingsKey = 'rewrap.settings.v2';
+type NewWrap = Omit<SavedWrap, 'id' | 'createdAt' | 'updatedAt'>;
+type Draft = Pick<NewWrap, 'name' | 'csvName' | 'csvText' | 'settings'> & { dataset: Dataset };
 
 const ownerSteps = [
-  { id: 'upload', label: UI.stepUpload },
-  { id: 'mapping', label: UI.stepColumns },
+  { id: 'new', label: UI.stepUpload },
+  { id: 'columns', label: UI.stepColumns },
   { id: 'customers', label: UI.customers },
-  { id: 'editor', label: EDITOR.customise },
 ] as const;
 
-function OwnerLayout({ step, children }: { step: typeof ownerSteps[number]['id']; children: ReactNode }) {
+const tabs: { id: WrapTab; label: string }[] = [
+  { id: 'customers', label: UI.customers },
+  { id: 'design', label: WORKSPACE.design },
+  { id: 'export', label: WORKSPACE.export },
+];
+
+function OwnerLayout({ step, active, storageError, children }: {
+  step?: 'new' | 'columns';
+  active?: { wrap: SavedWrap; tab: WrapTab };
+  storageError: boolean;
+  children: ReactNode;
+}) {
   return (
     <div className="owner-layout">
       <header className="owner-topbar">
         <div className="owner-topbar__inner">
-          <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
-          <nav aria-label={UI.progressLabel}>
-            <ol className="owner-steps">
-              {ownerSteps.filter(({ id }) => id !== 'editor' || step === 'editor').map(({ id, label }) => (
-                <li key={id} aria-current={id === step ? 'step' : undefined}>{label}</li>
-              ))}
-            </ol>
-          </nav>
+          <div className="owner-workspace__brand">
+            <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
+            {active && <span>{active.wrap.name}</span>}
+          </div>
+          {step && (
+            <nav aria-label={UI.progressLabel}>
+              <ol className="owner-steps">
+                {ownerSteps.map(({ id, label }) => (
+                  <li key={id} aria-current={id === step ? 'step' : undefined}>{label}</li>
+                ))}
+              </ol>
+            </nav>
+          )}
         </div>
+        {active && (
+          <nav className="owner-workspace__tabs" aria-label={WORKSPACE.tabLabel}>
+            {tabs.map(({ id, label }) => (
+              <a key={id} aria-current={active.tab === id ? 'page' : undefined} href={wrapHref(active.wrap.id, id)}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
-      <div className="owner-layout__content">{children}</div>
+      <div className="owner-layout__content">
+        {storageError && <p className="owner-panel owner-workspace__message owner-workspace__banner" role="alert">{WORKSPACE.storageError}</p>}
+        {children}
+      </div>
     </div>
   );
 }
@@ -54,158 +86,161 @@ const exampleTypes: Record<Example, BusinessType> = {
   simracing: 'bookings',
 };
 
-function exampleSettings(example: Example, settings: Settings): Settings {
-  return {
-    ...settings,
-    businessName: UI.exampleBusinessNames[example],
-    businessType: exampleTypes[example],
-  };
-}
-
-function readSettings(): Settings {
-  try {
-    const saved = parseEditorSettings(JSON.parse(localStorage.getItem(settingsKey) ?? 'null'));
-    const { logo: _logo, ...remembered } = saved ?? {};
-    return { ...DEFAULT_SETTINGS, ...remembered };
-  } catch {
-    return DEFAULT_SETTINGS;
-  }
+function exampleSettings(example: Example): Settings {
+  return { ...DEFAULT_SETTINGS, businessName: UI.exampleBusinessNames[example], businessType: exampleTypes[example] };
 }
 
 function readRoute(): Route {
   const hash = window.location.hash;
-  if (!hash || hash === '#/') return { page: 'upload' };
-  if (hash === '#/kolommen') return { page: 'mapping' };
-  if (hash === '#/klanten') return { page: 'customers' };
-  if (hash === '#/editor') return { page: 'editor' };
+  if (!hash || hash === '#/') return { page: 'home' };
+  if (hash === '#/new') return { page: 'new' };
+  if (hash === '#/new/columns') return { page: 'columns' };
+  if (hash === '#/wrap/demo') return { page: 'demo' };
   if (hash === '#/showcase') return { page: 'showcase' };
-  const reward = /^#\/reward\/([^/]+)$/.exec(hash);
-  if (reward) return { page: 'reward', code: reward[1] };
-  const wrapped = /^#\/wrap\/([^/]+)$/.exec(hash);
-  if (wrapped) {
-    try {
-      return { page: 'wrapped', customerKey: decodeURIComponent(wrapped[1]) };
-    } catch {
-      return { page: 'unknown' };
-    }
+  if (['#/klanten', '#/editor', '#/kolommen'].includes(hash)) return { page: 'legacy' };
+
+  try {
+    const reward = /^#\/reward\/([^/]+)$/.exec(hash);
+    if (reward) return { page: 'reward', code: decodeURIComponent(reward[1]) };
+    const wrapped = /^#\/w\/([^/]+)\/wrap\/([^/]+)$/.exec(hash);
+    if (wrapped) return { page: 'wrapped', id: decodeURIComponent(wrapped[1]), customerKey: decodeURIComponent(wrapped[2]) };
+    const tab = /^#\/w\/([^/]+)\/(customers|design|export)$/.exec(hash);
+    if (tab) return { page: 'workspace', id: decodeURIComponent(tab[1]), tab: tab[2] as WrapTab };
+  } catch {
+    // Invalid percent encoding falls through to the missing-page state.
   }
   return { page: 'unknown' };
 }
 
+function wrapContext(dataset: Dataset): WrapContext {
+  const { year, hasAmount } = dataset.normalized;
+  return { year, hasAmount, totalCustomers: dataset.stats.totalCustomers };
+}
+
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const [source, setSource] = useState<{ text: string; dataset: Dataset } | null>(null);
-  const [settings, setSettings] = useState(readSettings);
-  const isDemo = route.page === 'wrapped' && route.customerKey === 'demo';
-  const usesGymDemo = isDemo || route.page === 'showcase';
+  const [wraps, setWraps] = useState(loadWraps);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [storageError, setStorageError] = useState(false);
+  const currentWraps = useRef(wraps);
+  const saveTimer = useRef<number | undefined>(undefined);
+
+  const openWrap = 'id' in route ? wraps.find((entry) => entry.id === route.id) : undefined;
+  const openCsv = openWrap?.csvText;
+  const openMapping = openWrap?.mapping;
+  const dataset = useMemo(() => openCsv !== undefined && openMapping ? loadDataset(openCsv, openMapping) : null, [openCsv, openMapping]);
+
+  const usesGymDemo = route.page === 'demo' || route.page === 'showcase';
   const demo = useMemo(() => usesGymDemo ? loadDataset(examples.gym.text) : null, [usesGymDemo]);
+
+  const rewardCode = route.page === 'reward' ? route.code : undefined;
+  const rewardSettings = useMemo(() => {
+    if (!rewardCode) return DEFAULT_SETTINGS;
+    const matching = wraps.find((wrap) =>
+      loadDataset(wrap.csvText, wrap.mapping).stats.customers.some((customer) => customer.rewardCode === rewardCode),
+    );
+    return matching?.settings ?? DEFAULT_SETTINGS;
+  }, [rewardCode, wraps]);
 
   useEffect(() => {
     document.title = UI.appTitle;
-    function onHashChange() {
-      setRoute(readRoute());
+    function onHashChange() { setRoute(readRoute()); }
+    function flushPendingSave() {
+      if (saveTimer.current === undefined) return;
+      window.clearTimeout(saveTimer.current);
+      saveTimer.current = undefined;
+      const { error } = saveWraps(currentWraps.current);
+      setStorageError(error);
     }
 
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('pagehide', flushPendingSave);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('pagehide', flushPendingSave);
+      flushPendingSave();
+    };
   }, []);
 
   useEffect(() => {
-    const { businessName, businessType, reward, brandColor, slides, slideOrder } = settings;
-    try {
-      localStorage.setItem(settingsKey, JSON.stringify({ businessName, businessType, reward, brandColor, slides, slideOrder }));
-    } catch {
-      // Settings stay available in memory when storage is disabled.
-    }
-  }, [settings]);
+    if (route.page === 'legacy') window.location.replace('#/');
+    if (route.page === 'columns' && !draft) window.location.replace('#/new');
+  }, [route.page, draft]);
 
-  useEffect(() => {
-    if (!source && (route.page === 'customers' || route.page === 'mapping' || route.page === 'editor')) {
-      window.location.replace('#/');
-    }
-  }, [route.page, source]);
+  function changeWraps(next: SavedWrap[], debounce = false) {
+    window.clearTimeout(saveTimer.current);
+    saveTimer.current = undefined;
+    currentWraps.current = next;
+    setWraps(next);
 
-  function loadCsv(_name: string, text: string, example?: Example) {
-    const dataset = loadDataset(text);
-    if (dataset.table.rows.length === 0) return false;
-    setSource({ text, dataset });
-    if (example) setSettings((current) => exampleSettings(example, current));
-    window.location.hash = '#/kolommen';
+    function write() {
+      saveTimer.current = undefined;
+      const { error } = saveWraps(currentWraps.current);
+      setStorageError(error);
+    }
+
+    if (debounce) saveTimer.current = window.setTimeout(write, 400);
+    else write();
+  }
+
+  function loadCsv(csvName: string, csvText: string, example?: Example) {
+    const initialData = loadDataset(csvText);
+    if (!initialData.table.rows.length) return false;
+    const name = example
+      ? fillTemplate(WORKSPACE.sampleName, { name: examples[example].label })
+      : csvName.replace(/\.csv$/i, '').trim() || WORKSPACE.untitled;
+    setDraft({ name, csvName, csvText, dataset: initialData, settings: example ? exampleSettings(example) : DEFAULT_SETTINGS });
+    window.location.hash = '#/new/columns';
     return true;
   }
 
-  function confirmMapping(mapping: ColumnMapping, destination: 'customers' | 'editor') {
-    if (!source) return;
-    setSource({ ...source, dataset: loadDataset(source.text, mapping) });
-    window.location.hash = destination === 'editor' ? '#/editor' : '#/klanten';
+  function createAndOpen(details: NewWrap, tab: WrapTab = 'customers') {
+    const wrap = createWrap(details);
+    changeWraps([wrap, ...currentWraps.current]);
+    window.location.hash = wrapHref(wrap.id, tab);
+  }
+
+  function changeSettings(id: string, change: SetStateAction<Settings>) {
+    changeWraps(currentWraps.current.map((wrap) => {
+      if (wrap.id !== id) return wrap;
+      const settings = typeof change === 'function' ? change(wrap.settings) : change;
+      return updateWrap(wrap, settings);
+    }), true);
   }
 
   function renderRoute() {
-    if (route.page === 'mapping' && source) {
+    if (route.page === 'home' || route.page === 'legacy') {
       return (
-        <OwnerLayout step="mapping">
-          <Mapping dataset={source.dataset} settings={settings} onSettingsChange={setSettings} onConfirm={confirmMapping} />
-        </OwnerLayout>
-      );
-    }
-    if (route.page === 'showcase' && demo) {
-      const lotte = demo.stats.customers.find(({ name }) => name === 'Lotte Peeters');
-      if (lotte) {
-        return (
-          <section className="phone-showcase">
-            <Phone3D>
-              <WrapPlayer
-                stats={lotte}
-                settings={exampleSettings('gym', DEFAULT_SETTINGS)}
-                ctx={{ year: demo.normalized.year, hasAmount: demo.normalized.hasAmount, totalCustomers: demo.stats.totalCustomers }}
-                preview
-              />
-            </Phone3D>
-          </section>
-        );
-      }
-    }
-    if (route.page === 'customers' && source) {
-      return (
-        <OwnerLayout step="customers">
-          <CustomerList customers={source.dataset.stats.customers} businessType={settings.businessType} />
-        </OwnerLayout>
-      );
-    }
-    if (route.page === 'editor' && source) {
-      return (
-        <OwnerLayout step="editor">
-          <Editor dataset={source.dataset} settings={settings} onSettingsChange={setSettings} />
-        </OwnerLayout>
-      );
-    }
-    if (route.page === 'wrapped') {
-      const dataset = demo ?? source?.dataset;
-      const customer = dataset?.stats.customers.find((entry) =>
-        isDemo ? entry.name === 'Lotte Peeters' : entry.customerKey === route.customerKey,
-      );
-      if (dataset && customer) {
-        return (
-          <WrapView
-            key={route.customerKey}
-            stats={customer}
-            settings={isDemo ? exampleSettings('gym', DEFAULT_SETTINGS) : settings}
-            ctx={{
-              year: dataset.normalized.year,
-              hasAmount: dataset.normalized.hasAmount,
-              totalCustomers: dataset.stats.totalCustomers,
-            }}
-            onExit={() => { window.location.hash = isDemo ? '#/' : '#/klanten'; }}
+        <OwnerLayout storageError={storageError}>
+          <WorkspaceHome
+            wraps={wraps}
+            onSample={(example) => loadCsv(examples[example].name, examples[example].text, example)}
+            onDuplicate={(wrap) => changeWraps([duplicateWrap(wrap), ...currentWraps.current])}
+            onRemove={(id) => changeWraps(removeWrap(currentWraps.current, id))}
+            onImport={createAndOpen}
           />
-        );
-      }
+        </OwnerLayout>
+      );
     }
-    if (route.page === 'reward') {
-      return <RewardPage code={route.code} settings={settings} />;
-    }
-    if (route.page === 'upload' || route.page === 'mapping' || route.page === 'customers' || route.page === 'editor') {
+    if (route.page === 'columns' && draft) {
       return (
-        <OwnerLayout step="upload">
+        <OwnerLayout step="columns" storageError={storageError}>
+          <Mapping
+            dataset={draft.dataset}
+            settings={draft.settings}
+            onSettingsChange={(settings) => setDraft({ ...draft, settings })}
+            onConfirm={(mapping, destination) => {
+              const { dataset: _initialData, ...details } = draft;
+              createAndOpen({ ...details, mapping }, destination === 'editor' ? 'design' : 'customers');
+              setDraft(null);
+            }}
+          />
+        </OwnerLayout>
+      );
+    }
+    if (route.page === 'new' || route.page === 'columns') {
+      return (
+        <OwnerLayout step="new" storageError={storageError}>
           <div className="owner-upload-layout">
             <Upload onLoad={loadCsv} />
             <aside className="owner-upload-layout__demo"><JuryQr /></aside>
@@ -213,20 +248,55 @@ export default function App() {
         </OwnerLayout>
       );
     }
+    if (route.page === 'workspace' && openWrap && dataset) {
+      return (
+        <OwnerLayout active={{ wrap: openWrap, tab: route.tab }} storageError={storageError}>
+          {route.tab === 'customers' && (
+            <CustomerList key={openWrap.id} wrapId={openWrap.id} customers={dataset.stats.customers} businessType={openWrap.settings.businessType} />
+          )}
+          {route.tab === 'design' && (
+            <Editor key={openWrap.id} wrapId={openWrap.id} dataset={dataset} settings={openWrap.settings} onSettingsChange={(settings) => changeSettings(openWrap.id, settings)} />
+          )}
+          {route.tab === 'export' && <ExportTab key={openWrap.id} wrap={openWrap} dataset={dataset} />}
+        </OwnerLayout>
+      );
+    }
+    if (route.page === 'wrapped' && openWrap && dataset) {
+      const customer = dataset.stats.customers.find(({ customerKey }) => customerKey === route.customerKey);
+      if (customer) return (
+        <WrapView key={wrapHref(openWrap.id, `wrap/${route.customerKey}`)} stats={customer} settings={openWrap.settings}
+          ctx={wrapContext(dataset)} onExit={() => { window.location.hash = wrapHref(openWrap.id, 'customers'); }} />
+      );
+    }
+    if (demo) {
+      const lotte = demo.stats.customers.find(({ name }) => name === 'Lotte Peeters');
+      if (lotte && route.page === 'showcase') {
+        return (
+          <section className="phone-showcase">
+            <Phone3D><WrapPlayer stats={lotte} settings={exampleSettings('gym')} ctx={wrapContext(demo)} preview /></Phone3D>
+          </section>
+        );
+      }
+      if (lotte && route.page === 'demo') {
+        return <WrapView key="demo" stats={lotte} settings={exampleSettings('gym')} ctx={wrapContext(demo)} onExit={() => { window.location.hash = '#/'; }} />;
+      }
+    }
+    if (route.page === 'reward') return <RewardPage code={route.code} settings={rewardSettings} />;
 
     return (
-      <OwnerLayout step="upload">
+      <OwnerLayout storageError={storageError}>
         <section className="owner-screen" aria-labelledby="route-title">
           <header className="owner-screen__header">
             <h1 id="route-title">{UI.unknownRoute}</h1>
-            <a className="pill" href="#/">{UI.backToUpload}</a>
+            <a className="pill" href="#/">{WORKSPACE.back}</a>
           </header>
         </section>
       </OwnerLayout>
     );
   }
 
-  return <main className="app" style={{ '--owner-accent': settings.brandColor } as CSSProperties}>{renderRoute()}</main>;
+  const accent = openWrap?.settings.brandColor ?? (route.page === 'columns' ? draft?.settings.brandColor : undefined);
+  return <main className="app" style={accent ? { '--owner-accent': accent } as CSSProperties : undefined}>{renderRoute()}</main>;
 }
 
 function WrapView(props: { stats: CustomerStats; settings: Settings; ctx: WrapContext; onExit: () => void }) {

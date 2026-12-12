@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { EDITOR, fillTemplate, formatNumber, UI } from '../../engine/copy';
 import type { BusinessType, CustomerStats } from '../../engine/types';
+import { wrapHref } from './workspace';
 
 const countLabels: Record<BusinessType, string> = {
   visits: UI.typeVisits,
@@ -12,7 +13,7 @@ function searchable(value: string) {
   return value.toLocaleLowerCase('en-IE').normalize('NFD').replace(/\p{M}/gu, '');
 }
 
-export function CustomerList({ customers, businessType }: { customers: CustomerStats[]; businessType: BusinessType }) {
+export function CustomerList({ customers, businessType, wrapId }: { customers: CustomerStats[]; businessType: BusinessType; wrapId: string }) {
   const [query, setQuery] = useState('');
   const search = searchable(query.trim());
   const visible = customers.filter(({ name }) => searchable(name).includes(search));
@@ -23,8 +24,7 @@ export function CustomerList({ customers, businessType }: { customers: CustomerS
       <header className="owner-screen__header">
         <h1 id="customers-heading">{UI.customers}</h1>
         <div className="owner-editor__actions">
-          <a className="pill" href="#/editor">{EDITOR.title}</a>
-          <a className="pill" href="#/">{UI.backToUpload}</a>
+          <a className="pill" href={wrapHref(wrapId, 'design')}>{EDITOR.title}</a>
         </div>
       </header>
 
@@ -77,7 +77,7 @@ export function CustomerList({ customers, businessType }: { customers: CustomerS
                   {customer.topItem ?? UI.noFavourite}
                 </td>
                 <td role="cell" className="owner-customers__action">
-                  <a className="pill" href={`#/wrap/${encodeURIComponent(customer.customerKey)}`}>
+                  <a className="pill" href={wrapHref(wrapId, `wrap/${encodeURIComponent(customer.customerKey)}`)}>
                     {UI.viewWrapped}
                   </a>
                 </td>
