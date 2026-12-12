@@ -1,14 +1,17 @@
 import { MONTHS, SLIDE_IDS, slideTexts, UI } from './copy';
 import { SLIDE_LAYOUTS } from './layout';
 import type {
-  Block, BlockKind, CustomerStats, CustomSlide, Dataset, Mapping, Role, Settings,
+  Block, BlockKind, ChartData, ChartType, CustomerStats, CustomSlide, Dataset, Mapping, Role, Settings, ShapeKind,
   SlideId, SlideOverride, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
 } from './types';
 
 const mappingRoles: Role[] = ['customerKey', 'customerName', 'date', 'time', 'item', 'amount'];
 const maxPackageLogoBytes = 200_000;
 const maxBlockImageBytes = 1_400_000;
-const blockKinds: readonly BlockKind[] = ['text', 'number', 'chart', 'image', 'qr', 'icon', 'share'];
+const blockKinds: readonly BlockKind[] = ['text', 'number', 'chart', 'image', 'qr', 'icon', 'share', 'shape'];
+const shapes: readonly ShapeKind[] = ['rect', 'ellipse', 'triangle', 'line'];
+const chartTypes: readonly ChartType[] = ['bar', 'line', 'area', 'donut'];
+const chartDatas: readonly ChartData[] = ['months', 'weekdays', 'dayparts'];
 const slideThemes: readonly SlideTheme[] = ['ink', 'brand', 'tint'];
 const slideShows: readonly SlideShow[] = ['always', 'regulars', 'top', 'hasItem'];
 const blockAlignments = ['left', 'center', 'right'] as const;
@@ -38,13 +41,19 @@ export function buildPackage(
   if (exportSettings.colors) exportSettings.colors = exportSettings.colors.map((color) => ({ ...color }));
   if (exportSettings.images) exportSettings.images = exportSettings.images.map((image) => ({ ...image }));
   if (exportSettings.values) exportSettings.values = exportSettings.values.map((value) => ({ ...value }));
+  if (exportSettings.backgrounds) exportSettings.backgrounds = exportSettings.backgrounds.map((image) => ({ ...image }));
+  if (exportSettings.audio) exportSettings.audio = exportSettings.audio.map((audio) => ({ ...audio }));
 
   const { normalized, stats } = dataset;
   const ctx = { year: normalized.year, hasAmount: normalized.hasAmount, totalCustomers: stats.totalCustomers };
   const customers = stats.customers.map((customer) => ({
     key: customer.customerKey,
     name: customer.name,
-    stats: { ...customer, months: [...customer.months] },
+    stats: {
+      ...customer,
+      months: [...customer.months],
+      ...(customer.weekdays && { weekdays: [...customer.weekdays] }),
+    },
     slides: slideTexts(customer, settings, ctx),
     rewardCode: customer.rewardCode,
     rewardUrl: opts?.origin ? `${opts.origin}#/reward/${customer.rewardCode}` : null,
@@ -95,6 +104,14 @@ function inRange(value: unknown, min: number, max: number): value is number {
   return isNumber(value) && value >= min && value <= max;
 }
 
+function optionalRange(value: unknown, min: number, max: number): boolean {
+  return value === undefined || inRange(value, min, max);
+}
+
+function optionalColor(value: unknown): boolean {
+  return value === undefined || value === '' || (typeof value === 'string' && /^#[\da-f]{6}$/i.test(value));
+}
+
 function limitedString(value: unknown, max: number): value is string {
   return typeof value === 'string' && value.length <= max;
 }
@@ -111,18 +128,26 @@ function optionalList(value: unknown, max: number, check: (entry: unknown) => bo
   return value === undefined || (Array.isArray(value) && value.length <= max && arrayOf(value, check));
 }
 
-function isBlockImage(value: unknown): value is string {
+function isBase64(payload: string): boolean {
+  const data = /^[A-Za-z0-9+/]+(={0,2})$/.exec(payload);
+  return data !== null && data[0] === payload && (data[1] ? payload.length % 4 === 0 : payload.length % 4 !== 1);
+}
+
+function isBlockImage(value: unknown, allowGif = false): value is string {
   if (typeof value !== 'string' || value.length >= maxBlockImageBytes) return false;
   if (value === '') return true;
 
-  const match = /^data:image\/(?:png|jpeg|svg\+xml)(?:;charset=[\w.-]+)?(;base64)?,([\s\S]+)$/i.exec(value);
+  const match = /^data:image\/(png|jpeg|svg\+xml|gif)(?:;charset=[\w.-]+)?(;base64)?,([\s\S]+)$/i.exec(value);
   if (!match || new TextEncoder().encode(value).byteLength >= maxBlockImageBytes) return false;
-  const [, base64, payload] = match;
-  if (base64) {
-    const data = /^[A-Za-z0-9+/]+(={0,2})$/.exec(payload);
-    return data !== null && (data[1] ? payload.length % 4 === 0 : payload.length % 4 !== 1);
-  }
-  return !/%(?![\da-f]{2})/i.test(payload);
+  const [, imageType, base64, payload] = match;
+  if (!allowGif && imageType.toLowerCase() === 'gif') return false;
+  return base64 ? isBase64(payload) : !/%(?![\da-f]{2})/i.test(payload);
+}
+
+function isAudioDataUrl(value: unknown): boolean {
+  if (typeof value !== 'string' || value.length >= 2_000_000) return false;
+  const match = /^data:audio\/(?:mpeg|mp3|wav|ogg|mp4|aac);base64,([\s\S]+)$/i.exec(value);
+  return match !== null && isBase64(match[1]);
 }
 
 function isBlock(value: unknown): value is Block {
@@ -130,11 +155,17 @@ function isBlock(value: unknown): value is Block {
   const { x, y, w, h, text, size, weight, align, color, italic, uppercase, src } = value;
   return [x, y, w, h].every((position) => inRange(position, -50, 150))
     && optionalId(value.colorId) && optionalId(value.imageId)
+    && optionalId(value.fillColorId) && optionalId(value.strokeColorId)
     && (text === undefined || (typeof text === 'string' && text.length <= 500))
-    && (size === undefined || inRange(size, 0.5, 80))
+    && optionalRange(size, 0.5, 80)
     && (weight === undefined || (inRange(weight, 100, 900) && Number.isInteger(weight)))
     && (align === undefined || member(blockAlignments, align))
-    && (color === undefined || (typeof color === 'string' && (color === '' || /^#[\da-f]{6}$/i.test(color))))
+    && optionalColor(color) && optionalColor(value.fill) && optionalColor(value.stroke)
+    && optionalRange(value.strokeWidth, 0, 20) && optionalRange(value.radius, 0, 50)
+    && optionalRange(value.rotation, -360, 360) && optionalRange(value.opacity, 0, 1)
+    && (value.shape === undefined || member(shapes, value.shape))
+    && (value.chartType === undefined || member(chartTypes, value.chartType))
+    && (value.chartData === undefined || member(chartDatas, value.chartData))
     && (italic === undefined || typeof italic === 'boolean')
     && (uppercase === undefined || typeof uppercase === 'boolean')
     && (src === undefined || isBlockImage(src));
@@ -143,7 +174,7 @@ function isBlock(value: unknown): value is Block {
 function isCustomSlide(value: unknown): value is CustomSlide {
   return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string'
     && member(slideThemes, value.theme)
-    && optionalId(value.bgColorId)
+    && optionalId(value.bgColorId) && optionalId(value.bgImageId)
     && (value.layout === undefined || member(SLIDE_LAYOUTS, value.layout))
     && (value.show === undefined || member(slideShows, value.show))
     && (value.when === undefined || (typeof value.when === 'string' && value.when.length <= 300))
@@ -162,12 +193,14 @@ function isSettings(value: unknown): value is Settings {
     || typeof value.brandColor !== 'string' || !/^#[\da-f]{6}$/i.test(value.brandColor)) return false;
 
   if (value.logo !== undefined && !isLogo(value.logo)) return false;
-  const { customSlides, examples, colors, images, values } = value;
+  const { customSlides, examples, colors, images, values, backgrounds, audio, musicId } = value;
   if (!optionalList(customSlides, 40, isCustomSlide)) return false;
   if (examples !== undefined && !isExamples(examples)) return false;
   if (!optionalList(colors, 40, (color) => namedEntry(color) && color.name.length <= 40
     && typeof color.value === 'string' && /^#[\da-f]{6}$/i.test(color.value))) return false;
   if (!optionalList(images, 20, (image) => namedEntry(image) && image.src !== '' && isBlockImage(image.src))) return false;
+  if (!optionalList(backgrounds, 20, (image) => namedEntry(image) && image.src !== '' && isBlockImage(image.src, true))) return false;
+  if (!optionalList(audio, 5, (entry) => namedEntry(entry) && isAudioDataUrl(entry.src)) || !optionalId(musicId)) return false;
   if (!optionalList(values, 60, (entry) => namedEntry(entry) && /^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(entry.name)
     && limitedString(entry.value, 200))) return false;
   if (value.slideOrder !== undefined && !arrayOf(value.slideOrder, isSlideId)) return false;
@@ -219,6 +252,7 @@ function isStats(value: unknown): value is CustomerStats {
     && isCount(value.topMonth) && value.topMonth < 12
     && isCount(value.topWeekday) && value.topWeekday < 7
     && arrayOf(value.months, isCount) && value.months.length === 12
+    && (value.weekdays === undefined || (arrayOf(value.weekdays, isCount) && value.weekdays.length === 7))
     && (value.earlyShare === null || isShare(value.earlyShare))
     && (value.lateShare === null || isShare(value.lateShare))
     && isShare(value.weekendShare)

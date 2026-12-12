@@ -6,6 +6,7 @@ import { computeStats } from './stats';
 import type { Dataset, Mapping, Settings } from './types';
 
 export * from './blocks';
+export * from './chart';
 export * from './copy';
 export * from './detect';
 export * from './layout';

@@ -95,7 +95,7 @@ function summarize(customerKey: string, rows: Row[], hasAmount: boolean): Custom
   return {
     customerKey, name, firstName, count, perWeek: Math.round(count / 52 * 10) / 10,
     totalAmount: hasAmount ? amount : null, topItem, topItemCount, topMonth,
-    topMonthCount: months[topMonth], months, topWeekday: firstMaxIndex(weekdays),
+    topMonthCount: months[topMonth], months, weekdays, topWeekday: firstMaxIndex(weekdays),
     longestWeekStreak: streak, earlyShare, lateShare, weekendShare,
     rank: 0, topPercent: 0, persona: getPersona(earlyShare, lateShare, weekendShare, streak),
     lowActivity: count < 5, rewardCode: getRewardCode(customerKey),

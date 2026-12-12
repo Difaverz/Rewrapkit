@@ -88,4 +88,40 @@ describe('constructor package settings', () => {
     const settings = { ...constructorSettings(), values: [{ id: 'one', name: '1bad', value: 'example' }] };
     expect(parseSettings(settings)).toBeNull();
   });
+
+  it('round-trips shape, chart, GIF background, audio and weekday data', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides;
+    const [block] = slide.blocks;
+    const withMedia = {
+      ...settings,
+      backgrounds: [{ id: 'bg', name: 'Background', src: 'data:image/gif;base64,R0lGODlh' }],
+      audio: [{ id: 'song', name: 'Music', src: 'data:audio/mpeg;base64,AAAA' }],
+      musicId: 'song',
+      customSlides: [{ ...slide, bgImageId: 'bg', blocks: [
+        { ...block, kind: 'shape' as const, shape: 'ellipse' as const, fill: '#112233', fillColorId: 'ink',
+          stroke: '', strokeColorId: 'accent', strokeWidth: 0.4, radius: 25, rotation: -64, opacity: 0.6 },
+        { ...block, id: 'chart', kind: 'chart' as const, chartType: 'donut' as const, chartData: 'weekdays' as const },
+      ] }],
+    };
+    const pkg = buildPackage(dataset, withMedia);
+    const parsed = parsePackage(JSON.parse(JSON.stringify(pkg)));
+    expect(parsed?.settings).toEqual(withMedia);
+    expect(parsed?.customers[0].stats.weekdays).toEqual(dataset.stats.customers[0].weekdays);
+    expect(pkg.customers[0].stats.weekdays).not.toBe(dataset.stats.customers[0].weekdays);
+    expect(pkg.settings.audio?.[0]).not.toBe(withMedia.audio[0]);
+    expect(pkg.settings.backgrounds?.[0]).not.toBe(withMedia.backgrounds[0]);
+  });
+
+  it('rejects audio from an HTTP URL', () => {
+    const settings = { ...constructorSettings(), audio: [{ id: 'song', name: 'Song', src: 'http://example.test/song.mp3' }] };
+    expect(parseSettings(settings)).toBeNull();
+  });
+
+  it('rejects an unsupported star shape', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides;
+    const block = { ...slide.blocks[0], kind: 'shape', shape: 'star' };
+    expect(parseSettings({ ...settings, customSlides: [{ ...slide, blocks: [block] }] })).toBeNull();
+  });
 });

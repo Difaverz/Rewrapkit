@@ -24,10 +24,14 @@ describe('demo CSVs', () => {
     });
     expect(dataset.normalized.rows).toHaveLength(1699);
     expect(dataset.stats.totalCustomers).toBe(63);
-    expect(customer(dataset, 'Lotte Peeters')).toMatchObject({
+    const lotte = customer(dataset, 'Lotte Peeters');
+    expect(lotte).toMatchObject({
       count: 118, topItem: 'Spinning', topItemCount: 91, topMonth: 5, topMonthCount: 14,
       topWeekday: 3, longestWeekStreak: 30, persona: 'vroegeVogel', rank: 1,
     });
+    expect(lotte.weekdays).toHaveLength(7);
+    expect(lotte.weekdays?.reduce((sum, count) => sum + count, 0)).toBe(118);
+    expect(lotte.weekdays?.[3]).toBe(Math.max(...(lotte.weekdays ?? [])));
     expect(customer(dataset, 'Jonas Claes')).toMatchObject({ persona: 'nachtuil', rank: 6 });
     expect(customer(dataset, 'Emma Wouters')).toMatchObject({ persona: 'weekendStrijder' });
   });
