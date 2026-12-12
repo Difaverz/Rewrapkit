@@ -85,6 +85,9 @@ export interface Settings {
 
 export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share' | 'shape';
 export type ShapeKind = 'rect' | 'ellipse' | 'triangle' | 'line';
+/** Block entrance: none = no animation at all (numbers do not count up, charts do not grow). */
+export type BlockAnim = 'none' | 'fade' | 'rise' | 'pop' | 'slide';
+export type SlideTransition = 'none' | 'fade' | 'slide' | 'zoom';
 export type ChartType = 'bar' | 'line' | 'area' | 'donut';
 /** Chart data: visits per month (12), per weekday (7, Monday first), or time of day shares (early, day, late). */
 export type ChartData = 'months' | 'weekdays' | 'dayparts';
@@ -111,6 +114,7 @@ export interface Block {
   colorId?: string; // NamedColor id for the text; wins over color
   imageId?: string; // NamedImage id for image blocks; wins over src
   rotation?: number; // degrees, any block
+  anim?: BlockAnim; // default 'rise'
   opacity?: number; // 0..1, any block
   shape?: ShapeKind; // shape blocks
   fill?: string; // shape fill hex; '' = none
@@ -143,6 +147,7 @@ export interface CustomSlide {
   name: string;
   theme: SlideTheme;
   bgColorId?: string; // NamedColor id; wins over theme
+  transition?: SlideTransition; // how the slide comes in, default 'fade'
   bgImageId?: string; // Settings.backgrounds id (image or GIF, cover); drawn over the colour
   show?: SlideShow; // older Wraps; `when` replaces it
   when?: string; // formula: the slide shows only when it is true, e.g. {n} >= 5

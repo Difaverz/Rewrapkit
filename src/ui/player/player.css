@@ -347,3 +347,27 @@
 .story-block-slide[data-editing] .story-block:hover { outline: 1px dashed color-mix(in srgb, var(--story-fg) 50%, transparent); }
 .story-block-slide .story-block[data-selected] { outline: 2px solid #2f7cf6; outline-offset: 1px; }
 .story-block__resize { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #fff; border: 2px solid #2f7cf6; border-radius: 3px; cursor: nwse-resize; touch-action: none; }
+
+/* Constructor: background image, transitions, block entrances, shapes, snap guides */
+.story-block-slide__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.story-block-slide[data-transition='fade'] { animation: story-fade .35s ease-out both; }
+.story-block-slide[data-transition='slide'] { animation: story-slide-in .4s cubic-bezier(.2, .8, .2, 1) both; }
+.story-block-slide[data-transition='zoom'] { animation: story-zoom-in .4s cubic-bezier(.2, .8, .2, 1) both; }
+.story-block[data-anim='fade'] { animation: story-fade .45s ease-out both; }
+.story-block[data-anim='rise'] { animation: story-reveal .45s ease-out both; }
+.story-block[data-anim='pop'] { animation: story-pop .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+.story-block[data-anim='slide'] { animation: story-slide-in .5s cubic-bezier(.2, .8, .2, 1) both; }
+.story-block[data-anim='none'], .story-block[data-anim='none'] * { animation: none !important; transition: none !important; }
+.story-block-slide[data-editing] .story-block { animation: none; }
+.story-block--shape { align-items: stretch; }
+.story-block--shape .story-shape { display: block; width: 100%; height: 100%; box-sizing: border-box; }
+.story-block--shape .story-shape--line { align-self: center; height: auto; }
+.story-guide { position: absolute; z-index: 5; pointer-events: none; background: #ff2d7a; }
+.story-guide--x { top: 0; bottom: 0; width: 1px; transform: translateX(-.5px); }
+.story-guide--y { left: 0; right: 0; height: 1px; transform: translateY(-.5px); }
+@keyframes story-slide-in { from { opacity: 0; transform: translateX(14%); } to { opacity: 1; transform: none; } }
+@keyframes story-zoom-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes story-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-block-slide[data-transition], .story-block[data-anim] { animation-name: story-fade !important; }
+}

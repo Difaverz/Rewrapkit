@@ -1,6 +1,6 @@
 # Rewrapkit
 
-Rewrapkit turns a CSV of customer activity into a personalised year-in-review story for each customer. Businesses can adjust the slides, add a reward, and export a portable package or shareable story image.
+Rewrapkit turns a CSV of customer activity into a personalised year-in-review story for each customer. Businesses design the slides in a drag-and-drop constructor, add a reward, and export a portable package or shareable story image.
 
 ## Use it in three ways
 
@@ -49,6 +49,17 @@ claude mcp add rewrapkit -- node /absolute/path/to/rewrapkit/mcp/dist/mcp/src/in
 | `export_wrap_package` | Portable package JSON for all customers |
 
 See [MCP usage](mcp/README.md) for tool arguments.
+
+## Design the story (constructor)
+
+Open a Wrap and go to **Design**. The phone on the left shows the story with an example customer; switch between **3D** and **Flat** in the top bar. In Flat you drag blocks on the screen and resize them from the corner. Blocks snap lightly to the slide edges, the centre and other blocks (hold Alt to place freely) and stay below the story progress lines.
+
+The panel on the right has two tabs:
+
+- **Slides.** Add slides like questions in a form, reorder them by dragging, duplicate or delete them. Each slide has a background (dark, light, brand or one of your colours), an optional background image or GIF, a transition (none, fade, slide, zoom) and an optional condition: with **Only show when** on, the slide shows only when its formula is true, for example `{n} >= 5 && {top} <= 30` or `{item} == "Spinning"`. **Add block** opens a menu: text, big number, image, QR code, chart (bars, line, area or donut over visits per month, per weekday or time of day), shape (rectangle, ellipse, triangle, line) and share button. Every block has position, size, rotation, opacity and an entrance animation (or none); text has size, weight, alignment, colour, italic and uppercase; shapes have fill, border and corners. **Presets** add the standard slides.
+- **General data.** Values (`{name}` constants used in any text, such as `{business}`), colours, images, backgrounds and audio, each with a name you can change. Pick one audio file as the story music.
+
+Customer data fills in by itself: `{firstName}`, `{n}` (visits), `{item}`, `{month}`, `{top}` (top %), `{rank}`, `{code}` and more (see the Insert variable list). Everything is saved in the browser and exported with the Wrap package; see [docs/FORMAT.md](docs/FORMAT.md).
 
 ## Use it in your website or app
 

@@ -1,16 +1,15 @@
 import { useMemo, useRef, useState } from 'react';
 import type { CSSProperties, Dispatch, DragEvent, ReactNode, SetStateAction } from 'react';
 import {
-  alignBlocks, applyLayout, BUILDER, evaluateFormula, formulaTruthy, slideFormula, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
+  BUILDER, evaluateFormula, formulaTruthy, slideFormula, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
   VARIABLE_NAMES,
 } from '../../engine';
 import type {
-  AlignMode, Block, BlockKind, CustomSlide, Dataset, NamedColor, NamedImage, NamedValue, Settings, SlideLayout, SlideTheme, WrapContext,
+  Block, BlockAnim, ShapeKind, SlideTransition, BlockKind, CustomSlide, Dataset, NamedAudio, NamedColor, NamedImage, NamedValue, Settings, SlideTheme, WrapContext,
 } from '../../engine/types';
 import { BlockSlide, withValues } from '../player/BlockSlide';
 import { customPalette } from '../player/palette';
 import { Phone3D, phoneScreen } from '../player/Phone3D';
-import { acceptsLogo } from './editorSettings';
 import '../player/player.css';
 
 export type EditorView = '3d' | 'flat';
@@ -26,25 +25,23 @@ interface EditorProps {
 const phoneFill = 0.925; // phone body height share: half the default 7.5% margin top and bottom
 const addGroups: { label: string; kinds: BlockKind[] }[] = [
   { label: BUILDER.addMenu.text, kinds: ['text', 'number'] },
-  { label: BUILDER.addMenu.image, kinds: ['image'] },
-  { label: BUILDER.addMenu.visuals, kinds: ['chart', 'qr', 'icon', 'share'] },
+  { label: BUILDER.addMenu.image, kinds: ['image', 'qr'] },
+  { label: BUILDER.addMenu.visuals, kinds: ['chart', 'shape', 'share'] },
 ];
-const layouts = Object.keys(BUILDER.layouts) as SlideLayout[];
-const alignModes: { mode: AlignMode; path: string }[] = [
-  { mode: 'left', path: 'M3 2v12M6 5h7M6 11h4' },
-  { mode: 'hcenter', path: 'M8 2v12M4 5h8M5.5 11h5' },
-  { mode: 'right', path: 'M13 2v12M3 5h7M6 11h4' },
-  { mode: 'top', path: 'M2 3h12M5 6v7M11 6v4' },
-  { mode: 'vcenter', path: 'M2 8h12M5 4v8M11 5.5v5' },
-  { mode: 'bottom', path: 'M2 13h12M5 3v7M11 6v4' },
-  { mode: 'distributeH', path: 'M2 3v10M14 3v10M7 5v6M9 5v6' },
-  { mode: 'distributeV', path: 'M3 2h10M3 14h10M5 7h6M5 9h6' },
-];
+const anims = Object.keys(BUILDER.anims) as BlockAnim[];
+const transitions = Object.keys(BUILDER.transitions) as SlideTransition[];
+const shapeKinds = Object.keys(BUILDER.shapes) as ShapeKind[];
 const valueName = (name: string) => name.replace(/[^A-Za-z0-9_]/g, '').replace(/^[^A-Za-z]+/, '').slice(0, 32);
 const themes = Object.keys(BUILDER.themes) as SlideTheme[];
 
-function readImage(file: File | undefined, done: (url: string) => void) {
-  if (!file || !acceptsLogo(file)) return;
+const imageTypes = /^image\/(?:png|jpeg|svg\+xml)$/;
+const backgroundTypes = /^image\/(?:png|jpeg|gif)$/;
+const audioTypes = /^audio\/(?:mpeg|mp3|wav|ogg|mp4|aac)$/;
+const maxFileBytes = 1_000_000; // data URLs live in localStorage (about 5 MB per site)
+
+function readFile(file: File | undefined, types: RegExp, done: (url: string) => void) {
+  if (!file || !types.test(file.type)) return;
+  if (file.size > maxFileBytes) { window.alert(BUILDER.fileTooBig); return; }
   const reader = new FileReader();
   reader.onload = () => { if (typeof reader.result === 'string') done(reader.result); };
   reader.readAsDataURL(file);
@@ -105,6 +102,9 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
   const colors = settings.colors ?? [];
   const images = settings.images ?? [];
   const values = settings.values ?? [];
+  const backgrounds = settings.backgrounds ?? [];
+  const audio = settings.audio ?? [];
+  const [panelTab, setPanelTab] = useState<'slides' | 'general'>('slides');
 
   const isOpen = (key: string) => openSections.has(key);
   function toggle(key: string, force?: boolean) {
@@ -178,22 +178,56 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
     requestAnimationFrame(() => { input?.focus(); input?.setSelectionRange(start + token.length, start + token.length); });
   }
 
-  function setList<K extends 'colors' | 'images' | 'values'>(key: K, change: (list: NonNullable<Settings[K]>) => NonNullable<Settings[K]>) {
+  type ListKey = 'colors' | 'images' | 'values' | 'backgrounds' | 'audio';
+  function setList<K extends ListKey>(key: K, change: (list: NonNullable<Settings[K]>) => NonNullable<Settings[K]>) {
     onSettingsChange((current) => ({ ...current, [key]: change((current[key] ?? []) as NonNullable<Settings[K]>) }));
   }
-  function patchItem<K extends 'colors' | 'images' | 'values'>(key: K, id: string, patch: Partial<NonNullable<Settings[K]>[number]>) {
+  function patchItem<K extends ListKey>(key: K, id: string, patch: Partial<NonNullable<Settings[K]>[number]>) {
     setList(key, (list) => list.map((item) => item.id === id ? { ...item, ...patch } : item) as NonNullable<Settings[K]>);
   }
-  function removeItem(key: 'colors' | 'images' | 'values', id: string) {
+  function removeItem(key: ListKey, id: string) {
     setList(key, (list) => list.filter((item) => item.id !== id) as never);
   }
   function addImage(file: File | undefined, done?: (image: NamedImage) => void) {
-    readImage(file, (src) => {
+    readFile(file, imageTypes, (src) => {
       const image: NamedImage = { id: newId('i'), name: fillTemplate(BUILDER.newImageName, { n: String(images.length + 1) }), src };
       setList('images', (list) => [...list, image]);
       done?.(image);
     });
   }
+  function addFile(key: 'backgrounds' | 'audio', file: File | undefined) {
+    readFile(file, key === 'audio' ? audioTypes : backgroundTypes, (src) => {
+      const list = key === 'audio' ? audio : backgrounds;
+      const name = fillTemplate(key === 'audio' ? BUILDER.newAudioName : BUILDER.newBackgroundName, { n: String(list.length + 1) });
+      setList(key, (current) => [...current, { id: newId(key === 'audio' ? 'a' : 'g'), name, src }] as never);
+    });
+  }
+  const fileButton = (label: string, accept: string, onFile: (file: File | undefined) => void) => (
+    <label className="pill">
+      + {label}
+      <input type="file" accept={accept} hidden onChange={(event) => { onFile(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
+    </label>
+  );
+  const nameInput = (key: ListKey, item: { id: string; name: string }) => (
+    <input className="owner-field" aria-label={BUILDER.itemName} value={item.name} onChange={(event) => patchItem(key, item.id, { name: event.currentTarget.value.slice(0, 40) } as never)} />
+  );
+  /** Colour choice: none, a named colour, or a custom hex. */
+  const colorField = (label: string, colorId: string | undefined, hex: string | undefined, onChange: (colorId: string | undefined, hex: string) => void) => (
+    <label className="builder-field">
+      <span>{label}</span>
+      <span className="builder-row">
+        <select className="owner-field" value={colorId ?? (hex ? 'custom' : '')} onChange={(event) => {
+          const next = event.currentTarget.value;
+          if (next === 'custom') onChange(undefined, hex || '#ffffff'); else onChange(next || undefined, '');
+        }}>
+          <option value="">{BUILDER.noColor}</option>
+          {colors.map((color) => <option key={color.id} value={color.id}>{color.name}</option>)}
+          <option value="custom">{BUILDER.color}…</option>
+        </select>
+        {!colorId && hex && <input type="color" className="builder-color" aria-label={label} value={hex} onChange={(event) => onChange(undefined, event.currentTarget.value)} />}
+      </span>
+    </label>
+  );
   const deleteButton = (label: string, onClick: () => void) => (
     <button type="button" className="builder-icon" aria-label={`${BUILDER.deleteItem}: ${label}`} onClick={onClick}>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
@@ -290,8 +324,34 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
               <NumberField label={BUILDER.y} value={block.y} onChange={(y) => updateBlock(slide.id, block.id, { y })} />
               <NumberField label={BUILDER.w} value={block.w} onChange={(w) => updateBlock(slide.id, block.id, { w: Math.max(1, w) })} />
               <NumberField label={BUILDER.h} value={block.h} onChange={(h) => updateBlock(slide.id, block.id, { h: Math.max(1, h) })} />
+              <NumberField label={BUILDER.rotation} value={block.rotation ?? 0} onChange={(rotation) => updateBlock(slide.id, block.id, { rotation: Math.max(-360, Math.min(360, rotation)) })} />
+              <NumberField label={BUILDER.opacity} step={10} value={Math.round((block.opacity ?? 1) * 100)} onChange={(percent) => updateBlock(slide.id, block.id, { opacity: Math.max(0, Math.min(100, percent)) / 100 })} />
+              <label className="builder-field">
+                <span>{BUILDER.animation}</span>
+                <select className="owner-field" value={block.anim ?? 'rise'} onChange={(event) => updateBlock(slide.id, block.id, { anim: event.currentTarget.value as BlockAnim })}>
+                  {anims.map((anim) => <option key={anim} value={anim}>{BUILDER.anims[anim]}</option>)}
+                </select>
+              </label>
             </div>
           </Section>
+          {block.kind === 'shape' && (
+            <Section title={BUILDER.shapeSection} open={isOpen(`${key}:shape`)} onToggle={() => toggle(`${key}:shape`)}>
+              <div className="builder-grid">
+                <label className="builder-field">
+                  <span>{BUILDER.shapeKind}</span>
+                  <select className="owner-field" value={block.shape ?? 'rect'} onChange={(event) => updateBlock(slide.id, block.id, { shape: event.currentTarget.value as ShapeKind })}>
+                    {shapeKinds.map((shape) => <option key={shape} value={shape}>{BUILDER.shapes[shape]}</option>)}
+                  </select>
+                </label>
+                {colorField(BUILDER.fill, block.fillColorId, block.fill, (colorId, hex) => updateBlock(slide.id, block.id, { fillColorId: colorId, fill: hex }))}
+                {colorField(BUILDER.stroke, block.strokeColorId, block.stroke, (colorId, hex) => updateBlock(slide.id, block.id, { strokeColorId: colorId, stroke: hex }))}
+                <NumberField label={BUILDER.strokeWidth} step={0.5} value={block.strokeWidth ?? 0} onChange={(strokeWidth) => updateBlock(slide.id, block.id, { strokeWidth: Math.max(0, Math.min(20, strokeWidth)) })} />
+                {block.shape !== 'ellipse' && block.shape !== 'triangle' && block.shape !== 'line' && (
+                  <NumberField label={BUILDER.radius} value={block.radius ?? 0} onChange={(radius) => updateBlock(slide.id, block.id, { radius: Math.max(0, Math.min(50, radius)) })} />
+                )}
+              </div>
+            </Section>
+          )}
           {isText && (
             <Section title={BUILDER.textStyle} open={isOpen(`${key}:style`)} onToggle={() => toggle(`${key}:style`)}>
               <div className="builder-grid">
@@ -352,6 +412,13 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
       </div>
 
       <div className="builder__panel">
+        <div className="builder-tabs" role="tablist" aria-label={BUILDER.panelTabs}>
+          <button type="button" role="tab" aria-selected={panelTab === 'slides'} onClick={() => setPanelTab('slides')}>{BUILDER.slidesTab}</button>
+          <button type="button" role="tab" aria-selected={panelTab === 'general'} onClick={() => setPanelTab('general')}>{BUILDER.generalTab}</button>
+        </div>
+
+        {panelTab === 'general' && (
+          <>
         <Section
           title={`${BUILDER.valuesSection} (${values.length})`}
           open={isOpen('values')}
@@ -396,12 +463,50 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
               </li>
             ))}
           </ul>
-          <label className="pill">
-            + {BUILDER.addImage}
-            <input type="file" accept="image/png,image/jpeg,image/svg+xml" hidden onChange={(event) => { addImage(event.currentTarget.files?.[0]); event.currentTarget.value = ''; }} />
-          </label>
+          {fileButton(BUILDER.addImage, 'image/png,image/jpeg,image/svg+xml', (file) => addImage(file))}
         </Section>
 
+        <Section title={`${BUILDER.backgroundsSection} (${backgrounds.length})`} open={isOpen('backgrounds')} onToggle={() => toggle('backgrounds')}>
+          <p className="builder-hint">{BUILDER.backgroundsHint}</p>
+          <ul className="builder-items">
+            {backgrounds.map((background) => (
+              <li key={background.id} className="builder-item">
+                {nameInput('backgrounds', background)}
+                <img className="builder-logo" src={background.src} alt="" />
+                {deleteButton(background.name, () => removeItem('backgrounds', background.id))}
+              </li>
+            ))}
+          </ul>
+          {fileButton(BUILDER.addBackground, 'image/png,image/jpeg,image/gif', (file) => addFile('backgrounds', file))}
+        </Section>
+
+        <Section title={`${BUILDER.audioSection} (${audio.length})`} open={isOpen('audio')} onToggle={() => toggle('audio')}>
+          <ul className="builder-items">
+            {audio.map((track: NamedAudio) => (
+              <li key={track.id} className="builder-item builder-item--audio">
+                {nameInput('audio', track)}
+                <audio controls preload="none" src={track.src} />
+                {deleteButton(track.name, () => removeItem('audio', track.id))}
+              </li>
+            ))}
+          </ul>
+          {fileButton(BUILDER.addAudio, 'audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/aac', (file) => addFile('audio', file))}
+          <label className="builder-field">
+            <span>{BUILDER.music}</span>
+            <select className="owner-field" value={settings.musicId ?? ''} onChange={(event) => {
+              const musicId = event.currentTarget.value || undefined;
+              onSettingsChange((current) => ({ ...current, musicId }));
+            }}>
+              <option value="">{BUILDER.noMusic}</option>
+              {audio.map((track) => <option key={track.id} value={track.id}>{track.name}</option>)}
+            </select>
+          </label>
+        </Section>
+          </>
+        )}
+
+        {panelTab === 'slides' && (
+          <>
         <Section title={BUILDER.presetsSection} open={isOpen('presets')} onToggle={() => toggle('presets')}>
           <div className="builder-row builder-row--wrap">
             {standard.map((preset) => (
@@ -489,16 +594,6 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                         <input className="owner-field" value={slide.name} onChange={(event) => updateSlide(slide.id, { name: event.currentTarget.value })} />
                       </label>
                       <label className="builder-field">
-                        <span>{BUILDER.layout}</span>
-                        <select className="owner-field" value={slide.layout ?? ''} onChange={(event) => {
-                          const layout = event.currentTarget.value as SlideLayout;
-                          if (layout) setSlides((list) => list.map((entry) => entry.id === slide.id ? applyLayout(entry, layout, colors) : entry));
-                        }}>
-                          <option value="">{BUILDER.layoutNone}</option>
-                          {layouts.map((layout) => <option key={layout} value={layout}>{BUILDER.layouts[layout]}</option>)}
-                        </select>
-                      </label>
-                      <label className="builder-field">
                         <span>{BUILDER.theme}</span>
                         <select className="owner-field" value={slide.bgColorId && colors.some((color) => color.id === slide.bgColorId) ? `color:${slide.bgColorId}` : slide.theme} onChange={(event) => {
                           const next = event.currentTarget.value;
@@ -506,6 +601,19 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                         }}>
                           {themes.map((theme) => <option key={theme} value={theme}>{BUILDER.themes[theme]}</option>)}
                           {colors.map((color) => <option key={color.id} value={`color:${color.id}`}>{color.name}</option>)}
+                        </select>
+                      </label>
+                      <label className="builder-field">
+                        <span>{BUILDER.backgroundImage}</span>
+                        <select className="owner-field" value={slide.bgImageId ?? ''} onChange={(event) => updateSlide(slide.id, { bgImageId: event.currentTarget.value || undefined })}>
+                          <option value="">{BUILDER.noImage}</option>
+                          {backgrounds.map((background) => <option key={background.id} value={background.id}>{background.name}</option>)}
+                        </select>
+                      </label>
+                      <label className="builder-field">
+                        <span>{BUILDER.transition}</span>
+                        <select className="owner-field" value={slide.transition ?? 'fade'} onChange={(event) => updateSlide(slide.id, { transition: event.currentTarget.value as SlideTransition })}>
+                          {transitions.map((transition) => <option key={transition} value={transition}>{BUILDER.transitions[transition]}</option>)}
                         </select>
                       </label>
                       <div className="builder-field builder-field--wide builder-condition">
@@ -546,24 +654,6 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                         })()}
                       </div>
                     </div>
-                    {current && selectedIds.length > 0 && (
-                      <div className="builder-align" role="toolbar" aria-label={BUILDER.alignTitle}>
-                        {alignModes.map(({ mode, path }) => (
-                          <button
-                            key={mode}
-                            type="button"
-                            className="builder-icon"
-                            title={BUILDER.alignModes[mode]}
-                            aria-label={BUILDER.alignModes[mode]}
-                            disabled={mode.startsWith('distribute') && selectedIds.length < 3}
-                            onClick={() => updateSlide(slide.id, { blocks: alignBlocks(slide.blocks, selectedIds, mode) })}
-                          >
-                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d={path} /></svg>
-                          </button>
-                        ))}
-                        <span className="builder-hint">{BUILDER.alignHint}</span>
-                      </div>
-                    )}
                     <ul className="builder-blocks">{slide.blocks.map((block) => blockPanel(slide, block))}</ul>
                     <div className="builder-add">
                       <button type="button" className="builder-add-slide builder-add-block" aria-expanded={addMenu} onClick={() => setAddMenu((open) => !open)}>
@@ -592,6 +682,8 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
         <button type="button" className="builder-add-slide" onClick={() => addSlide(emptySlide(fillTemplate(BUILDER.slideN, { n: String(slides.length + 1) })), active?.id)}>
           + {BUILDER.addSlide}
         </button>
+          </>
+        )}
       </div>
     </section>
   );

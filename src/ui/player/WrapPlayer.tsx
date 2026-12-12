@@ -67,7 +67,8 @@ export function WrapPlayer({
     setStarted(true);
     frameRef.current?.focus({ preventScroll: true });
     if (audioDisabled) return;
-    const audio = new Audio(`${import.meta.env.BASE_URL}music.mp3`);
+    const music = settings.musicId ? settings.audio?.find((track) => track.id === settings.musicId)?.src : undefined;
+    const audio = new Audio(music ?? `${import.meta.env.BASE_URL}music.mp3`);
     audioRef.current = audio;
     audio.loop = true;
     audio.volume = 0.6;
