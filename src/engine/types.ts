@@ -69,6 +69,7 @@ export interface Settings {
   brandColor: string; // hex, e.g. "#7c3aed"
   logo?: string; // data URL, memory only
   slides?: Partial<Record<SlideId, SlideOverride>>;
+  slideOrder?: SlideId[]; // editor order; missing ids keep default order at the end
 }
 
 /** Final texts for one slide, variables already filled in. */
