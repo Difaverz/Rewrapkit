@@ -30,17 +30,21 @@ const round = (value: number) => Math.round(value * 2) / 2;
 
 export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing, onShare, rewardSlot }: BlockSlideProps) {
   const [moving, setMoving] = useState<{ id: string; box: Box } | null>(null);
-  const drag = useRef<{ id: string; mode: 'move' | 'resize'; x: number; y: number; start: Box; frame: DOMRect; box: Box } | null>(null);
+  const drag = useRef<{ id: string; mode: 'move' | 'resize'; x: number; y: number; start: Box; frame: DOMRect; box: Box; minY: number } | null>(null);
 
   function begin(event: ReactPointerEvent<HTMLElement>, block: Block, mode: 'move' | 'resize') {
     if (!editing || event.button !== 0) return;
     event.stopPropagation();
     if (event.shiftKey && mode === 'move') { editing.onSelect(block.id, true); return; }
     if (!editing.selectedIds.includes(block.id) || editing.selectedIds.length > 1) editing.onSelect(block.id);
-    const frame = event.currentTarget.closest('.story-block-slide')?.getBoundingClientRect();
+    const slideElement = event.currentTarget.closest('.story-block-slide');
+    const frame = slideElement?.getBoundingClientRect();
     if (!frame) return;
+    // Blocks stay below the story progress lines (+3px), like on the customer's phone.
+    const line = slideElement?.closest('.story-frame')?.querySelector('.story-progress')?.getBoundingClientRect();
+    const minY = line ? Math.ceil((line.bottom + 3 - frame.top) / frame.height * 200) / 2 : 0;
     const start = { x: block.x, y: block.y, w: block.w, h: block.h };
-    drag.current = { id: block.id, mode, x: event.clientX, y: event.clientY, start, frame, box: start };
+    drag.current = { id: block.id, mode, x: event.clientX, y: event.clientY, start, frame, box: start, minY };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -51,7 +55,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
     const dy = (event.clientY - current.y) / current.frame.height * 100;
     const { start } = current;
     current.box = current.mode === 'move'
-      ? { ...start, x: round(start.x + dx), y: round(start.y + dy) }
+      ? { ...start, x: round(start.x + dx), y: Math.max(current.minY, round(start.y + dy)) }
       : { ...start, w: Math.max(4, round(start.w + dx)), h: Math.max(3, round(start.h + dy)) };
     setMoving({ id: current.id, box: current.box });
   }

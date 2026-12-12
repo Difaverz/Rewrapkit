@@ -1,5 +1,8 @@
 import type { AlignMode, Block, CustomSlide, NamedColor, SlideLayout } from './types';
 
+/** Top of the free slide area: below the story progress lines (6.6% + line + 3px). */
+export const SAFE_TOP = 8.5;
+
 export const SLIDE_LAYOUTS = ['center', 'top', 'bottom', 'stat', 'imageTop', 'imageFull', 'chart'] as const satisfies readonly SlideLayout[];
 
 const alignment = {
@@ -40,7 +43,7 @@ export function alignBlocks(blocks: Block[], ids: string[], mode: AlignMode): Bl
     });
   }
 
-  const start = selected.length === 1 ? 6 : Math.min(...selected.map((block) => block[position]));
+  const start = selected.length === 1 ? (position === 'y' ? SAFE_TOP : 6) : Math.min(...selected.map((block) => block[position]));
   const end = selected.length === 1 ? 94 : Math.max(...selected.map((block) => block[position] + block[size]));
   return blocks.map((block) => {
     if (!selectedIds.has(block.id)) return block;

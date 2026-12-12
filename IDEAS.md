@@ -62,12 +62,3 @@ through our MCP while the UI stays open, so the person watches it happen.
 
 - UI language English; owner screens are a plain tool (AGENTS.md 8b).
 - Slide look: 3 directions on the Claude Design canvas (Poster, Ink, Blocks), Ivan to pick: https://claude.ai/artifact/ELXDXcqgng2iwXorJ5VHFH
-
-## Apart app-idee: aanwezigheid en beloningen op de hogeschool
-
-**Status:** `idea`. Voorstel van een vriend van Ivan.
-
-- Docenten uploaden hun vakken en klaslijsten eenmalig. Tijdens de les vinken ze met één klik per student aan wie aanwezig is.
-- Studenten krijgen automatisch punten voor elke bijgewoonde les en bouwen een reeks opeenvolgende aanwezigheden op.
-- Studenten wisselen punten op de campus in voor bijvoorbeeld koffie, frisdrank, een broodje, een warme maaltijd in de refter of een cadeaubon.
-- Beoogde resultaten zijn hogere lesopkomst en betere studieresultaten met zo weinig mogelijk extra werk voor docenten.

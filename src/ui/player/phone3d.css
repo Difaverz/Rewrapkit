@@ -56,7 +56,8 @@
 }
 
 /* Dynamic island drawn above the live content (the CSS3D layer covers the model's own island). */
-.phone-3d__screen::after {
+.phone-3d__screen::after,
+.builder__flat .story-frame::after {
   content: '';
   position: absolute;
   top: 1.7%;
@@ -71,7 +72,8 @@
 }
 
 /* Inside the 3D phone: keep the story clear of the dynamic island and the rounded screen corners. */
-.phone-3d__screen .story-frame__header { inset: 6.6% 7% auto; }
+.phone-3d__screen .story-frame__header,
+.builder__flat .story-frame__header { inset: 6.6% 7% auto; }
 .phone-3d__screen .story-slide { inset: 12% 0 5.5%; }
 .phone-3d__screen .story-slide__copy { padding-inline: 9%; }
 
