@@ -26,9 +26,12 @@ through our MCP while the UI stays open, so the person watches it happen.
 | 13 | Personal variables in texts like `{firstName}`, WordPress-style ("smooth like WordPress") | done (partly) | Variables exist ({firstName}, {year}, {business}, {n}...). Cheap upgrade: clickable variable chips that insert into the text field. |
 | 14 | Image import for logos | done | Logo upload in the editor. |
 | 15 | Music per Wrap (upload a song, plays in the player) | idea | Today only one global `public/music.mp3`. Small if kept in memory; persisting needs item 10. |
-| 16 | Save button + "All changes saved automatically" note, like Google Docs | idea | Small (~15 min). Autosave already happens; button only shows the message. |
-| 17 | Canvas mode switch: 3D phone preview vs flat mode for easy drag-and-drop; side panels with menus, charts, inputs | idea | Big. Slide reorder by drag already exists (item 3); free placement of blocks inside a slide is new. |
-| 18 | WordPress-style drag-and-drop builder (Ivan's FIRST idea): block library on the side (title, big number, chart, image, QR, music), drag blocks into a slide, click a block to edit it in a side panel, variables like `{firstName}` inside any text | idea | The core of the "Lego" vision; items 13, 17 are parts of it. Each slide becomes a list of blocks in `wrap.json`, so AI (item 12) and the UI edit the same structure. |
+| 16 | Save button + "All changes saved automatically" note, like Google Docs | done | In the top bar on the Design tab (13:05). | Small (~15 min). Autosave already happens; button only shows the message. |
+| 17 | Canvas mode switch: 3D phone preview vs flat mode for easy drag-and-drop; side panels with menus, charts, inputs | done | 3D/Flat switch in the top bar; flat = drag and resize blocks on the phone (13:05). | Big. Slide reorder by drag already exists (item 3); free placement of blocks inside a slide is new. |
+| 18 | WordPress-style drag-and-drop builder (Ivan's FIRST idea): block library on the side (title, big number, chart, image, QR, music), drag blocks into a slide, click a block to edit it in a side panel, variables like `{firstName}` inside any text | done | Settings.customSlides: slides of positioned blocks (text, big number, month chart, image, reward QR, persona icon, share card). Google-Forms style "Add slide"; Blender-style collapsible panels; presets = the standard story. | The core of the "Lego" vision; items 13, 17 are parts of it. Each slide becomes a list of blocks in `wrap.json`, so AI (item 12) and the UI edit the same structure. |
+
+| 19 | Editor preview uses example values, not a real customer (apps have unknown customers) | done | "Example values" panel: one field per {variable}, placeholder = default example. |
+| 20 | New Wrap starts with one empty slide; presets add standard slides | done | 13:05. |
 
 ## Design
 
