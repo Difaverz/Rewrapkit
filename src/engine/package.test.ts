@@ -154,6 +154,15 @@ describe('constructor package settings', () => {
     expect(pkg.settings.backgrounds?.[0]).not.toBe(withMedia.backgrounds[0]);
   });
 
+  it('keeps a valid moving background and rejects a bad one', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides!;
+    const withFlow = { ...settings, customSlides: [{ ...slide, flow: { kind: 'aurora' as const, colors: ['#19d3b0'], speed: 1.5 } }] };
+    expect(parseSettings(withFlow)).toEqual(withFlow);
+    expect(parseSettings({ ...settings, customSlides: [{ ...slide, flow: { kind: 'plasma' } }] })).toBeNull();
+    expect(parseSettings({ ...settings, customSlides: [{ ...slide, flow: { kind: 'silk', colors: ['red'] } }] })).toBeNull();
+  });
+
   it('rejects audio from an HTTP URL', () => {
     const settings = { ...constructorSettings(), audio: [{ id: 'song', name: 'Song', src: 'http://example.test/song.mp3' }] };
     expect(parseSettings(settings)).toBeNull();

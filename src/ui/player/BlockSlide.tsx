@@ -1,3 +1,4 @@
+import { FlowBackground } from './FlowBackground';
 import { cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactElement, ReactNode } from 'react';
 import { fillTemplate } from '../../engine/copy';
@@ -166,6 +167,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
       data-transition={slide.transition ?? 'fade'}
       onPointerDown={editing ? () => editing.onSelect(null) : undefined}
     >
+      {slide.flow && <FlowBackground flow={slide.flow} />}
       {background && <img className="story-block-slide__bg" src={background} alt="" />}
       {slide.blocks.map((block, index) => {
         const box = moving?.id === block.id ? moving.box : block;

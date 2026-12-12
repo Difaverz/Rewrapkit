@@ -1,5 +1,6 @@
 import { MONTHS, SLIDE_IDS, slideTexts, UI } from './copy';
 import { SLIDE_LAYOUTS } from './layout';
+import { FLOW_KINDS } from './types';
 import type {
   BlockAnim, BlockKind, ChartData, ChartType, CustomerStats, Dataset, Mapping, Role, Settings, ShapeKind,
   SlideId, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
@@ -175,6 +176,14 @@ function checkSlide(value: unknown, path: string, check: Check) {
     if (value[key] !== undefined) check(`${path}.${key}`, member(items as readonly string[], value[key]), choiceRule(items));
   }
   if (value.when !== undefined) check(`${path}.when`, stringUpTo(value.when, 300), stringRule(300));
+  if (value.flow !== undefined) {
+    const flow = value.flow;
+    if (check(`${path}.flow`, isRecord(flow), 'must be an object') && isRecord(flow)) {
+      check(`${path}.flow.kind`, member(FLOW_KINDS, flow.kind), choiceRule(FLOW_KINDS));
+      if (flow.colors !== undefined) check(`${path}.flow.colors`, Array.isArray(flow.colors) && flow.colors.length <= 4 && flow.colors.every(hexColor), 'must be up to 4 #RRGGBB colours');
+      if (flow.speed !== undefined) check(`${path}.flow.speed`, inRange(flow.speed, 0, 3), 'must be a number from 0 to 3');
+    }
+  }
   checkList(value.blocks, `${path}.blocks`, 40, check, checkBlock);
 }
 

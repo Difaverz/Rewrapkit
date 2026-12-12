@@ -146,6 +146,15 @@ export type SlideLayout = 'center' | 'top' | 'bottom' | 'stat' | 'imageTop' | 'i
 /** Photoshop-style alignment: one block aligns to the slide, several to their shared box. */
 export type AlignMode = 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom' | 'distributeH' | 'distributeV';
 
+/** Generated, slowly moving backgrounds (drawn with WebGL in the player). */
+export const FLOW_KINDS = ['waves', 'silk', 'aurora', 'mesh', 'dunes', 'lava', 'ripple', 'nebula', 'ribbons', 'sunset'] as const;
+export type FlowKind = typeof FLOW_KINDS[number];
+export interface SlideFlow {
+  kind: FlowKind;
+  colors?: string[]; // #RRGGBB, as many as the style uses (1 to 4); missing ones use the style's defaults
+  speed?: number; // 0 (still) to 3, default 1
+}
+
 export interface CustomSlide {
   id: string;
   name: string;
@@ -153,6 +162,7 @@ export interface CustomSlide {
   bgColorId?: string; // NamedColor id; wins over theme
   transition?: SlideTransition; // how the slide comes in, default 'fade'
   bgImageId?: string; // Settings.backgrounds id (image or GIF, cover); drawn over the colour
+  flow?: SlideFlow; // generated moving background; drawn over the colour, under an image
   show?: SlideShow; // older Wraps; `when` replaces it
   when?: string; // formula: the slide shows only when it is true, e.g. {n} >= 5
   layout?: SlideLayout; // last layout preset applied (only a label)

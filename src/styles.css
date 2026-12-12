@@ -1184,3 +1184,7 @@ textarea.owner-field { resize: vertical; }
 .owner-home .owner-workspace__row-actions .pill--quiet:not(:last-child) { display: none; }
 .owner-home .owner-workspace__table { min-width: 0; }
 .owner-home .owner-workspace__table thead th:last-child { width: auto; }
+
+.builder-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, .5rem); }
+.builder-flow__speed { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+.builder-flow__speed input { width: 8rem; accent-color: var(--accent); }

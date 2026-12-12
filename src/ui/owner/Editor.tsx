@@ -5,9 +5,11 @@ import {
   VARIABLE_NAMES,
 } from '../../engine';
 import type {
-  Block, BlockAnim, ChartData, ChartType, ShapeKind, SlideTransition, BlockKind, CustomSlide, Dataset, NamedAudio, NamedColor, NamedImage, NamedValue, Settings, SlideTheme, WrapContext,
+  Block, BlockAnim, ChartData, ChartType, FlowKind, ShapeKind, SlideTransition, BlockKind, CustomSlide, Dataset, NamedAudio, NamedColor, NamedImage, NamedValue, Settings, SlideTheme, WrapContext,
 } from '../../engine/types';
+import { FLOW_KINDS } from '../../engine/types';
 import { BlockSlide, withValues } from '../player/BlockSlide';
+import { FLOW_COLORS, flowColors } from '../player/FlowBackground';
 import { customPalette } from '../player/palette';
 import { Phone3D, phoneScreen } from '../player/Phone3D';
 import '../player/player.css';
@@ -651,6 +653,33 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                           {backgrounds.map((background) => <option key={background.id} value={background.id}>{background.name}</option>)}
                         </select>
                       </label>
+                      <label className="builder-field">
+                        <span>{BUILDER.flow}</span>
+                        <select className="owner-field" value={slide.flow?.kind ?? ''} onChange={(event) => {
+                          const kind = event.currentTarget.value as FlowKind | '';
+                          updateSlide(slide.id, { flow: kind ? { kind, colors: FLOW_COLORS[kind], speed: slide.flow?.speed } : undefined });
+                        }}>
+                          <option value="">{BUILDER.flowNone}</option>
+                          {FLOW_KINDS.map((kind) => <option key={kind} value={kind}>{BUILDER.flows[kind]}</option>)}
+                        </select>
+                      </label>
+                      {slide.flow && (() => {
+                        const flow = slide.flow;
+                        const colorsNow = flowColors(flow);
+                        return (
+                          <div className="builder-field builder-field--wide builder-flow">
+                            {colorsNow.map((color, index) => (
+                              <input key={index} type="color" className="builder-color" aria-label={BUILDER.flowColor.replace('{n}', String(index + 1))} value={color}
+                                onChange={(event) => { const next = [...colorsNow]; next[index] = event.currentTarget.value; updateSlide(slide.id, { flow: { ...flow, colors: next } }); }} />
+                            ))}
+                            <label className="builder-flow__speed">
+                              <span>{BUILDER.flowSpeed}</span>
+                              <input type="range" min={0} max={3} step={0.25} value={flow.speed ?? 1}
+                                onChange={(event) => updateSlide(slide.id, { flow: { ...flow, speed: Number(event.currentTarget.value) } })} />
+                            </label>
+                          </div>
+                        );
+                      })()}
                       <label className="builder-field">
                         <span>{BUILDER.transition}</span>
                         <select className="owner-field" value={slide.transition ?? 'fade'} onChange={(event) => updateSlide(slide.id, { transition: event.currentTarget.value as SlideTransition })}>

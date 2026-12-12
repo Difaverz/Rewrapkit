@@ -105,6 +105,7 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `theme` | `ink`, `brand` or `tint` | Slide palette based on the brand colour |
 | `bgColorId` | Optional string, up to 64 characters | ID of the named colour used as the background, overriding the theme background |
 | `bgImageId` | Optional string, up to 64 characters | ID of a named background image or GIF drawn over the background colour |
+| `flow` | Optional `{kind, colors?, speed?}` | Generated moving background. `kind`: waves, silk, aurora, mesh, dunes, lava, ripple, nebula, ribbons, sunset. `colors`: up to 4 `#RRGGBB` (waves, aurora, ripple use 1; dunes, lava, nebula 2; silk, ribbons, sunset 3; mesh 4). `speed`: 0 (still) to 3, default 1. Drawn over the colour, under `bgImageId` |
 | `layout` | Optional `center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart` | Last layout preset applied. The block positions define the rendered arrangement. |
 | `transition` | Optional `none`, `fade`, `slide` or `zoom` | Slide entrance, default `fade` |
 | `when` | Optional formula string of up to 300 characters | Show the slide when the formula is truthy. An empty string shows it to everyone. Takes precedence over `show`. |

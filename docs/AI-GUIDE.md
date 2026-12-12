@@ -65,7 +65,7 @@ This slide uses the brand palette, a single count-up, and a headline below it. T
 
 ## Slide and block fields
 
-A custom slide requires `id`, `name`, `theme` and `blocks`. Use `ink` for a dark background, `brand` for the brand colour, or `tint` for a light blend. `bgColorId` picks a named background colour and sets the default text colour by contrast. `bgImageId` draws a named background image over the colour. `layout` records the last preset applied (`center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart`). Set the block boxes to place elements. `when` controls visibility. `show` is the older visibility field and is superseded by `when` when both exist.
+A custom slide requires `id`, `name`, `theme` and `blocks`. Use `ink` for a dark background, `brand` for the brand colour, or `tint` for a light blend. `bgColorId` picks a named background colour and sets the default text colour by contrast. `bgImageId` draws a named background image over the colour. `flow` adds a slowly moving generated background, e.g. `{"kind": "aurora", "colors": ["#19d3b0"]}` (styles and colour counts in FORMAT.md); keep text contrast high over it and use at most one or two flow styles per Wrap. `layout` records the last preset applied (`center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart`). Set the block boxes to place elements. `when` controls visibility. `show` is the older visibility field and is superseded by `when` when both exist.
 
 Each block requires `id`, `kind`, `x`, `y`, `w`, and `h`. The table lists the editor's initial boxes as `x, y, w, h`. When drafting JSON, set every dimension explicitly. Later overlapping blocks may cover earlier ones.
 
