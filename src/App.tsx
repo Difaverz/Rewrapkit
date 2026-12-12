@@ -24,7 +24,8 @@ type Route =
   | { page: 'home' | 'new' | 'columns' | 'demo' | 'showcase' | 'legacy' | 'unknown' };
 
 type NewWrap = Omit<SavedWrap, 'id' | 'createdAt' | 'updatedAt'>;
-type Draft = Pick<NewWrap, 'name' | 'csvName' | 'csvText' | 'settings'> & { dataset: Dataset };
+// targetId: replacing the data of an existing Wrap instead of creating a new one.
+type Draft = Pick<NewWrap, 'name' | 'csvName' | 'csvText' | 'settings'> & { dataset: Dataset; targetId?: string };
 
 const ownerSteps = [
   { id: 'new', label: UI.stepUpload },
@@ -35,6 +36,7 @@ const ownerSteps = [
 const tabs: { id: WrapTab; label: string }[] = [
   { id: 'customers', label: UI.customers },
   { id: 'design', label: WORKSPACE.design },
+  { id: 'data', label: WORKSPACE.data },
   { id: 'export', label: WORKSPACE.export },
 ];
 
@@ -104,12 +106,16 @@ function readRoute(): Route {
     if (reward) return { page: 'reward', code: decodeURIComponent(reward[1]) };
     const wrapped = /^#\/w\/([^/]+)\/wrap\/([^/]+)$/.exec(hash);
     if (wrapped) return { page: 'wrapped', id: decodeURIComponent(wrapped[1]), customerKey: decodeURIComponent(wrapped[2]) };
-    const tab = /^#\/w\/([^/]+)\/(customers|design|export)$/.exec(hash);
+    const tab = /^#\/w\/([^/]+)\/(customers|design|data|export)$/.exec(hash);
     if (tab) return { page: 'workspace', id: decodeURIComponent(tab[1]), tab: tab[2] as WrapTab };
   } catch {
     // Invalid percent encoding falls through to the missing-page state.
   }
   return { page: 'unknown' };
+}
+
+function isSample(wrap: SavedWrap): boolean {
+  return Object.values(examples).some(({ name }) => name === wrap.csvName);
 }
 
 function wrapContext(dataset: Dataset): WrapContext {
@@ -184,15 +190,27 @@ export default function App() {
     else write();
   }
 
-  function loadCsv(csvName: string, csvText: string, example?: Example) {
+  function loadCsv(csvName: string, csvText: string, example?: Example, target?: SavedWrap) {
     const initialData = loadDataset(csvText);
     if (!initialData.table.rows.length) return false;
     const name = example
       ? fillTemplate(WORKSPACE.sampleName, { name: examples[example].label })
       : csvName.replace(/\.csv$/i, '').trim() || WORKSPACE.untitled;
-    setDraft({ name, csvName, csvText, dataset: initialData, settings: example ? exampleSettings(example) : DEFAULT_SETTINGS });
+    const settings = target?.settings ?? (example ? exampleSettings(example) : DEFAULT_SETTINGS);
+    setDraft({ name, csvName, csvText, dataset: initialData, settings, targetId: target?.id });
     window.location.hash = '#/new/columns';
     return true;
+  }
+
+  // WordPress-style start: a working Wrap right away, filled with sample customers; real data comes later in Data.
+  function createBlank() {
+    const { gym } = examples;
+    createAndOpen({ name: WORKSPACE.untitled, csvName: gym.name, csvText: gym.text, mapping: loadDataset(gym.text).detect.mapping, settings: DEFAULT_SETTINGS }, 'design');
+  }
+
+  function replaceData(id: string, details: Pick<NewWrap, 'csvName' | 'csvText' | 'mapping'>) {
+    changeWraps(currentWraps.current.map((wrap) => wrap.id === id ? { ...wrap, ...details, updatedAt: new Date().toISOString() } : wrap));
+    window.location.hash = wrapHref(id, 'customers');
   }
 
   function createAndOpen(details: NewWrap, tab: WrapTab = 'customers') {
@@ -215,6 +233,7 @@ export default function App() {
         <OwnerLayout storageError={storageError}>
           <WorkspaceHome
             wraps={wraps}
+            onNew={createBlank}
             onSample={(example) => loadCsv(examples[example].name, examples[example].text, example)}
             onDuplicate={(wrap) => changeWraps([duplicateWrap(wrap), ...currentWraps.current])}
             onRemove={(id) => changeWraps(removeWrap(currentWraps.current, id))}
@@ -231,7 +250,11 @@ export default function App() {
             settings={draft.settings}
             onSettingsChange={(settings) => setDraft({ ...draft, settings })}
             onConfirm={(mapping, destination) => {
-              const { dataset: _initialData, ...details } = draft;
+              const { dataset: _initialData, targetId, ...details } = draft;
+              if (targetId) {
+                replaceData(targetId, { csvName: details.csvName, csvText: details.csvText, mapping });
+                return;
+              }
               // The draft is cleared once the new route is active (see the effect above); clearing it here
               // would race the hash change and bounce the user back to the upload step.
               createAndOpen({ ...details, mapping }, destination === 'editor' ? 'design' : 'customers');
@@ -253,6 +276,22 @@ export default function App() {
     if (route.page === 'workspace' && openWrap && dataset) {
       return (
         <OwnerLayout active={{ wrap: openWrap, tab: route.tab }} storageError={storageError}>
+          {route.tab === 'customers' && isSample(openWrap) && (
+            <p className="owner-sample-banner">
+              {WORKSPACE.sampleBanner} <a href={wrapHref(openWrap.id, 'data')}>{WORKSPACE.sampleBannerLink}</a>
+            </p>
+          )}
+          {route.tab === 'data' && (
+            <section className="owner-screen owner-data" aria-labelledby="data-heading">
+              <header className="owner-screen__header"><h1 id="data-heading">{WORKSPACE.dataTitle}</h1></header>
+              <p className="owner-data__source">
+                {isSample(openWrap)
+                  ? WORKSPACE.dataSample
+                  : fillTemplate(WORKSPACE.dataFile, { name: openWrap.csvName, customers: String(dataset.stats.totalCustomers) })}
+              </p>
+              <Upload onLoad={(name, text, example) => loadCsv(name, text, example, openWrap)} />
+            </section>
+          )}
           {route.tab === 'customers' && (
             <CustomerList key={openWrap.id} wrapId={openWrap.id} customers={dataset.stats.customers} businessType={openWrap.settings.businessType} />
           )}

@@ -856,3 +856,9 @@ textarea.owner-field { resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .owner-export__copy span { transition: none; }
 }
+
+/* Sample-data hint above the customer list, and the Data tab */
+.owner-sample-banner { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 8px; background: #f3f3f1; color: #3a3a3a; }
+.owner-sample-banner a { color: inherit; font-weight: 600; }
+.owner-data__source { margin: 0 0 1.25rem; color: #4a4a4a; max-width: 60ch; }
+.owner-data .upload h1, .owner-data .upload h2 { font-size: 1.1rem; }

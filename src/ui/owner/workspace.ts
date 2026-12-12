@@ -4,7 +4,7 @@ import { parseSettings } from './packageApi';
 
 const storageKey = 'rewrap.wraps.v1';
 const roles = ['customerKey', 'customerName', 'date', 'time', 'item', 'amount'] as const;
-export type WrapTab = 'customers' | 'design' | 'export';
+export type WrapTab = 'customers' | 'design' | 'data' | 'export';
 
 export function wrapHref(id: string, page: WrapTab | `wrap/${string}`): string {
   return `#/w/${encodeURIComponent(id)}/${page}`;

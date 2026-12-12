@@ -11,19 +11,20 @@ type NewWrap = Omit<SavedWrap, 'id' | 'createdAt' | 'updatedAt'>;
 
 interface WorkspaceHomeProps {
   wraps: SavedWrap[];
+  onNew(): void;
   onSample(example: Example): void;
   onDuplicate(wrap: SavedWrap): void;
   onRemove(id: string): void;
   onImport(wrap: NewWrap): void;
 }
 
-export function WorkspaceHome({ wraps, onSample, onDuplicate, onRemove, onImport }: WorkspaceHomeProps) {
+export function WorkspaceHome({ wraps, onNew, onSample, onDuplicate, onRemove, onImport }: WorkspaceHomeProps) {
   const [importError, setImportError] = useState('');
   const [deleting, setDeleting] = useState<SavedWrap | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const importInput = useRef<HTMLInputElement>(null);
   const importAttempt = useRef(0);
-  const createLink = useRef<HTMLAnchorElement>(null);
+  const createLink = useRef<HTMLButtonElement>(null);
   const rows = useMemo(() => wraps.map((wrap) => ({
     wrap,
     count: loadDataset(wrap.csvText, wrap.mapping).stats.totalCustomers,
@@ -71,7 +72,7 @@ export function WorkspaceHome({ wraps, onSample, onDuplicate, onRemove, onImport
       <header className="owner-screen__header">
         <h1 id="wraps-heading">{WORKSPACE.wraps}</h1>
         <div className="owner-workspace__actions">
-          <a className="pill pill--primary" ref={createLink} href="#/new">{WORKSPACE.newWrap}</a>
+          <button className="pill pill--primary" ref={createLink} type="button" onClick={onNew}>{WORKSPACE.newWrap}</button>
           <button className="pill" type="button" onClick={() => importInput.current?.click()}>{WORKSPACE.import}</button>
           <input
             ref={importInput}
