@@ -988,6 +988,8 @@ textarea.owner-field { resize: vertical; }
 /* Constructor (Design tab): big phone left, collapsible panels right */
 .owner-layout:has(.builder) { --content-width: 100rem; }
 .owner-layout:has(.builder) .owner-layout__content { padding-block: var(--space-4); }
+/* Constructor: the top bar stays put while the panel scrolls, so the phone below it does not jump. */
+.owner-layout:has(.builder) .owner-topbar { position: sticky; top: 0; z-index: 10; }
 .owner-topbar__inner:has(.owner-topbar__actions) { grid-template-columns: minmax(0, 1fr) auto auto; }
 .owner-topbar__actions { display: flex; align-items: center; gap: var(--space-3); }
 .builder-saved { font-size: var(--type-label); color: var(--muted); min-width: 8.5rem; text-align: right; }
@@ -1004,7 +1006,7 @@ textarea.owner-field { resize: vertical; }
   align-items: start;
 }
 /* Left half: the phone, centred. 3D and flat show the screen at the same size (Phone3D's phoneScreen). */
-.builder__phone { position: sticky; top: var(--space-4); height: var(--phone-height); display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.builder__phone { position: sticky; top: calc(var(--topbar-size) + 1px + var(--space-4)); height: var(--phone-height); display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .builder__phone3d { grid-area: 1 / 1; width: 100%; height: 100%; }
 .builder__phone[data-view='flat'] .builder__phone3d { visibility: hidden; }
 .builder__flat { grid-area: 1 / 1; width: 100%; height: 100%; display: grid; place-items: center; }
