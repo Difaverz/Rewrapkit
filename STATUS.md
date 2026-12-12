@@ -1,4 +1,4 @@
-# STATUS (12:08) · last tag demo-ok-0 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
+# STATUS (12:35) · last tag demo-ok-1 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
 
 Done: engine + tests (18), English tool UI, editor, story player + palette, share card, reward QR, jury QR, 3D phone,
 Wrap package / CSV / settings export (engine), README, docs/FORMAT.md, MCP server (4 tools).
@@ -6,7 +6,7 @@ Wrap package / CSV / settings export (engine), README, docs/FORMAT.md, MCP serve
 ## Pipeline (one step at a time; each ends with a browser check + commit + tag)
 | # | Step | Who | Target | Done when |
 |---|---|---|---|---|
-| P1 | Workspace: Wraps list, tabs, export/import wired to the real engine | Codex 013 + Claude integrates | 12:40 | New Wrap -> export JSON/CSV -> import works in browser |
+| P1 DONE | Workspace: Wraps list, tabs, export/import wired to the real engine | Codex 013 + Claude integrates | 12:40 | New Wrap -> export JSON/CSV -> import works in browser |
 | P2 | FIRST DEPLOY: tag demo-ok-1, Ivan deploys to Netlify, test on phone | Claude tags, Ivan deploys | 13:00 | public link opens Lotte on a phone |
 | P3 | Slide look: Ivan picks A/B/C from the canvas, applied to player + share card | Codex | 13:45 | all 8 slides match the pick, no clipping, phone check |
 | P4 | Robustness pass: bad CSV, missing columns, 1 customer, big file, empty states | Claude | 14:30 | every error says what to do; no blank screens |
