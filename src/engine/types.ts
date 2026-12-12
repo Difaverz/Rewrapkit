@@ -38,6 +38,7 @@ export interface CustomerStats {
   topMonth: number; // 0 = January
   topMonthCount: number;
   months: number[]; // length 12, rows per month
+  weekdays?: number[]; // length 7, rows per weekday, Monday first
   topWeekday: number; // 0 = Monday ... 6 = Sunday
   longestWeekStreak: number;
   earlyShare: number | null; // null when < 80% of rows have a real time
@@ -77,9 +78,16 @@ export interface Settings {
   colors?: NamedColor[];
   images?: NamedImage[];
   values?: NamedValue[];
+  backgrounds?: NamedImage[]; // slide background images and GIFs
+  audio?: NamedAudio[];
+  musicId?: string; // NamedAudio id played as story music; unset = public/music.mp3 if present
 }
 
-export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share';
+export type BlockKind = 'text' | 'number' | 'chart' | 'image' | 'qr' | 'icon' | 'share' | 'shape';
+export type ShapeKind = 'rect' | 'ellipse' | 'triangle' | 'line';
+export type ChartType = 'bar' | 'line' | 'area' | 'donut';
+/** Chart data: visits per month (12), per weekday (7, Monday first), or time of day shares (early, day, late). */
+export type ChartData = 'months' | 'weekdays' | 'dayparts';
 export type SlideTheme = 'ink' | 'brand' | 'tint';
 /** Which customers see a slide: everyone, regulars (5+ visits), top 30%, or customers with a favourite item. */
 export type SlideShow = 'always' | 'regulars' | 'top' | 'hasItem';
@@ -102,7 +110,21 @@ export interface Block {
   src?: string; // image data URL; empty = the business logo
   colorId?: string; // NamedColor id for the text; wins over color
   imageId?: string; // NamedImage id for image blocks; wins over src
+  rotation?: number; // degrees, any block
+  opacity?: number; // 0..1, any block
+  shape?: ShapeKind; // shape blocks
+  fill?: string; // shape fill hex; '' = none
+  fillColorId?: string; // NamedColor id; wins over fill
+  stroke?: string; // shape border hex; '' = none
+  strokeColorId?: string;
+  strokeWidth?: number; // % of slide width
+  radius?: number; // rect corner radius, % of the shorter side (0..50)
+  chartType?: ChartType; // chart blocks, default 'bar'
+  chartData?: ChartData; // chart blocks, default 'months'
 }
+
+/** A named audio file (data URL), e.g. story music. */
+export interface NamedAudio { id: string; name: string; src: string }
 
 /** A named colour of the Wrap, picked by slides and text blocks. */
 export interface NamedColor { id: string; name: string; value: string } // value: #rrggbb
@@ -121,6 +143,7 @@ export interface CustomSlide {
   name: string;
   theme: SlideTheme;
   bgColorId?: string; // NamedColor id; wins over theme
+  bgImageId?: string; // Settings.backgrounds id (image or GIF, cover); drawn over the colour
   show?: SlideShow; // older Wraps; `when` replaces it
   when?: string; // formula: the slide shows only when it is true, e.g. {n} >= 5
   layout?: SlideLayout; // last layout preset applied (only a label)
