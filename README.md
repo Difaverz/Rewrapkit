@@ -57,9 +57,20 @@ Open a Wrap and go to **Design**. The phone on the left shows the story with an 
 The panel on the right has two tabs:
 
 - **Slides.** Add slides like questions in a form, reorder them by dragging, duplicate or delete them. Each slide has a background (dark, light, brand or one of your colours), an optional background image or GIF, a transition (none, fade, slide, zoom) and an optional condition: with **Only show when** on, the slide shows only when its formula is true, for example `{n} >= 5 && {top} <= 30` or `{item} == "Spinning"`. **Add block** opens a menu: text, big number, image, QR code, chart (bars, line, area or donut over visits per month, per weekday or time of day), shape (rectangle, ellipse, triangle, line) and share button. Every block has position, size, rotation, opacity and an entrance animation (or none); text has size, weight, alignment, colour, italic and uppercase; shapes have fill, border and corners. **Presets** add the standard slides.
+- **Animations.** Each block has an entrance (fade, rise, pop, slide, zoom, wipe or none), a duration and a delay in ms. Big numbers count up from zero to their value over the duration (decimals, `€` and `%` included); bar, line and area charts grow up from the x-axis and the donut opens as a sweep. Charts can show the value on every bar or point (donut: the biggest share in the centre) and hide their labels. **None** shows the block instantly, with no count-up.
+- **QR code.** Encodes the customer's reward link, or any link or text you type, with variables (`https://yoursite.be/gift/{code}`), in your colours. All images and backgrounds can be GIFs.
 - **General data.** Values (`{name}` constants used in any text, such as `{business}`), colours, images, backgrounds and audio, each with a name you can change. Pick one audio file as the story music.
 
 Customer data fills in by itself: `{firstName}`, `{n}` (visits), `{item}`, `{month}`, `{top}` (top %), `{rank}`, `{code}` and more (see the Insert variable list). Everything is saved in the browser and exported with the Wrap package; see [docs/FORMAT.md](docs/FORMAT.md).
+
+## Let Claude design the Wrap
+
+The local MCP server (`mcp/`) gives Claude everything it needs to design a Wrap on its own and check its work:
+`get_design_guide` (the full format and design rules, [docs/AI-GUIDE.md](docs/AI-GUIDE.md)), `get_variables` (every variable with real values and lengths), `lint_wrap` (format errors plus layout warnings: overflowing text, overlaps, low contrast, unknown variables, slides nobody sees), `preview_wrap` (one customer's story as it will play) and `write_wrap_package` (saves to `public/ai/` and returns a link like `http://localhost:5174/#/load/ai/<name>.json`). Opening that link loads the Wrap straight into the Design tab, so Claude can look at every slide in a browser and fix what it sees. Loading the same file again updates that Wrap instead of adding a copy.
+
+```
+claude mcp add wrapped -- node <project>/mcp/dist/index.js
+```
 
 ## Use it in your website or app
 

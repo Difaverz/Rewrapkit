@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode, SetStateAction } from 'react';
-import { BUILDER, DEFAULT_SETTINGS, parsePackage, emptySlide, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
+import { BUILDER, DEFAULT_SETTINGS, parsePackage, presetSlides, emptySlide, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
 import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, SavedWrap, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Editor } from './ui/owner/Editor';
@@ -52,6 +52,29 @@ function initialTheme(): Theme {
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 document.documentElement.dataset.theme = initialTheme();
+
+/** Home: Lotte's first story slides looping on the 3D phone (model preloaded in main.tsx before the app shows). */
+function HomeShowcase() {
+  const demo = useMemo(() => loadDataset(examples.gym.text), []);
+  const settings = useMemo(() => {
+    const base = exampleSettings('gym');
+    const slides = presetSlides(base);
+    const pick = ['Intro', 'Total', 'Top month'].map((name) => slides.find((slide) => slide.name === name)).filter((slide) => slide !== undefined);
+    return { ...base, customSlides: pick };
+  }, []);
+  const lotte = demo.stats.customers.find(({ name }) => name === 'Lotte Peeters') ?? demo.stats.customers[0];
+  const [cycle, setCycle] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setCycle((n) => n + 1), settings.customSlides.length * 6000 + 1200);
+    return () => window.clearInterval(timer);
+  }, [settings]);
+  if (!lotte) return null;
+  return (
+    <Phone3D fill={0.92}>
+      <WrapPlayer key={cycle} stats={lotte} settings={settings} ctx={wrapContext(demo)} autoplay muted keyboardScope="frame" />
+    </Phone3D>
+  );
+}
 
 function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'));
@@ -317,6 +340,7 @@ export default function App() {
             onDuplicate={(wrap) => changeWraps([duplicateWrap(wrap), ...currentWraps.current])}
             onRemove={(id) => changeWraps(removeWrap(currentWraps.current, id))}
             onImport={createAndOpen}
+            showcase={<HomeShowcase />}
           />
         </OwnerLayout>
       );
