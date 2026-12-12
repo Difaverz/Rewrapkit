@@ -47,6 +47,7 @@ A Wrap package is a UTF-8 JSON document with rendered customer stories and the s
 | `totalAmount` | Number or null | Sum of parsed amounts, or null without an amount column |
 | `topItem`, `topItemCount` | String or null, integer | Most frequent item and its count |
 | `topMonth`, `topMonthCount`, `months` | Integer, integer, 12 integers | Busiest month (January = 0), its count and counts by month |
+| `weekdays` | Optional array of seven non-negative integers | Activity counts by weekday, Monday first. Older packages may omit this field. |
 | `topWeekday`, `longestWeekStreak` | Integer | Busiest day (Monday = 0) and consecutive weeks of activity |
 | `earlyShare`, `lateShare`, `weekendShare` | Number in 0–1 | Early, late and weekend proportions. Early and late can be null if timestamps lack times |
 | `rank`, `topPercent` | Integer | Activity rank and percentile rounded up |
@@ -93,6 +94,9 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | --- | --- | --- |
 | `colors` | `id`, `name`, `value` strings | Up to 40 entries. Names have up to 40 characters. Values are `#RRGGBB`. |
 | `images` | `id`, `name`, `src` strings | Up to 20 entries. Each `src` is a non-empty image data URL with the same format and size limit as block images. |
+| `backgrounds` | `id`, `name`, `src` strings | Up to 20 entries. The image data URL follows the block-image size limit and may also use `image/gif`. |
+| `audio` | `id`, `name`, `src` strings | Up to five entries. Each `src` is a base64 `data:audio/` URL of under 2,000,000 characters, with subtype `mpeg`, `mp3`, `wav`, `ogg`, `mp4` or `aac`. |
+| `musicId` | String | ID of the named story audio, up to 64 characters. Without it, the player can use the default track. |
 | `values` | `id`, `name`, `value` strings | Up to 60 entries. Names start with an ASCII letter and contain up to 32 ASCII letters, digits or underscores. Values have up to 200 characters. Use `{name}` to refer to the value in block text. |
 
 | `CustomSlide` field | Type | Meaning |
@@ -100,6 +104,7 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `id`, `name` | String | Slide identifier and editor label |
 | `theme` | `ink`, `brand` or `tint` | Slide palette based on the brand colour |
 | `bgColorId` | Optional string, up to 64 characters | ID of the named colour used as the background, overriding the theme background |
+| `bgImageId` | Optional string, up to 64 characters | ID of a named background image or GIF drawn over the background colour |
 | `layout` | Optional `center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart` | Last layout preset applied. The block positions define the rendered arrangement. |
 | `show` | Optional visibility rule | `always` or omitted shows the slide to everyone. `regulars` requires at least five activity rows. `top` requires at least five rows and `topPercent <= 30`. `hasItem` requires a favourite item. |
 | `blocks` | Array of `Block` objects | Elements on the slide |
@@ -107,7 +112,7 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `Block` field | Type | Meaning |
 | --- | --- | --- |
 | `id` | String | Block identifier |
-| `kind` | `text`, `number`, `chart`, `image`, `qr`, `icon` or `share` | Content to render |
+| `kind` | `text`, `number`, `chart`, `image`, `qr`, `icon`, `share` or `shape` | Content to render |
 | `x`, `y`, `w`, `h` | Finite numbers from −50 to 150 | Position and dimensions on the 9:16 slide. `x` and `w` are percentages of slide width. `y` and `h` are percentages of slide height. The origin is the top left. |
 | `text` | Optional string, up to 500 characters | Text or number template with `{variables}` |
 | `size` | Optional finite number from 0.5 to 80 | Font size as a percentage of slide width |
@@ -118,6 +123,13 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `italic`, `uppercase` | Optional booleans | Text styling |
 | `src` | Optional image data URL or empty string | PNG, JPEG or SVG. The URL must be under 1,400,000 UTF-8 bytes. Empty or omitted uses the business logo. |
 | `imageId` | Optional string, up to 64 characters | ID of the named image, overriding `src` |
+| `rotation`, `opacity` | Optional numbers | Block rotation from −360° to 360° and opacity from 0 to 1 |
+| `shape` | Optional `rect`, `ellipse`, `triangle` or `line` | Geometry for a shape block |
+| `fill`, `stroke` | Optional `#RRGGBB` strings or empty strings | Shape fill and border. Empty omits that paint. |
+| `fillColorId`, `strokeColorId` | Optional strings, up to 64 characters | Named colour IDs that override `fill` and `stroke` |
+| `strokeWidth`, `radius` | Optional numbers | Border width from 0 to 20 percent of slide width. Rectangle corner radius from 0 to 50 percent of its shorter side. |
+| `chartType` | Optional `bar`, `line`, `area` or `donut` | Chart style, default `bar` |
+| `chartData` | Optional `months`, `weekdays` or `dayparts` | Monthly counts (default), Monday-first weekday counts or activity shares before 9, from 9 to 19, and from 19 onward. Missing data gives an empty series. |
 
 Block text accepts `{firstName}`, `{year}`, `{business}`, `{n}`, `{perWeek}`, `{amount}`, `{item}`, `{topItemCount}`, `{month}`, `{topMonthCount}`, `{weekday}`, `{streak}`, `{pct}`, `{personaTitle}`, `{personaText}`, `{rank}`, `{top}`, `{rankTitle}`, `{totalCustomers}`, `{reward}` and `{code}`. The player resolves these from customer and business data. `settings.examples` applies only to the editor preview.
 

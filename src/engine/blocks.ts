@@ -120,7 +120,8 @@ export function storyVars(stats: CustomerStats, vars: Record<string, string>): R
 export const EXAMPLE_STATS: CustomerStats = {
   customerKey: 'example', name: 'Alex Example', firstName: 'Alex', count: 118, perWeek: 2.3, totalAmount: 1648.55,
   topItem: 'Spinning', topItemCount: 91, topMonth: 5, topMonthCount: 14,
-  months: [8, 9, 11, 10, 12, 14, 9, 7, 11, 10, 9, 8], topWeekday: 3, longestWeekStreak: 30,
+  months: [8, 9, 11, 10, 12, 14, 9, 7, 11, 10, 9, 8], weekdays: [17, 15, 16, 29, 19, 13, 9],
+  topWeekday: 3, longestWeekStreak: 30,
   earlyShare: 0.62, lateShare: 0.08, weekendShare: 0.12, rank: 1, topPercent: 2,
   persona: 'vroegeVogel', lowActivity: false, rewardCode: 'WRAP26-DEMO',
 };
