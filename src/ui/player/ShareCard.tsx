@@ -1,8 +1,9 @@
 import { toPng } from 'html-to-image';
-import { forwardRef } from 'react';
+import { forwardRef, useMemo } from 'react';
 import type { CSSProperties } from 'react';
 import { DEFAULT_SLIDES, fillTemplate, slideTexts, slideVars } from '../../engine/copy';
 import type { CustomerStats, Settings, WrapContext } from '../../engine/types';
+import { storyPalette } from './palette';
 import './share.css';
 
 const width = 1080;
@@ -26,12 +27,13 @@ export const ShareCard = forwardRef<HTMLDivElement, ShareCardProps>(function Sha
   const total = slides.find((slide) => slide.id === 'totaal');
   const highlights = slides.filter(({ id }) => id === 'favoriet' || id === 'ritme' || id === 'topmaand');
   const logo = settings.logo?.startsWith('data:image/') ? settings.logo : undefined;
+  const palette = useMemo(() => storyPalette(settings.brandColor, 'brand'), [settings.brandColor]);
 
   return (
     <div
       ref={ref}
       className={preview ? 'share-card share-card--preview' : 'share-card'}
-      style={{ '--share-brand': settings.brandColor } as CSSProperties}
+      style={palette as CSSProperties}
       aria-hidden="true"
     >
       <header className="share-card__header">
