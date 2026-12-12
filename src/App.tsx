@@ -150,7 +150,12 @@ export default function App() {
 
   useEffect(() => {
     document.title = UI.appTitle;
-    function onHashChange() { setRoute(readRoute()); }
+    function onHashChange() {
+      const next = readRoute();
+      setRoute(next);
+      // A draft only lives on the column step; leaving it (confirm, back, tab) drops it.
+      if (next.page !== 'columns') setDraft(null);
+    }
     function flushPendingSave() {
       if (saveTimer.current === undefined) return;
       window.clearTimeout(saveTimer.current);
@@ -171,7 +176,6 @@ export default function App() {
   useEffect(() => {
     if (route.page === 'legacy') window.location.replace('#/');
     if (route.page === 'columns' && !draft) window.location.replace('#/new');
-    if ('id' in route && draft) setDraft(null);
   }, [route.page, draft]);
 
   function changeWraps(next: SavedWrap[], debounce = false) {
@@ -255,7 +259,7 @@ export default function App() {
                 replaceData(targetId, { csvName: details.csvName, csvText: details.csvText, mapping });
                 return;
               }
-              // The draft is cleared once the new route is active (see the effect above); clearing it here
+              // The draft is cleared by the hash-change handler once the new route is active; clearing it here
               // would race the hash change and bounce the user back to the upload step.
               createAndOpen({ ...details, mapping }, destination === 'editor' ? 'design' : 'customers');
             }}
