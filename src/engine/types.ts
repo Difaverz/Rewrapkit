@@ -1,0 +1,106 @@
+// Shared contract for every workstream (AGENTS.md sections 6, 7, 12). Owned by the lead: do not edit in a workstream.
+
+/** Raw CSV after parsing: header row + string cells. */
+export interface Table {
+  headers: string[];
+  rows: string[][];
+}
+
+export type Role = 'customerKey' | 'customerName' | 'date' | 'time' | 'item' | 'amount';
+
+/** Role -> header name (exactly as in Table.headers), or null when the role has no column. */
+export type Mapping = Record<Role, string | null>;
+
+export type Confidence = 'high' | 'medium';
+
+/** Canonical row (AGENTS.md section 6). */
+export interface Row {
+  customerKey: string;
+  customerName?: string;
+  timestamp: Date; // local time
+  hasTime: boolean;
+  item?: string;
+  amount?: number;
+}
+
+export type Persona = 'vroegeVogel' | 'nachtuil' | 'weekendStrijder' | 'nietTeStoppen' | 'trouweFan';
+
+/** Per-customer stats for the chosen year (AGENTS.md section 7). */
+export interface CustomerStats {
+  customerKey: string;
+  name: string; // customerName if present, else customerKey
+  firstName: string; // first word of name (for "{voornaam}")
+  count: number;
+  perWeek: number; // count / 52, rounded to one decimal
+  totalAmount: number | null; // null when there is no amount column
+  topItem: string | null;
+  topItemCount: number;
+  topMonth: number; // 0 = January
+  topMonthCount: number;
+  months: number[]; // length 12, rows per month
+  topWeekday: number; // 0 = Monday ... 6 = Sunday
+  longestWeekStreak: number;
+  earlyShare: number | null; // null when < 80% of rows have a real time
+  lateShare: number | null; // same rule
+  weekendShare: number; // 0..1
+  rank: number;
+  topPercent: number;
+  persona: Persona;
+  lowActivity: boolean; // count < 5
+  rewardCode: string; // "WRAP26-XXXX"
+}
+
+export type BusinessType = 'visits' | 'orders' | 'bookings';
+
+export type SlideId = 'intro' | 'totaal' | 'favoriet' | 'ritme' | 'topmaand' | 'rang' | 'cadeau' | 'deelkaart';
+
+/** Editor override for one slide; title/subtitle may contain {variables}. */
+export interface SlideOverride {
+  enabled?: boolean;
+  title?: string;
+  subtitle?: string;
+}
+
+/** Owner settings (mapping screen + lite editor). */
+export interface Settings {
+  businessName: string;
+  businessType: BusinessType;
+  reward: string;
+  brandColor: string; // hex, e.g. "#7c3aed"
+  logo?: string; // data URL, memory only
+  slides?: Partial<Record<SlideId, SlideOverride>>;
+}
+
+/** Final texts for one slide, variables already filled in. */
+export interface SlideText {
+  id: SlideId;
+  title: string;
+  subtitle: string;
+}
+
+// Engine API results (AGENTS.md section 12)
+export interface DetectResult {
+  mapping: Mapping;
+  confidence: Confidence;
+}
+
+export interface NormalizeResult {
+  rows: Row[];
+  skipped: number;
+  year: number;
+  hasAmount: boolean;
+}
+
+export interface StatsResult {
+  customers: CustomerStats[]; // sorted by count desc
+  totalCustomers: number;
+}
+
+/** Everything the UI needs after loading one CSV. */
+export interface Dataset {
+  table: Table;
+  detect: DetectResult;
+  mapping: Mapping; // confirmed by the owner
+  normalized: NormalizeResult;
+  stats: StatsResult;
+}
