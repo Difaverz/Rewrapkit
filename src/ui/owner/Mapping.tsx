@@ -40,15 +40,8 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
       </header>
 
       <div className="owner-mapping__grid">
-        <table className="owner-table owner-mapping__roles">
-          <thead>
-            <tr>
-              <th scope="col">{UI.mappingRole}</th>
-              <th scope="col">{UI.mappingColumn}</th>
-              <th scope="col">{UI.mappingSample}</th>
-            </tr>
-          </thead>
-          <tbody>{roles.map(([role, label]) => {
+        <div className="owner-panel owner-mapping__roles">
+          {roles.map(([role, label]) => {
             const selected = mapping[role];
             const column = selected === null ? -1 : table.headers.indexOf(selected);
             const samples: string[] = [];
@@ -61,30 +54,26 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
             }
 
             return (
-              <tr key={role}>
-                <th scope="row"><label htmlFor={`column-${role}`}>{label}</label></th>
-                <td>
-                  <select
-                    className="owner-field"
-                    id={`column-${role}`}
-                    value={mapping[role] ?? ''}
-                    onChange={(event) => setMapping({ ...mapping, [role]: event.currentTarget.value || null })}
-                  >
-                    <option value="">{UI.none}</option>
-                    {table.headers.map((header, index) => header && <option key={index} value={header}>{header}</option>)}
-                  </select>
-                </td>
-                <td>
-                  {samples.length > 0 && (
-                    <ul className="owner-mapping__samples">
-                      {samples.map((value, index) => <li key={index}>{value}</li>)}
-                    </ul>
-                  )}
-                </td>
-              </tr>
+              <div className="owner-mapping__role" key={role}>
+                <label htmlFor={`column-${role}`}>{label}</label>
+                <select
+                  className="owner-field"
+                  id={`column-${role}`}
+                  value={mapping[role] ?? ''}
+                  onChange={(event) => setMapping({ ...mapping, [role]: event.currentTarget.value || null })}
+                >
+                  <option value="">{UI.none}</option>
+                  {table.headers.map((header, index) => header && <option key={index} value={header}>{header}</option>)}
+                </select>
+                {samples.length > 0 && (
+                  <ul className="owner-mapping__samples" aria-label={UI.mappingSample}>
+                    {samples.map((value, index) => <li key={index}>{value}</li>)}
+                  </ul>
+                )}
+              </div>
             );
-          })}</tbody>
-        </table>
+          })}
+        </div>
 
         <section className="owner-panel owner-mapping__settings" aria-labelledby="owner-settings-title">
           <h2 id="owner-settings-title">{UI.settings}</h2>

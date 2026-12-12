@@ -155,7 +155,7 @@ export function Editor({ dataset, settings, onSettingsChange, wrapId }: EditorPr
 
       <div className="owner-editor__grid">
         <div className="owner-editor__controls">
-          <section aria-labelledby="editor-slides">
+          <section className="owner-panel" aria-labelledby="editor-slides">
             <h2 id="editor-slides">{EDITOR.slides}</h2>
             <ol className="owner-editor__slides">
               {order.map((id, index) => {
@@ -223,7 +223,8 @@ export function Editor({ dataset, settings, onSettingsChange, wrapId }: EditorPr
                           setExpanded(open ? null : id);
                         }}
                       >
-                        {SLIDE_LABELS[id]} <span aria-hidden="true">{open ? '−' : '+'}</span>
+                        {SLIDE_LABELS[id]}
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d={open ? 'm4 10 4-4 4 4' : 'm4 6 4 4 4-4'} /></svg>
                       </button>
                       <button
                         className="owner-editor__move"
@@ -231,14 +232,14 @@ export function Editor({ dataset, settings, onSettingsChange, wrapId }: EditorPr
                         aria-label={`${EDITOR.moveUp}: ${SLIDE_LABELS[id]}`}
                         disabled={index === 0}
                         onClick={() => moveSlide(id, order[index - 1], false)}
-                      ><span aria-hidden="true">↑</span></button>
+                      ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4" /></svg></button>
                       <button
                         className="owner-editor__move"
                         type="button"
                         aria-label={`${EDITOR.moveDown}: ${SLIDE_LABELS[id]}`}
                         disabled={index === order.length - 1}
                         onClick={() => moveSlide(id, order[index + 1], true)}
-                      ><span aria-hidden="true">↓</span></button>
+                      ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" /></svg></button>
                     </div>
 
                     <div id={`editor-slide-${id}`} className="owner-editor__fields" hidden={!open}>

@@ -72,7 +72,9 @@ export function WorkspaceHome({ wraps, onNew, onSample, onDuplicate, onRemove, o
       <header className="owner-screen__header">
         <h1 id="wraps-heading">{WORKSPACE.wraps}</h1>
         <div className="owner-workspace__actions">
-          <button className="pill pill--primary" ref={createLink} type="button" onClick={onNew}>{WORKSPACE.newWrap}</button>
+          {rows.length > 0 && (
+            <button className="pill pill--primary" ref={createLink} type="button" onClick={onNew}>{WORKSPACE.newWrap}</button>
+          )}
           <button className="pill" type="button" onClick={() => importInput.current?.click()}>{WORKSPACE.import}</button>
           <input
             ref={importInput}
@@ -90,47 +92,49 @@ export function WorkspaceHome({ wraps, onNew, onSample, onDuplicate, onRemove, o
       {rows.length === 0 ? (
         <div className="owner-panel owner-workspace__empty">
           <p>{WORKSPACE.empty}</p>
+            <button className="pill pill--primary" ref={createLink} type="button" onClick={onNew}>{WORKSPACE.newWrap}</button>
           <SampleButtons onSample={onSample} />
         </div>
       ) : (
-        <table className="owner-table owner-workspace__table" role="table" aria-labelledby="wraps-heading">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">{WORKSPACE.name}</th>
-              <th scope="col" role="columnheader">{WORKSPACE.business}</th>
-              <th scope="col" role="columnheader" className="owner-table__number">{UI.customers}</th>
-              <th scope="col" role="columnheader">{WORKSPACE.updated}</th>
-              <th scope="col" role="columnheader"><span className="sr-only">{UI.actionsColumn}</span></th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {rows.map(({ wrap, count }) => (
-              <tr key={wrap.id} role="row">
-                <th scope="row" role="rowheader" className="owner-workspace__name">{wrap.name}</th>
-                <td role="cell">
-                  <span className="owner-workspace__cell-label" aria-hidden="true">{WORKSPACE.business}</span>
-                  {wrap.settings.businessName}
-                </td>
-                <td role="cell" className="owner-table__number">
-                  <span className="owner-workspace__cell-label" aria-hidden="true">{UI.customers}</span>
-                  {formatNumber(count, 0)}
-                </td>
-                <td role="cell" className="owner-workspace__updated">
-                  <span className="owner-workspace__cell-label" aria-hidden="true">{WORKSPACE.updated}</span>
-                  <time dateTime={wrap.updatedAt}>{relativeUpdatedAt(wrap.updatedAt, now)}</time>
-                </td>
-                <td role="cell" className="owner-workspace__row-actions">
-                  <div className="owner-workspace__actions">
-                    <a className="pill" href={wrapHref(wrap.id, 'customers')}>{WORKSPACE.open}</a>
-                    <button className="pill" type="button" onClick={() => onDuplicate(wrap)}>{WORKSPACE.duplicate}</button>
-                    <a className="pill" href={wrapHref(wrap.id, 'export')}>{WORKSPACE.export}</a>
-                    <button className="pill" type="button" onClick={() => setDeleting(wrap)}>{WORKSPACE.delete}</button>
-                  </div>
-                </td>
+        <div className="owner-table-scroll" role="region" aria-labelledby="wraps-heading" tabIndex={0}>
+          <table className="owner-table owner-workspace__table" role="table" aria-labelledby="wraps-heading">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{WORKSPACE.name}</th>
+                <th scope="col" role="columnheader">{WORKSPACE.business}</th>
+                <th scope="col" role="columnheader" className="owner-table__number">{UI.customers}</th>
+                <th scope="col" role="columnheader">{WORKSPACE.updated}</th>
+                <th scope="col" role="columnheader"><span className="sr-only">{UI.actionsColumn}</span></th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody role="rowgroup">
+              {rows.map(({ wrap, count }) => (
+                <tr key={wrap.id} role="row">
+                  <th scope="row" role="rowheader" className="owner-workspace__name">
+                    <a href={wrapHref(wrap.id, 'customers')}>{wrap.name}</a>
+                  </th>
+                  <td role="cell">
+                    {wrap.settings.businessName}
+                  </td>
+                  <td role="cell" className="owner-table__number">
+                    {formatNumber(count, 0)}
+                  </td>
+                  <td role="cell" className="owner-workspace__updated">
+                    <time dateTime={wrap.updatedAt}>{relativeUpdatedAt(wrap.updatedAt, now)}</time>
+                  </td>
+                  <td role="cell" className="owner-workspace__row-actions">
+                    <div className="owner-workspace__actions">
+                      <a className="pill" href={wrapHref(wrap.id, 'customers')}>{WORKSPACE.open}</a>
+                      <button className="pill pill--quiet" type="button" onClick={() => onDuplicate(wrap)}>{WORKSPACE.duplicate}</button>
+                      <a className="pill pill--quiet" href={wrapHref(wrap.id, 'export')}>{WORKSPACE.export}</a>
+                      <button className="pill pill--quiet" type="button" onClick={() => setDeleting(wrap)}>{WORKSPACE.delete}</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <dialog ref={dialog} className="owner-workspace__dialog" aria-labelledby="wrap-delete-title" onClose={() => {
         setDeleting(null);
