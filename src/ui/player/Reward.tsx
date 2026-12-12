@@ -41,7 +41,8 @@ export function RewardQr({ code, rewardUrl }: { code: string; rewardUrl?: string
   const url = rewardUrl === undefined ? `${location.origin}${location.pathname}#/reward/${encodeURIComponent(code)}` : rewardUrl;
   return (
     <div className="reward-qr">
-      {url && <QrImage key={url} url={url} width={480} margin={1} />}
+      {/* No reward link (e.g. an embed package): the QR holds the code itself, for scanning at the till. */}
+      <QrImage key={url || code} url={url || code} width={480} margin={1} />
       <p>{fillTemplate(SHARE_COPY.code, { code })}</p>
     </div>
   );
