@@ -32,6 +32,12 @@ through our MCP while the UI stays open, so the person watches it happen.
 
 | 19 | Editor preview uses example values, not a real customer (apps have unknown customers) | done | "Example values" panel: one field per {variable}, placeholder = default example. |
 | 20 | New Wrap starts with one empty slide; presets add standard slides | done | 13:05. |
+| 21 | Slide card closes when its title is clicked again; editor preview shows the story progress lines (no tap navigation) | done | Ivan 13:37. |
+| 22 | Values: owner adds, renames, deletes {name} constants (e.g. business); replace Wrap name/type/reward/logo fields and fixed example values | done | Ivan 13:37. Customer data variables still fill in by themselves. |
+| 23 | Colours and Images lists (name + value), picked by slide backgrounds, text colours and image blocks | done | Ivan 13:37. |
+| 24 | One wide "Add block" button opening a small menu: Text, Image, Visuals | done | Ivan 13:37. |
+| 25 | Layout presets per slide: place the blocks already added and pick colours; after that everything stays editable | done | Ivan 13:37. Codex 017 (engine/layout.ts). |
+| 26 | Photoshop-style align: to the slide (1 block) or to each other (shift-click several), spread across/down | done | Ivan 13:37. |
 
 ## Design
 
@@ -56,3 +62,12 @@ through our MCP while the UI stays open, so the person watches it happen.
 
 - UI language English; owner screens are a plain tool (AGENTS.md 8b).
 - Slide look: 3 directions on the Claude Design canvas (Poster, Ink, Blocks), Ivan to pick: https://claude.ai/artifact/ELXDXcqgng2iwXorJ5VHFH
+
+## Apart app-idee: aanwezigheid en beloningen op de hogeschool
+
+**Status:** `idea`. Voorstel van een vriend van Ivan.
+
+- Docenten uploaden hun vakken en klaslijsten eenmalig. Tijdens de les vinken ze met één klik per student aan wie aanwezig is.
+- Studenten krijgen automatisch punten voor elke bijgewoonde les en bouwen een reeks opeenvolgende aanwezigheden op.
+- Studenten wisselen punten op de campus in voor bijvoorbeeld koffie, frisdrank, een broodje, een warme maaltijd in de refter of een cadeaubon.
+- Beoogde resultaten zijn hogere lesopkomst en betere studieresultaten met zo weinig mogelijk extra werk voor docenten.

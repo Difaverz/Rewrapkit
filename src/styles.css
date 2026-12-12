@@ -1069,3 +1069,19 @@ textarea.owner-field { resize: vertical; }
 @media (prefers-reduced-motion: reduce) { .builder-section__toggle svg { transition: none; } }
 .builder-field .owner-field, .builder-section__body select { width: 100%; min-width: 0; }
 .builder-slides, .builder-blocks, .builder-section__body, .builder-slide__body { grid-template-columns: minmax(0, 1fr); }
+.builder-items { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.builder-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+.builder-item code { font-size: var(--type-caption); color: var(--muted); }
+.builder-section__body > .pill, .builder-section__body > label.pill { justify-self: start; }
+.builder-align { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-inner); }
+.builder-align .builder-hint { margin-left: var(--space-2); }
+.builder-add-block { width: 100%; min-height: 40px; }
+.builder-add-block[aria-expanded='true'] { border-style: solid; border-color: var(--accent); }
+.builder-add-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transform-origin: top center; animation: builder-menu .15s ease-out; }
+.builder-add-menu__group { display: grid; align-content: start; gap: 2px; }
+.builder-add-menu__group > span { padding: 0 var(--space-2) var(--space-1); color: var(--muted); font-size: var(--type-caption); }
+.builder-add-menu__item { min-height: 36px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-inner); background: none; color: var(--text); font-size: var(--type-small); text-align: left; cursor: pointer; }
+.builder-add-menu__item:hover { background: var(--hover); }
+.builder-add-menu__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@keyframes builder-menu { from { opacity: 0; transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .builder-add-menu { animation: none; } }

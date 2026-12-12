@@ -5,11 +5,11 @@ import type { Block, CustomerStats, CustomSlide, Settings, WrapContext } from '.
 import { RewardQr } from './Reward';
 import { ShareCard } from './ShareCard';
 import { AnimatedCount, MonthChart, personaPaths } from './Slide';
-import { SHARE_COPY } from '../../engine/copy';
+import { BUILDER, SHARE_COPY } from '../../engine/copy';
 
 export interface BlockEditing {
-  selectedId: string | null;
-  onSelect(id: string | null): void;
+  selectedIds: string[];
+  onSelect(id: string | null, additive?: boolean): void; // additive: shift-click adds to or removes from the selection
   onCommit(id: string, box: Pick<Block, 'x' | 'y' | 'w' | 'h'>): void;
 }
 
@@ -35,7 +35,8 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
   function begin(event: ReactPointerEvent<HTMLElement>, block: Block, mode: 'move' | 'resize') {
     if (!editing || event.button !== 0) return;
     event.stopPropagation();
-    editing.onSelect(block.id);
+    if (event.shiftKey && mode === 'move') { editing.onSelect(block.id, true); return; }
+    if (!editing.selectedIds.includes(block.id) || editing.selectedIds.length > 1) editing.onSelect(block.id);
     const frame = event.currentTarget.closest('.story-block-slide')?.getBoundingClientRect();
     if (!frame) return;
     const start = { x: block.x, y: block.y, w: block.w, h: block.h };
@@ -62,13 +63,16 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
     if (current && editing && JSON.stringify(current.box) !== JSON.stringify(current.start)) editing.onCommit(current.id, current.box);
   }
 
+  const allVars = withValues(vars, settings);
+
   function content(block: Block): ReactNode {
-    const text = fillTemplate(block.text ?? '', vars);
+    const text = fillTemplate(block.text ?? '', allVars);
+    const named = block.colorId && settings.colors?.find((color) => color.id === block.colorId)?.value;
     const style: CSSProperties = {
       fontSize: `${block.size ?? 8}cqw`,
       fontWeight: block.weight ?? 700,
       textAlign: block.align ?? 'left',
-      color: block.color || undefined,
+      color: named || block.color || undefined,
       fontStyle: block.italic ? 'italic' : undefined,
       textTransform: block.uppercase ? 'uppercase' : undefined,
     };
@@ -86,8 +90,8 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
       case 'chart':
         return <MonthChart stats={stats} />;
       case 'image': {
-        const src = block.src || settings.logo;
-        return src ? <img className="story-block__image" src={src} alt="" /> : editing && <span className="story-block__placeholder">Logo</span>;
+        const src = (block.imageId && settings.images?.find((image) => image.id === block.imageId)?.src) || block.src || settings.logo;
+        return src ? <img className="story-block__image" src={src} alt="" /> : editing && <span className="story-block__placeholder">{BUILDER.noImage}</span>;
       }
       case 'qr':
         return rewardSlot ?? <RewardQr code={stats.rewardCode} rewardUrl={null} />;
@@ -116,7 +120,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
     >
       {slide.blocks.map((block) => {
         const box = moving?.id === block.id ? moving.box : block;
-        const selected = editing?.selectedId === block.id;
+        const selected = !!editing?.selectedIds.includes(block.id);
         return (
           <div
             key={block.id}
@@ -129,7 +133,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
             onPointerCancel={editing ? end : undefined}
           >
             {content(block)}
-            {selected && (
+            {selected && editing?.selectedIds.length === 1 && (
               <span
                 className="story-block__resize"
                 onPointerDown={(event) => begin(event, block, 'resize')}
@@ -147,4 +151,9 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
 
 export function blockVars(base: Record<string, string>, examples?: Record<string, string>) {
   return examples ? { ...base, ...Object.fromEntries(Object.entries(examples).filter(([, value]) => value !== '')) } : base;
+}
+
+/** Named values of the Wrap ({name}) fill in like customer data and win over it. */
+export function withValues(vars: Record<string, string>, settings: Settings) {
+  return settings.values?.length ? { ...vars, ...Object.fromEntries(settings.values.map((entry) => [entry.name, entry.value])) } : vars;
 }

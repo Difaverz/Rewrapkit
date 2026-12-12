@@ -5,7 +5,7 @@ import { slideVisible, storyVars } from '../../engine/blocks';
 import { BlockSlide } from './BlockSlide';
 import type { CustomerStats, CustomSlide, Settings, SlideText, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
-import { slideThemes, storyPalette } from './palette';
+import { customPalette, slideThemes, storyPalette } from './palette';
 import './player.css';
 
 interface WrapPlayerProps {
@@ -140,7 +140,7 @@ export function WrapPlayer({
     brand: storyPalette(settings.brandColor, 'brand'),
     tint: storyPalette(settings.brandColor, 'tint'),
   }), [settings.brandColor]);
-  const palette = palettes[slide?.custom ? slide.custom.theme : slide?.text ? slideThemes[slide.text.id] : 'ink'];
+  const palette = slide?.custom ? customPalette(slide.custom, settings) : palettes[slide?.text ? slideThemes[slide.text.id] : 'ink'];
   return (
     <div className={`wrap-stage ${preview ? 'wrap-stage--preview' : 'wrap-stage--standalone'}`}>
       <div

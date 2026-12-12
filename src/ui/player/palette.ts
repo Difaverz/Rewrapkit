@@ -1,4 +1,4 @@
-import type { SlideId } from '../../engine/types';
+import type { CustomSlide, Settings, SlideId } from '../../engine/types';
 
 type Rgb = readonly [red: number, green: number, blue: number];
 type Theme = 'brand' | 'ink' | 'tint';
@@ -84,4 +84,13 @@ export function storyPalette(brandColor: string, theme: Theme) {
     return colorVariables(rgbToHex(tint), darkText, contrastingAccent(brand, tint, black));
   }
   return colorVariables(parsed ? brandColor : rgbToHex(fallbackBrand), contrast(brand, black) >= contrast(brand, white) ? darkText : lightText);
+}
+
+/** Colours of a constructor slide: a named background colour wins over the theme. */
+export function customPalette(slide: CustomSlide, settings: Settings) {
+  const bg = slide.bgColorId && settings.colors?.find((color) => color.id === slide.bgColorId)?.value;
+  const rgb = bg ? hexToRgb(bg) : null;
+  if (!bg || !rgb) return storyPalette(settings.brandColor, slide.theme);
+  const fg = contrast(rgb, white) >= contrast(rgb, black) ? lightText : darkText;
+  return colorVariables(bg, fg, fg);
 }
