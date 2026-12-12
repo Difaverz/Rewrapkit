@@ -1085,3 +1085,9 @@ textarea.owner-field { resize: vertical; }
 .builder-add-menu__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 @keyframes builder-menu { from { opacity: 0; transform: scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .builder-add-menu { animation: none; } }
+.builder-condition { display: grid; gap: var(--space-1); color: var(--text); }
+.builder-formula { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: var(--type-small); }
+.builder-formula[aria-invalid='true'] { border-color: #c2410c; }
+.builder-formula__result { font-size: var(--type-caption); color: var(--muted); }
+.builder-formula__result[data-state='ok'] { color: #15803d; }
+.builder-formula__result[data-state='error'] { color: #b42318; }

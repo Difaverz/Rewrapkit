@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { PLAYER, slideTexts, slideVars } from '../../engine/copy';
 import { slideVisible, storyVars } from '../../engine/blocks';
-import { BlockSlide } from './BlockSlide';
+import { BlockSlide, withValues } from './BlockSlide';
 import type { CustomerStats, CustomSlide, Settings, SlideText, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
 import { customPalette, slideThemes, storyPalette } from './palette';
@@ -35,10 +35,10 @@ export function WrapPlayer({
 }: WrapPlayerProps) {
   type Entry = { id: string; text?: SlideText; custom?: CustomSlide };
   const custom = settings.customSlides;
-  const slides: Entry[] = custom
-    ? custom.filter((entry) => slideVisible(entry, stats)).map((entry) => ({ id: entry.id, custom: entry }))
-    : (storySlides ?? slideTexts(stats, settings, ctx)).map((text) => ({ id: text.id, text }));
   const vars = useMemo(() => storyVars(stats, slideVars(stats, settings, ctx)), [stats, settings, ctx]);
+  const slides: Entry[] = custom
+    ? custom.filter((entry) => slideVisible(entry, stats, withValues(vars, settings))).map((entry) => ({ id: entry.id, custom: entry }))
+    : (storySlides ?? slideTexts(stats, settings, ctx)).map((text) => ({ id: text.id, text }));
   const requestedPosition = startAt ? slides.findIndex(({ id }) => id === startAt) : -1;
   const [position, setPosition] = useState(() => Math.max(0, requestedPosition));
   const [started, setStarted] = useState(autoplay);

@@ -121,7 +121,8 @@ export interface CustomSlide {
   name: string;
   theme: SlideTheme;
   bgColorId?: string; // NamedColor id; wins over theme
-  show?: SlideShow;
+  show?: SlideShow; // older Wraps; `when` replaces it
+  when?: string; // formula: the slide shows only when it is true, e.g. {n} >= 5
   layout?: SlideLayout; // last layout preset applied (only a label)
   blocks: Block[];
 }

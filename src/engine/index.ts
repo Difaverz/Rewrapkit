@@ -30,3 +30,4 @@ export function loadDataset(text: string, confirmedMapping?: Mapping): Dataset {
   const stats = computeStats(normalized.rows, normalized.year);
   return { table, detect, mapping, normalized, stats };
 }
+export * from './formula';

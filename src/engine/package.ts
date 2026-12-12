@@ -146,6 +146,7 @@ function isCustomSlide(value: unknown): value is CustomSlide {
     && optionalId(value.bgColorId)
     && (value.layout === undefined || member(SLIDE_LAYOUTS, value.layout))
     && (value.show === undefined || member(slideShows, value.show))
+    && (value.when === undefined || (typeof value.when === 'string' && value.when.length <= 300))
     && Array.isArray(value.blocks) && value.blocks.length <= 40 && arrayOf(value.blocks, isBlock);
 }
 

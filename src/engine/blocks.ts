@@ -1,3 +1,4 @@
+import { formulaShows } from './formula';
 // Constructor model: slides built from positioned blocks (types.ts Block, CustomSlide).
 import { DEFAULT_SLIDES, fillTemplate, PERSONA_TEXT, SHARE_COPY } from './copy';
 import type { Block, BlockKind, CustomerStats, CustomSlide, Settings, SlideId, SlideShow, SlideTheme } from './types';
@@ -34,7 +35,7 @@ const unitTitles = { visits: 'You visited {n} times', orders: 'You ordered {n} t
 /** The standard story as editable block slides (the "Standard story" preset). */
 export function presetSlides(settings: Settings): CustomSlide[] {
   const slide = (id: SlideId, name: string, theme: SlideTheme, blocks: Block[], show?: SlideShow): CustomSlide =>
-    ({ id: newId(`s-${id}-`), name, theme, blocks, ...(show ? { show } : {}) });
+    ({ id: newId(`s-${id}-`), name, theme, blocks, ...(show ? { when: SHOW_FORMULAS[show] } : {}) });
   const totalSub = settings.businessType === 'orders' ? 'Worth {amount} in total' : DEFAULT_SLIDES.totaal.subtitle;
   return [
     slide('intro', 'Intro', 'ink', [
@@ -80,7 +81,21 @@ export function presetSlides(settings: Settings): CustomSlide[] {
   ];
 }
 
-export function slideVisible(slide: CustomSlide, stats: CustomerStats): boolean {
+/** The older "Show to" choices as formulas. */
+export const SHOW_FORMULAS: Record<SlideShow, string> = {
+  always: '',
+  regulars: '{n} >= 5',
+  top: '{n} >= 5 && {top} <= 30',
+  hasItem: '{item} != ""',
+};
+
+/** The slide's condition formula ('' = always shows). */
+export function slideFormula(slide: CustomSlide): string {
+  return slide.when ?? (slide.show ? SHOW_FORMULAS[slide.show] : '');
+}
+
+export function slideVisible(slide: CustomSlide, stats: CustomerStats, vars?: Record<string, string>): boolean {
+  if (slide.when !== undefined) return !slide.when.trim() || !vars || formulaShows(slide.when, vars);
   switch (slide.show) {
     case 'regulars': return !stats.lowActivity;
     case 'top': return !stats.lowActivity && stats.topPercent <= 30;

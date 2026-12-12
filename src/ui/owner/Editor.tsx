@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
 import type { CSSProperties, Dispatch, DragEvent, ReactNode, SetStateAction } from 'react';
 import {
-  alignBlocks, applyLayout, BUILDER, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
+  alignBlocks, applyLayout, BUILDER, evaluateFormula, formulaTruthy, slideFormula, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
   VARIABLE_NAMES,
 } from '../../engine';
 import type {
-  AlignMode, Block, BlockKind, CustomSlide, Dataset, NamedColor, NamedImage, NamedValue, Settings, SlideLayout, SlideShow, SlideTheme, WrapContext,
+  AlignMode, Block, BlockKind, CustomSlide, Dataset, NamedColor, NamedImage, NamedValue, Settings, SlideLayout, SlideTheme, WrapContext,
 } from '../../engine/types';
 import { BlockSlide, withValues } from '../player/BlockSlide';
 import { customPalette } from '../player/palette';
@@ -42,7 +42,6 @@ const alignModes: { mode: AlignMode; path: string }[] = [
 ];
 const valueName = (name: string) => name.replace(/[^A-Za-z0-9_]/g, '').replace(/^[^A-Za-z]+/, '').slice(0, 32);
 const themes = Object.keys(BUILDER.themes) as SlideTheme[];
-const shows = Object.keys(BUILDER.shows) as SlideShow[];
 
 function readImage(file: File | undefined, done: (url: string) => void) {
   if (!file || !acceptsLogo(file)) return;
@@ -509,12 +508,43 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                           {colors.map((color) => <option key={color.id} value={`color:${color.id}`}>{color.name}</option>)}
                         </select>
                       </label>
-                      <label className="builder-field builder-field--wide">
-                        <span>{BUILDER.show}</span>
-                        <select className="owner-field" value={slide.show ?? 'always'} onChange={(event) => updateSlide(slide.id, { show: event.currentTarget.value as SlideShow })}>
-                          {shows.map((show) => <option key={show} value={show}>{BUILDER.shows[show]}</option>)}
-                        </select>
-                      </label>
+                      <div className="builder-field builder-field--wide builder-condition">
+                        <label className="builder-check">
+                          <input type="checkbox" checked={slideFormula(slide) !== '' || slide.when !== undefined} onChange={(event) => {
+                            updateSlide(slide.id, event.currentTarget.checked ? { when: slideFormula(slide), show: undefined } : { when: undefined, show: undefined });
+                          }} />
+                          {BUILDER.onlyShowWhen}
+                        </label>
+                        {(slideFormula(slide) !== '' || slide.when !== undefined) && (() => {
+                          const formula = slideFormula(slide);
+                          let result: string = BUILDER.formulaHint;
+                          let state: 'ok' | 'off' | 'error' | undefined;
+                          if (formula.trim()) {
+                            try {
+                              const shown = formulaTruthy(evaluateFormula(formula, vars));
+                              result = shown ? BUILDER.formulaShown : BUILDER.formulaHidden;
+                              state = shown ? 'ok' : 'off';
+                            } catch (error) {
+                              result = fillTemplate(BUILDER.formulaError, { error: error instanceof Error ? error.message : String(error) });
+                              state = 'error';
+                            }
+                          }
+                          return (
+                            <>
+                              <input
+                                className="owner-field builder-formula"
+                                aria-label={BUILDER.onlyShowWhen}
+                                aria-invalid={state === 'error'}
+                                spellCheck={false}
+                                placeholder={BUILDER.formulaPlaceholder}
+                                value={formula}
+                                onChange={(event) => updateSlide(slide.id, { when: event.currentTarget.value, show: undefined })}
+                              />
+                              <span className="builder-formula__result" data-state={state} role="status">{result}</span>
+                            </>
+                          );
+                        })()}
+                      </div>
                     </div>
                     {current && selectedIds.length > 0 && (
                       <div className="builder-align" role="toolbar" aria-label={BUILDER.alignTitle}>

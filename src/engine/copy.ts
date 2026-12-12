@@ -170,6 +170,12 @@ export const BUILDER = {
   alignTitle: 'Align',
   alignHint: 'Shift-click blocks to align them to each other.',
   alignModes: { left: 'Align left', hcenter: 'Align centre', right: 'Align right', top: 'Align top', vcenter: 'Align middle', bottom: 'Align bottom', distributeH: 'Spread across', distributeV: 'Spread down' },
+  onlyShowWhen: 'Only show when',
+  formulaPlaceholder: '{n} >= 5',
+  formulaHint: 'Maths and comparisons with values, e.g. {n} >= 5 && {top} <= 30. True shows the slide, false hides it.',
+  formulaShown: 'Example customer: shown',
+  formulaHidden: 'Example customer: hidden',
+  formulaError: 'Cannot read this: {error}. The slide shows until it is fixed.',
   closeSlide: 'Close slide',
   openSlide: 'Open slide',
 } as const;
