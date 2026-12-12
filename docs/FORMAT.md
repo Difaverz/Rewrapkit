@@ -94,7 +94,7 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | --- | --- | --- |
 | `colors` | `id`, `name`, `value` strings | Up to 40 entries. Names have up to 40 characters. Values are `#RRGGBB`. |
 | `images` | `id`, `name`, `src` strings | Up to 20 entries. Each `src` is a non-empty image data URL with the same format and size limit as block images. |
-| `backgrounds` | `id`, `name`, `src` strings | Up to 20 entries. The image data URL follows the block-image size limit and may also use `image/gif`. |
+| `backgrounds` | `id`, `name`, `src` strings | Up to 20 entries. Each `src` follows the same format and size limit as block images. |
 | `audio` | `id`, `name`, `src` strings | Up to five entries. Each `src` is a base64 `data:audio/` URL of under 2,000,000 characters, with subtype `mpeg`, `mp3`, `wav`, `ogg`, `mp4` or `aac`. |
 | `musicId` | String | ID of the named story audio, up to 64 characters. Without it, the player can use the default track. |
 | `values` | `id`, `name`, `value` strings | Up to 60 entries. Names start with an ASCII letter and contain up to 32 ASCII letters, digits or underscores. Values have up to 200 characters. Use `{name}` to refer to the value in block text. |
@@ -106,7 +106,9 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `bgColorId` | Optional string, up to 64 characters | ID of the named colour used as the background, overriding the theme background |
 | `bgImageId` | Optional string, up to 64 characters | ID of a named background image or GIF drawn over the background colour |
 | `layout` | Optional `center`, `top`, `bottom`, `stat`, `imageTop`, `imageFull` or `chart` | Last layout preset applied. The block positions define the rendered arrangement. |
-| `show` | Optional visibility rule | `always` or omitted shows the slide to everyone. `regulars` requires at least five activity rows. `top` requires at least five rows and `topPercent <= 30`. `hasItem` requires a favourite item. |
+| `transition` | Optional `none`, `fade`, `slide` or `zoom` | Slide entrance, default `fade` |
+| `when` | Optional formula string of up to 300 characters | Show the slide when the formula is truthy. An empty string shows it to everyone. Takes precedence over `show`. |
+| `show` | Optional legacy visibility rule | `always` or omitted shows the slide to everyone. `regulars` requires at least five activity rows. `top` requires at least five rows and `topPercent <= 30`. `hasItem` requires a favourite item. |
 | `blocks` | Array of `Block` objects | Elements on the slide |
 
 | `Block` field | Type | Meaning |
@@ -114,24 +116,28 @@ When `settings.customSlides` is present, the player uses it in place of `custome
 | `id` | String | Block identifier |
 | `kind` | `text`, `number`, `chart`, `image`, `qr`, `icon`, `share` or `shape` | Content to render |
 | `x`, `y`, `w`, `h` | Finite numbers from −50 to 150 | Position and dimensions on the 9:16 slide. `x` and `w` are percentages of slide width. `y` and `h` are percentages of slide height. The origin is the top left. |
-| `text` | Optional string, up to 500 characters | Text or number template with `{variables}` |
+| `text` | Optional string, up to 500 characters | Template with `{variables}` for text, number, QR content or a share label |
 | `size` | Optional finite number from 0.5 to 80 | Font size as a percentage of slide width |
 | `weight` | Optional integer from 100 to 900 | Font weight |
 | `align` | Optional `left`, `center` or `right` | Text alignment |
 | `color` | Optional `#RRGGBB` string or empty string | Text colour. Empty uses the theme colour. |
 | `colorId` | Optional string, up to 64 characters | ID of the named text colour, overriding `color` |
 | `italic`, `uppercase` | Optional booleans | Text styling |
-| `src` | Optional image data URL or empty string | PNG, JPEG or SVG. The URL must be under 1,400,000 UTF-8 bytes. Empty or omitted uses the business logo. |
+| `src` | Optional image data URL or empty string | PNG, JPEG, SVG or GIF. The URL must be under 1,400,000 UTF-8 bytes. Empty or omitted uses the business logo. |
 | `imageId` | Optional string, up to 64 characters | ID of the named image, overriding `src` |
 | `rotation`, `opacity` | Optional numbers | Block rotation from −360° to 360° and opacity from 0 to 1 |
+| `anim` | Optional `none`, `fade`, `rise`, `pop`, `slide`, `zoom` or `wipe` | Block entrance, default `rise`. `none` also disables number count-up and chart growth. |
+| `animMs` | Optional number from 100 to 5000 | Entrance duration in milliseconds, default 600 (1200 for numbers and charts) |
+| `animDelay` | Optional number from 0 to 5000 | Entrance delay in milliseconds, default 120 plus 90 times the zero-based block index |
 | `shape` | Optional `rect`, `ellipse`, `triangle` or `line` | Geometry for a shape block |
 | `fill`, `stroke` | Optional `#RRGGBB` strings or empty strings | Shape fill and border. Empty omits that paint. |
 | `fillColorId`, `strokeColorId` | Optional strings, up to 64 characters | Named colour IDs that override `fill` and `stroke` |
 | `strokeWidth`, `radius` | Optional numbers | Border width from 0 to 20 percent of slide width. Rectangle corner radius from 0 to 50 percent of its shorter side. |
 | `chartType` | Optional `bar`, `line`, `area` or `donut` | Chart style, default `bar` |
 | `chartData` | Optional `months`, `weekdays` or `dayparts` | Monthly counts (default), Monday-first weekday counts or activity shares before 9, from 9 to 19, and from 19 onward. Missing data gives an empty series. |
+| `chartValues`, `chartLabels` | Optional booleans | Show chart values on bars, points or segments (default `false`) and axis or legend labels (default `true`) |
 
-Block text accepts `{firstName}`, `{year}`, `{business}`, `{n}`, `{perWeek}`, `{amount}`, `{item}`, `{topItemCount}`, `{month}`, `{topMonthCount}`, `{weekday}`, `{streak}`, `{pct}`, `{personaTitle}`, `{personaText}`, `{rank}`, `{top}`, `{rankTitle}`, `{totalCustomers}`, `{reward}` and `{code}`. The player resolves these from customer and business data. `settings.examples` applies only to the editor preview.
+Block text accepts `{firstName}`, `{year}`, `{business}`, `{n}`, `{count}`, `{perWeek}`, `{amount}`, `{item}`, `{topItemCount}`, `{month}`, `{topMonthCount}`, `{weekday}`, `{streak}`, `{pct}`, `{personaTitle}`, `{personaText}`, `{rank}`, `{top}`, `{rankTitle}`, `{totalCustomers}`, `{reward}` and `{code}`. The player resolves these from customer and business data. `settings.examples` applies only to the editor preview. [AI design guide](AI-GUIDE.md)
 
 ## Customer CSV
 
