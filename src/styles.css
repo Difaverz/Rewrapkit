@@ -999,16 +999,15 @@ textarea.owner-field { resize: vertical; }
 .builder {
   --phone-height: calc(100dvh - var(--topbar-size) - 2 * var(--space-4));
   display: grid;
-  grid-template-columns: auto minmax(22rem, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
+/* Left half: the phone, centred. 3D and flat show the screen at the same size (Phone3D's phoneScreen). */
 .builder__phone { position: sticky; top: var(--space-4); height: var(--phone-height); display: grid; place-items: center; }
-.builder__phone[data-view='flat'] { aspect-ratio: 9 / 16; }
-.builder__phone[data-view='3d'] { aspect-ratio: 5 / 8; }
 .builder__phone3d { width: 100%; height: 100%; }
-.builder-stage { width: 100%; height: 100%; }
-.builder__phone[data-view='flat'] .builder-stage .story-frame { width: 100%; height: 100%; max-width: none; border-radius: 1.5rem; box-shadow: 0 0 0 1px var(--line); }
+.builder__phone[data-view='flat'] .builder-stage { width: auto; height: var(--screen-h); aspect-ratio: var(--screen-aspect); }
+.builder__phone[data-view='flat'] .builder-stage .story-frame { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border-radius: 13% / 6%; box-shadow: 0 0 0 1px var(--line); }
 .builder-stage__empty { position: absolute; inset: auto 10% 45%; margin: 0; text-align: center; font-size: 4cqw; opacity: .7; pointer-events: none; }
 
 .builder__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); min-width: 0; padding-bottom: var(--space-7); }
@@ -1058,7 +1057,7 @@ textarea.owner-field { resize: vertical; }
 
 @media (max-width: 52rem) {
   .builder { grid-template-columns: minmax(0, 1fr); }
-  .builder__phone { position: static; height: min(70dvh, 36rem); justify-self: center; }
+  .builder__phone { position: static; height: min(70dvh, 36rem); }
   .owner-topbar__inner:has(.owner-topbar__actions) { grid-template-columns: minmax(0, 1fr); }
   .owner-topbar__actions { padding-bottom: var(--space-2); }
 }

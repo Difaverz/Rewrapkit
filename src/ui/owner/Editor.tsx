@@ -6,7 +6,7 @@ import {
 import type { Block, BlockKind, CustomSlide, Dataset, Settings, SlideShow, SlideTheme, WrapContext } from '../../engine/types';
 import { BlockSlide, blockVars } from '../player/BlockSlide';
 import { storyPalette } from '../player/palette';
-import { Phone3D } from '../player/Phone3D';
+import { Phone3D, phoneScreen } from '../player/Phone3D';
 import { BrandFields } from './BrandFields';
 import { acceptsLogo } from './editorSettings';
 import '../player/player.css';
@@ -274,7 +274,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
 
   return (
     <section className="builder" aria-label={EDITOR.title}>
-      <div className="builder__phone" data-view={view}>
+      <div className="builder__phone" data-view={view} style={{ '--screen-h': `${phoneScreen.heightShare * 100}%`, '--screen-aspect': phoneScreen.aspect } as CSSProperties}>
         {view === '3d' ? <Phone3D className="builder__phone3d">{frame}</Phone3D> : frame}
       </div>
 

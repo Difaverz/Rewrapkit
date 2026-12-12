@@ -115,6 +115,9 @@ interface Phone3DProps {
   className?: string;
 }
 
+/** On-screen size of the 3D phone's screen: share of the host height, and width/height. Updated when the model loads. */
+export const phoneScreen = { heightShare: 0.822, aspect: 0.46 };
+
 let modelBuffer: Promise<ArrayBuffer> | null = null;
 const modelUrl = () => new URL(`${import.meta.env.BASE_URL}models/iphone.glb`, document.baseURI);
 
@@ -327,6 +330,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
         // The screen mesh includes the black bezel: inset the live content so the bezel stays visible.
         const contentWidth = size.x * 0.995;
         const contentHeight = size.y * 0.997;
+        phoneScreen.heightShare = 0.85 * contentHeight / bounds.y; // camera frames the body at 85% of the host height
+        phoneScreen.aspect = contentWidth / contentHeight;
         screenElement.style.width = `${screenPixelWidth}px`;
         screenElement.style.height = `${screenPixelWidth * contentHeight / contentWidth}px`;
         screenObject = new CSS3DObject(screenElement);
