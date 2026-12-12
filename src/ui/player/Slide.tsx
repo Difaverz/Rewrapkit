@@ -4,7 +4,7 @@ import { fillTemplate, formatNumber, MONTHS, PLAYER, SHARE_COPY } from '../../en
 import type { CustomerStats, Persona, Settings, SlideText, WrapContext } from '../../engine/types';
 import { ShareCard } from './ShareCard';
 
-const personaPaths: Record<Persona, string> = {
+export const personaPaths: Record<Persona, string> = {
   vroegeVogel: 'M2 19h20M6 17a6 6 0 0 1 12 0M12 3v3M4.2 9.2l2 2m13.6-2-2 2',
   nachtuil: 'M20.9 14.7A9.1 9.1 0 0 1 9.3 3.1a9.1 9.1 0 1 0 11.6 11.6Z',
   weekendStrijder: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3-2v4m8-4v4M3 10h18m-9 5h1m4 0h1m-6 3h1m4 0h1',
@@ -22,7 +22,7 @@ interface SlideProps {
   rewardSlot?: ReactNode;
 }
 
-function AnimatedCount({ count, active }: { count: number; active: boolean }) {
+export function AnimatedCount({ count, active }: { count: number; active: boolean }) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ function AnimatedCount({ count, active }: { count: number; active: boolean }) {
   );
 }
 
-function MonthChart({ stats }: { stats: CustomerStats }) {
+export function MonthChart({ stats }: { stats: CustomerStats }) {
   const maximum = Math.max(1, ...stats.months);
   return (
     <div className="story-months" aria-hidden="true">

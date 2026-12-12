@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode, SetStateAction } from 'react';
-import { DEFAULT_SETTINGS, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
+import { BUILDER, DEFAULT_SETTINGS, emptySlide, fillTemplate, loadDataset, UI, WORKSPACE } from './engine';
 import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, SavedWrap, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
 import { Editor } from './ui/owner/Editor';
+import type { EditorView } from './ui/owner/Editor';
 import { ExportTab } from './ui/owner/ExportTab';
 import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
@@ -40,7 +41,8 @@ const tabs: { id: WrapTab; label: string }[] = [
   { id: 'export', label: WORKSPACE.export },
 ];
 
-function OwnerLayout({ step, active, storageError, children }: {
+function OwnerLayout({ step, active, storageError, children, actions }: {
+  actions?: ReactNode;
   step?: 'new' | 'columns';
   active?: { wrap: SavedWrap; tab: WrapTab };
   storageError: boolean;
@@ -77,6 +79,7 @@ function OwnerLayout({ step, active, storageError, children }: {
               ))}
             </nav>
           )}
+          {actions && <div className="owner-topbar__actions">{actions}</div>}
         </div>
       </header>
       <div className="owner-layout__content">
@@ -183,6 +186,14 @@ export default function App() {
     if (route.page === 'columns' && !draft) window.location.replace('#/new');
   }, [route.page, draft]);
 
+  const [editorView, setEditorView] = useState<EditorView>('flat');
+  const [savedFlash, setSavedFlash] = useState(false);
+  function saveNow() {
+    changeWraps(currentWraps.current);
+    setSavedFlash(true);
+    window.setTimeout(() => setSavedFlash(false), 2000);
+  }
+
   function changeWraps(next: SavedWrap[], debounce = false) {
     window.clearTimeout(saveTimer.current);
     saveTimer.current = undefined;
@@ -214,7 +225,7 @@ export default function App() {
   // WordPress-style start: a working Wrap right away, filled with sample customers; real data comes later in Data.
   function createBlank() {
     const { gym } = examples;
-    createAndOpen({ name: WORKSPACE.untitled, csvName: gym.name, csvText: gym.text, mapping: loadDataset(gym.text).detect.mapping, settings: DEFAULT_SETTINGS }, 'design');
+    createAndOpen({ name: WORKSPACE.untitled, csvName: gym.name, csvText: gym.text, mapping: loadDataset(gym.text).detect.mapping, settings: { ...DEFAULT_SETTINGS, customSlides: [emptySlide(fillTemplate(BUILDER.slideN, { n: '1' }))] } }, 'design');
   }
 
   function replaceData(id: string, details: Pick<NewWrap, 'csvName' | 'csvText' | 'mapping'>) {
@@ -284,7 +295,19 @@ export default function App() {
     }
     if (route.page === 'workspace' && openWrap && dataset) {
       return (
-        <OwnerLayout active={{ wrap: openWrap, tab: route.tab }} storageError={storageError}>
+        <OwnerLayout active={{ wrap: openWrap, tab: route.tab }} storageError={storageError} actions={route.tab === 'design' && (
+          <>
+            <div className="builder-switch" role="group" aria-label={BUILDER.viewLabel}>
+              {(['3d', 'flat'] as const).map((mode) => (
+                <button key={mode} type="button" aria-pressed={editorView === mode} onClick={() => setEditorView(mode)}>
+                  {mode === '3d' ? BUILDER.view3d : BUILDER.viewFlat}
+                </button>
+              ))}
+            </div>
+            <span className="builder-saved" aria-live="polite">{savedFlash ? BUILDER.saved : ''}</span>
+            <button type="button" className="pill pill--primary" onClick={saveNow}>{BUILDER.save}</button>
+          </>
+        )}>
           {route.tab === 'customers' && isSample(openWrap) && (
             <p className="owner-sample-banner">
               {WORKSPACE.sampleBanner} <a href={wrapHref(openWrap.id, 'data')}>{WORKSPACE.sampleBannerLink}</a>
@@ -305,7 +328,7 @@ export default function App() {
             <CustomerList key={openWrap.id} wrapId={openWrap.id} customers={dataset.stats.customers} businessType={openWrap.settings.businessType} />
           )}
           {route.tab === 'design' && (
-            <Editor key={openWrap.id} wrapId={openWrap.id} dataset={dataset} settings={openWrap.settings} onSettingsChange={(settings) => changeSettings(openWrap.id, settings)} />
+            <Editor key={openWrap.id} wrapId={openWrap.id} dataset={dataset} settings={openWrap.settings} view={editorView} onSettingsChange={(settings) => changeSettings(openWrap.id, settings)} />
           )}
           {route.tab === 'export' && <ExportTab key={openWrap.id} wrap={openWrap} dataset={dataset} />}
         </OwnerLayout>

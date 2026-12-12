@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
-import { PLAYER, slideTexts } from '../../engine/copy';
-import type { CustomerStats, Settings, SlideId, SlideText, WrapContext } from '../../engine/types';
+import { PLAYER, slideTexts, slideVars } from '../../engine/copy';
+import { slideVisible, storyVars } from '../../engine/blocks';
+import { BlockSlide } from './BlockSlide';
+import type { CustomerStats, CustomSlide, Settings, SlideText, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
 import { slideThemes, storyPalette } from './palette';
 import './player.css';
@@ -11,7 +13,7 @@ interface WrapPlayerProps {
   settings: Settings;
   ctx: WrapContext;
   preview?: boolean;
-  startAt?: SlideId;
+  startAt?: string;
   storySlides?: SlideText[];
   autoplay?: boolean;
   muted?: boolean;
@@ -31,7 +33,12 @@ export function WrapPlayer({
   stats, settings, ctx, preview = false, startAt, storySlides,
   autoplay = false, muted: audioDisabled = false, keyboardScope = 'window', onShare, rewardSlot, onExit,
 }: WrapPlayerProps) {
-  const slides = storySlides ?? slideTexts(stats, settings, ctx);
+  type Entry = { id: string; text?: SlideText; custom?: CustomSlide };
+  const custom = settings.customSlides;
+  const slides: Entry[] = custom
+    ? custom.filter((entry) => slideVisible(entry, stats)).map((entry) => ({ id: entry.id, custom: entry }))
+    : (storySlides ?? slideTexts(stats, settings, ctx)).map((text) => ({ id: text.id, text }));
+  const vars = useMemo(() => storyVars(stats, slideVars(stats, settings, ctx)), [stats, settings, ctx]);
   const requestedPosition = startAt ? slides.findIndex(({ id }) => id === startAt) : -1;
   const [position, setPosition] = useState(() => Math.max(0, requestedPosition));
   const [started, setStarted] = useState(autoplay);
@@ -133,7 +140,7 @@ export function WrapPlayer({
     brand: storyPalette(settings.brandColor, 'brand'),
     tint: storyPalette(settings.brandColor, 'tint'),
   }), [settings.brandColor]);
-  const palette = palettes[slide ? slideThemes[slide.id] : 'ink'];
+  const palette = palettes[slide?.custom ? slide.custom.theme : slide?.text ? slideThemes[slide.text.id] : 'ink'];
   return (
     <div className={`wrap-stage ${preview ? 'wrap-stage--preview' : 'wrap-stage--standalone'}`}>
       <div
@@ -192,8 +199,10 @@ export function WrapPlayer({
             )}
           </div>
         </header>
-        {slide ? (
-          <Slide key={slide.id} slide={slide} stats={stats} settings={settings} ctx={ctx} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
+        {slide?.custom ? (
+          <BlockSlide key={slide.id} slide={slide.custom} vars={vars} stats={stats} settings={settings} ctx={ctx} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
+        ) : slide?.text ? (
+          <Slide key={slide.id} slide={slide.text} stats={stats} settings={settings} ctx={ctx} active={playing} onShare={onShare} rewardSlot={rewardSlot} />
         ) : <p className="story-frame__empty">{PLAYER.noSlides}</p>}
         {slide && !playing && (
           <div className="story-start">

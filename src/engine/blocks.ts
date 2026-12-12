@@ -9,7 +9,7 @@ export function newId(prefix: string): string {
 }
 
 const blockDefaults: Record<BlockKind, Omit<Block, 'id' | 'kind'>> = {
-  text: { x: 8, y: 40, w: 84, h: 14, text: 'New text', size: 8, weight: 700, align: 'left' },
+  text: { x: 8, y: 56, w: 84, h: 14, text: 'New text', size: 8, weight: 700, align: 'left' },
   number: { x: 8, y: 22, w: 84, h: 26, text: '{n}', size: 32, weight: 900, align: 'left' },
   chart: { x: 8, y: 20, w: 84, h: 30 },
   image: { x: 30, y: 20, w: 40, h: 22 },
