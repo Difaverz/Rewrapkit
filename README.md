@@ -50,6 +50,10 @@ claude mcp add rewrapkit -- node /absolute/path/to/rewrapkit/mcp/dist/mcp/src/in
 
 See [MCP usage](mcp/README.md) for tool arguments.
 
+## Use it in your website or app
+
+Render a Wrap package with the `<rewrap-story>` web component or build packages with the standalone engine module. [Embedding guide](docs/EMBED.md)
+
 ## CSV requirements
 
 - Use UTF-8 with a header row and one row per visit, order or booking. Comma, semicolon and tab delimiters are detected automatically.

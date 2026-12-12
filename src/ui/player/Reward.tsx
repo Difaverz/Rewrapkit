@@ -37,11 +37,11 @@ export function QrImage({ url, width, margin }: QrImageProps) {
   );
 }
 
-export function RewardQr({ code }: { code: string }) {
-  const url = `${location.origin}${location.pathname}#/reward/${encodeURIComponent(code)}`;
+export function RewardQr({ code, rewardUrl }: { code: string; rewardUrl?: string | null }) {
+  const url = rewardUrl === undefined ? `${location.origin}${location.pathname}#/reward/${encodeURIComponent(code)}` : rewardUrl;
   return (
     <div className="reward-qr">
-      <QrImage key={url} url={url} width={480} margin={1} />
+      {url && <QrImage key={url} url={url} width={480} margin={1} />}
       <p>{fillTemplate(SHARE_COPY.code, { code })}</p>
     </div>
   );

@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-engine/
+public/embed/
 mcp/node_modules/
 mcp/dist/
 .env*
