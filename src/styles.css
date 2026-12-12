@@ -488,3 +488,5 @@ textarea.owner-field { resize: vertical; }
   .owner-layout :is(.pill, .upload__drop):active { transform: none; }
   .upload__error { animation: none; }
 }
+
+.owner-customers__action .pill { white-space: nowrap; }
