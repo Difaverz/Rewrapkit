@@ -1,0 +1,230 @@
+.share-card {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  box-sizing: border-box;
+  width: 1080px;
+  height: 1920px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  overflow: hidden;
+  padding: 104px 86px 88px;
+  color: #fff8f4;
+  background:
+    radial-gradient(ellipse at 98% 7%, #ff8a7b86 0%, transparent 36%),
+    radial-gradient(ellipse at 95% 47%, #16112a99 0%, transparent 60%),
+    linear-gradient(158deg, var(--share-brand, #7c3aed) 0%, #211239 61%, #120d20 100%);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.share-card__header {
+  display: grid;
+  justify-items: start;
+  gap: 34px;
+}
+
+.share-card__logo {
+  width: auto;
+  height: auto;
+  max-width: 260px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.share-card__header h1,
+.share-card__total p,
+.share-card__highlights li > span,
+.share-card__footer {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.share-card__header h1 {
+  margin: 0;
+  font-size: 84px;
+  line-height: 1;
+  letter-spacing: -.06em;
+  font-weight: 850;
+  -webkit-line-clamp: 3;
+}
+
+.share-card__total strong {
+  display: block;
+  color: #ffd2b2;
+  font-size: 244px;
+  font-weight: 900;
+  letter-spacing: -.09em;
+  line-height: .96;
+  font-variant-numeric: tabular-nums;
+}
+
+.share-card__total p {
+  margin: 22px 0 0;
+  font-size: 54px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-weight: 700;
+}
+
+.share-card__highlights {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.share-card__highlights li {
+  padding: 27px 32px;
+  border: 2px solid #fff3fe47;
+  border-radius: 30px;
+  background: #fff3fe19;
+  font-size: 43px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.share-card__footer {
+  border-top: 2px solid #fff3fe50;
+  padding-top: 30px;
+  color: #f0d7ef;
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.share-qr-image {
+  box-sizing: border-box;
+  display: block;
+  width: min(100%, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: .9rem;
+  padding: .5rem;
+  background: #fff;
+}
+
+.share-qr-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.reward-qr {
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  text-align: center;
+}
+
+.reward-qr p {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.jury-qr {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: .9rem;
+  max-width: 100%;
+  padding: .55rem .85rem .55rem .55rem;
+  border: 1px solid #f9d1ff38;
+  border-radius: 1.2rem;
+  background: #21142cdd;
+  color: #fff8f4;
+  text-decoration: none;
+}
+
+.jury-qr:hover { border-color: #ffbbdf; }
+
+.jury-qr .share-qr-image {
+  flex: 0 0 5.25rem;
+  width: 5.25rem;
+  padding: .15rem;
+  border-radius: .7rem;
+}
+
+.jury-qr__copy {
+  display: grid;
+  gap: .15rem;
+  text-align: left;
+}
+
+.jury-qr__copy > span {
+  color: #e4d3e9;
+  font-size: .88rem;
+}
+
+.app:has(> .reward-page) { padding: 0; }
+
+.reward-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 6vw, 4rem);
+  color: #fff8f4;
+  background:
+    radial-gradient(ellipse at 87% 2%, #fe887b83, transparent 48%),
+    linear-gradient(155deg, var(--share-brand, #7c3aed), #211239 61%, #120d20);
+}
+
+.reward-page__content {
+  width: min(100%, 44rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reward-page__business {
+  margin: 0 0 .7rem;
+  color: #fff0fb;
+  font-weight: 750;
+}
+
+.reward-page__content h1 {
+  margin: 0 0 clamp(1.5rem, 5vw, 3rem);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 850;
+  letter-spacing: -.065em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.reward-page__ticket {
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  border: 2px dashed #e2bef2;
+  border-radius: 1.35rem;
+  background: #fff8f4;
+  color: #211239;
+  box-shadow: 0 1.4rem 4rem #10091b70;
+}
+
+.reward-page__ticket strong {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: clamp(1.65rem, 6vw, 3.65rem);
+  line-height: 1;
+}
+
+.reward-page__ticket span {
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  background: #c9f6d4;
+  color: #17482c;
+  font-weight: 750;
+}
+
+.reward-page__instruction {
+  margin: 1.1rem 0 0;
+  color: #f3def3;
+}

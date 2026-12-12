@@ -198,3 +198,10 @@ export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapCo
   }
   return slides;
 }
+
+export const SHARE = {
+  juryTitle: 'Scan maar mee',
+  juryHint: 'Open de Wrapped van Lotte op je gsm',
+  rewardValid: 'Geldig',
+  rewardInstruction: 'Toon dit aan de balie.',
+} as const;
