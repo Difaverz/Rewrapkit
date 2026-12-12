@@ -69,7 +69,7 @@ The local MCP server (`mcp/`) gives Claude everything it needs to design a Wrap 
 `get_design_guide` (the full format and design rules, [docs/AI-GUIDE.md](docs/AI-GUIDE.md)), `get_variables` (every variable with real values and lengths), `lint_wrap` (format errors plus layout warnings: overflowing text, overlaps, low contrast, unknown variables, slides nobody sees), `preview_wrap` (one customer's story as it will play) and `write_wrap_package` (saves to `public/ai/` and returns a link like `http://localhost:5174/#/load/ai/<name>.json`). Opening that link loads the Wrap straight into the Design tab, so Claude can look at every slide in a browser and fix what it sees. Loading the same file again updates that Wrap instead of adding a copy.
 
 ```
-claude mcp add wrapped -- node <project>/mcp/dist/index.js
+claude mcp add wrapped -- node <project>/mcp/dist/mcp/src/index.js
 ```
 
 ## Use it in your website or app

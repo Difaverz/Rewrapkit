@@ -43,6 +43,10 @@ through our MCP while the UI stays open, so the person watches it happen.
 | 29 | Shapes (rectangle, ellipse, triangle, line) with fill, border, corners | done | Ivan 14:00. |
 | 30 | Chart block: bars, line, area, donut over months, weekdays, time of day | done | Ivan 14:00. Codex 018. |
 | 31 | Entrance animation per block (or none) and transition per slide | done | Ivan 14:05. |
+| 32 | Count-up with speed and delay; charts rise from the x-axis, donut opens; value labels on charts | done | Ivan 14:30. |
+| 33 | AI-native authoring: MCP design guide, variables, lint, preview, write package + #/load link to see it in the app | done | Ivan 14:30. Codex 019. |
+| 34 | All images can be GIFs | done | Ivan 14:30. |
+| 35 | Home: 3D phone looping 3 story slides; New / Open file; last 5 Wraps | done | Ivan 14:40. |
 
 ## Design
 

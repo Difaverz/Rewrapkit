@@ -1,4 +1,4 @@
-# STATUS (14:25) · last tag demo-ok-11 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
+# STATUS (14:50) · last tag demo-ok-15 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
 
 Done: engine + tests (18), English tool UI, editor, story player + palette, share card, reward QR, jury QR, 3D phone,
 Wrap package / CSV / settings export (engine), README, docs/FORMAT.md, MCP server (4 tools),
@@ -14,5 +14,5 @@ embed kit (demo-ok-2), owner visual pass (demo-ok-3), slide constructor: blocks,
 | P5 | Demo prep: video recording (#/showcase + real flow), pitch text, final deploy demo-ok-N | Ivan + Claude | 15:30 | video recorded, link live |
 | -- | 15:30 feature freeze · 15:50 stop building | | | |
 
-Doing: nothing queued. Constructor v3 (General data tab, backgrounds, audio, shapes, charts, snapping, animations, transitions, slide formulas) = demo-ok-11, pushed to GitHub.
+Doing: nothing queued. demo-ok-15: animations (count-up speed, chart rise, donut sweep, values), AI authoring via MCP + #/load, GIF images, new home with 3D phone. All pushed.
 Known issues: none open. Not yet tested on a real phone.

@@ -252,6 +252,7 @@ export const WORKSPACE = {
   duplicateName: '{name} copy',
   sampleName: '{name} sample',
   untitled: 'Untitled Wrap',
+  loadedName: 'AI · {file}',
   data: 'Data',
   dataTitle: 'Customer data',
   dataSample: 'This Wrap shows sample customers. Upload your own CSV to make it yours. Your design and texts stay.',

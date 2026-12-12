@@ -251,10 +251,11 @@ export default function App() {
         if (!live) return;
         const pkg = parsePackage(value);
         if (!pkg?.source) throw new Error('invalid');
-        const name = pkg.source.name.replace(/\.csv$/i, '').trim() || WORKSPACE.untitled;
+        // Named after the file, so a loaded file only ever updates its own Wrap, never one the owner made.
+        const name = fillTemplate(WORKSPACE.loadedName, { file: route.path.split('/').pop()?.replace(/\.json$/, '') ?? '' });
         const details = { name, csvName: pkg.source.name, csvText: pkg.source.csv, mapping: pkg.mapping, settings: pkg.settings };
         // Loading the same file again updates that Wrap instead of adding copies.
-        const existing = currentWraps.current.find((wrap) => wrap.name === name && wrap.csvName === details.csvName);
+        const existing = currentWraps.current.find((wrap) => wrap.name === name);
         if (!existing) { createAndOpen(details, 'design'); return; }
         changeWraps(currentWraps.current.map((wrap) => wrap.id === existing.id ? { ...updateWrap(wrap, details.settings), csvText: details.csvText, mapping: details.mapping } : wrap));
         window.location.replace(wrapHref(existing.id, 'design'));
