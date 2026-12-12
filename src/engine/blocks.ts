@@ -17,6 +17,7 @@ const blockDefaults: Record<BlockKind, Omit<Block, 'id' | 'kind'>> = {
   qr: { x: 25, y: 18, w: 50, h: 30 },
   icon: { x: 8, y: 18, w: 40, h: 24 },
   share: { x: 18, y: 12, w: 64, h: 62 },
+  shape: { x: 30, y: 30, w: 40, h: 22, shape: 'rect', fill: '#ffffff', stroke: '', strokeWidth: 1, radius: 8 },
 };
 
 export function newBlock(kind: BlockKind, patch: Partial<Block> = {}): Block {
