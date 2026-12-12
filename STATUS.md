@@ -1,9 +1,16 @@
-# STATUS
+# STATUS (12:08) · last tag demo-ok-0 · pipeline below is the plan; new ideas go to IDEAS.md, not into the pipeline
 
-Step: M3 merged, waiting for Ivan screen check, then FIRST DEPLOY (demo-ok-1)
-Last tag: demo-ok-0
-Done: M0 skeleton, M1 engine+upload, M2 mapping+list, M3 player+share+reward+jury QR
-Doing: Ivan checks player on screen + phone
-Next: M2 owner flow
-Known issues: none
-Note: @types/node added (tests read CSVs with fs)
+Done: engine + tests (18), English tool UI, editor, story player + palette, share card, reward QR, jury QR, 3D phone,
+Wrap package / CSV / settings export (engine), README, docs/FORMAT.md, MCP server (4 tools).
+
+## Pipeline (one step at a time; each ends with a browser check + commit + tag)
+| # | Step | Who | Target | Done when |
+|---|---|---|---|---|
+| P1 | Workspace: Wraps list, tabs, export/import wired to the real engine | Codex 013 + Claude integrates | 12:40 | New Wrap -> export JSON/CSV -> import works in browser |
+| P2 | FIRST DEPLOY: tag demo-ok-1, Ivan deploys to Netlify, test on phone | Claude tags, Ivan deploys | 13:00 | public link opens Lotte on a phone |
+| P3 | Slide look: Ivan picks A/B/C from the canvas, applied to player + share card | Codex | 13:45 | all 8 slides match the pick, no clipping, phone check |
+| P4 | Robustness pass: bad CSV, missing columns, 1 customer, big file, empty states | Claude | 14:30 | every error says what to do; no blank screens |
+| P5 | Demo prep: video recording (#/showcase + real flow), pitch text, final deploy demo-ok-N | Ivan + Claude | 15:30 | video recorded, link live |
+| -- | 15:30 feature freeze · 15:50 stop building | | | |
+
+Known issues: none open. Not yet tested on a real phone.
