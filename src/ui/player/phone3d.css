@@ -42,6 +42,7 @@
   overflow: hidden;
   background: #0a0a0b;
   pointer-events: auto;
+  position: relative;
 }
 
 .phone-3d__screen > .wrap-stage { height: 100%; }
@@ -52,4 +53,19 @@
   aspect-ratio: auto;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Dynamic island drawn above the live content (the CSS3D layer covers the model's own island). */
+.phone-3d__screen::after {
+  content: '';
+  position: absolute;
+  top: 1.7%;
+  left: 50%;
+  width: 30%;
+  height: 3.4%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+  pointer-events: none;
+  z-index: 10;
 }

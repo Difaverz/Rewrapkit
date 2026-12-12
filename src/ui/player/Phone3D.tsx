@@ -281,12 +281,15 @@ export function Phone3D({ children, className }: Phone3DProps) {
           generator.dispose();
         }
 
+        // The screen mesh includes the black bezel: inset the live content so the bezel stays visible.
+        const contentWidth = size.x * 0.935;
+        const contentHeight = size.y * 0.968;
         screenElement.style.width = `${screenPixelWidth}px`;
-        screenElement.style.height = `${screenPixelWidth * size.y / size.x}px`;
+        screenElement.style.height = `${screenPixelWidth * contentHeight / contentWidth}px`;
         screenObject = new CSS3DObject(screenElement);
         screenObject.position.copy(screen.getCenter(new Vector3()));
         screenObject.position.z = screen.max.z + size.y * 0.001;
-        screenObject.scale.setScalar(size.x / screenPixelWidth);
+        screenObject.scale.setScalar(contentWidth / screenPixelWidth);
         pivot.add(body, screenObject);
         layers.append(canvas, css.domElement);
 
