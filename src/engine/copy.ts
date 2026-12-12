@@ -347,3 +347,10 @@ export const SHARE = {
   rewardValid: 'Valid',
   rewardInstruction: 'Show this at the counter',
 } as const;
+
+export const EMBED = {
+  missingPackage: 'Provide a Wrap package or a source URL.',
+  fetchFailed: 'The Wrap package could not be loaded.',
+  invalidPackage: 'This is not a valid Wrap package.',
+  customerNotFound: 'The customer was not found in this Wrap package.',
+} as const;

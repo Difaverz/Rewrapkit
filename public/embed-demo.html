@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rewrapkit</title>
+    <script type="module" src="./embed/rewrap-embed.js"></script>
+    <style>
+      body { max-width: 760px; margin: 24px auto; padding: 0 16px; font-family: system-ui, sans-serif; }
+      .stories { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+      rewrap-story { max-width: 100%; }
+      pre { padding: 16px; background: #f5f5f5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Rewrapkit</h1>
+      <div class="stories">
+        <rewrap-story src="./examples/fitlab-package.json" customer="Lotte Peeters"></rewrap-story>
+        <rewrap-story src="./examples/fitlab-package.json" customer="Jonas Claes"></rewrap-story>
+      </div>
+      <pre><code>&lt;script type="module" src="./embed/rewrap-embed.js"&gt;&lt;/script&gt;
+&lt;rewrap-story src="./examples/fitlab-package.json" customer="Lotte Peeters"&gt;&lt;/rewrap-story&gt;
+&lt;rewrap-story src="./examples/fitlab-package.json" customer="Jonas Claes"&gt;&lt;/rewrap-story&gt;</code></pre>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { PLAYER, slideTexts } from '../../engine/copy';
-import type { CustomerStats, Settings, SlideId, WrapContext } from '../../engine/types';
+import type { CustomerStats, Settings, SlideId, SlideText, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
 import { slideThemes, storyPalette } from './palette';
 import './player.css';
@@ -12,6 +12,10 @@ interface WrapPlayerProps {
   ctx: WrapContext;
   preview?: boolean;
   startAt?: SlideId;
+  storySlides?: SlideText[];
+  autoplay?: boolean;
+  muted?: boolean;
+  keyboardScope?: 'window' | 'frame';
   onShare?: () => void;
   rewardSlot?: ReactNode;
   onExit?: () => void;
@@ -23,11 +27,14 @@ function isInteractive(target: EventTarget | null) {
   return target instanceof Element && target.closest('a, button, input, select, textarea, [contenteditable], [role="button"]');
 }
 
-export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onShare, rewardSlot, onExit }: WrapPlayerProps) {
-  const slides = slideTexts(stats, settings, ctx);
+export function WrapPlayer({
+  stats, settings, ctx, preview = false, startAt, storySlides,
+  autoplay = false, muted: audioDisabled = false, keyboardScope = 'window', onShare, rewardSlot, onExit,
+}: WrapPlayerProps) {
+  const slides = storySlides ?? slideTexts(stats, settings, ctx);
   const requestedPosition = startAt ? slides.findIndex(({ id }) => id === startAt) : -1;
   const [position, setPosition] = useState(() => Math.max(0, requestedPosition));
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(autoplay);
   const [pointerHeld, setPointerHeld] = useState(false);
   const [hidden, setHidden] = useState(() => document.hidden);
   const [audioAvailable, setAudioAvailable] = useState(false);
@@ -52,6 +59,7 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onS
   function start() {
     setStarted(true);
     frameRef.current?.focus({ preventScroll: true });
+    if (audioDisabled) return;
     const audio = new Audio(`${import.meta.env.BASE_URL}music.mp3`);
     audioRef.current = audio;
     audio.loop = true;
@@ -93,9 +101,9 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onS
         if (!event.repeat) navigate(event.key === 'ArrowLeft' ? -1 : 1);
       }
     }
-    if (!preview) window.addEventListener('keydown', onKeyDown);
+    if (!preview && keyboardScope === 'window') window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigate, playing, preview]);
+  }, [keyboardScope, navigate, playing, preview]);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!playing || !slide || !event.isPrimary || event.button !== 0 || isInteractive(event.target)) return;
@@ -138,8 +146,8 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onS
         onPointerUp={onPointerUp}
         onPointerCancel={cancelPointer}
         onLostPointerCapture={cancelPointer}
-        onKeyDown={preview ? (event) => {
-          if (isInteractive(event.target)) return;
+        onKeyDown={preview || keyboardScope === 'frame' ? (event) => {
+          if (!playing || event.defaultPrevented || isInteractive(event.target)) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.code === 'Space') {
             event.preventDefault();
             if (!event.repeat) navigate(event.key === 'ArrowLeft' ? -1 : 1);
@@ -162,7 +170,7 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onS
             ))}
           </div>
           <div className="story-frame__controls">
-            {audioAvailable && !preview && (
+            {audioAvailable && !preview && !audioDisabled && (
               <button
                 type="button"
                 className="story-icon"
