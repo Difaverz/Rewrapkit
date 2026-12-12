@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { DEFAULT_SETTINGS, loadDataset, UI } from './engine';
+import { DEFAULT_SETTINGS, EDITOR, loadDataset, UI } from './engine';
 import type { BusinessType, CustomerStats, Dataset, Mapping as ColumnMapping, Settings, WrapContext } from './engine';
 import { CustomerList } from './ui/owner/CustomerList';
+import { Editor } from './ui/owner/Editor';
+import { parseEditorSettings } from './ui/owner/editorSettings';
 import { Mapping } from './ui/owner/Mapping';
 import { examples, Upload } from './ui/owner/Upload';
 import type { Example } from './ui/owner/Upload';
@@ -23,6 +25,7 @@ const ownerSteps = [
   { id: 'upload', label: UI.stepUpload },
   { id: 'mapping', label: UI.stepColumns },
   { id: 'customers', label: UI.customers },
+  { id: 'editor', label: EDITOR.customise },
 ] as const;
 
 function OwnerLayout({ step, children }: { step: typeof ownerSteps[number]['id']; children: ReactNode }) {
@@ -33,7 +36,7 @@ function OwnerLayout({ step, children }: { step: typeof ownerSteps[number]['id']
           <a className="owner-topbar__brand" href="#/">{UI.appTitle}</a>
           <nav aria-label={UI.progressLabel}>
             <ol className="owner-steps">
-              {ownerSteps.map(({ id, label }) => (
+              {ownerSteps.filter(({ id }) => id !== 'editor' || step === 'editor').map(({ id, label }) => (
                 <li key={id} aria-current={id === step ? 'step' : undefined}>{label}</li>
               ))}
             </ol>
@@ -61,17 +64,9 @@ function exampleSettings(example: Example, settings: Settings): Settings {
 
 function readSettings(): Settings {
   try {
-    const saved: Partial<Settings> | null = JSON.parse(localStorage.getItem(settingsKey) ?? 'null');
-    return {
-      businessName: typeof saved?.businessName === 'string' ? saved.businessName : DEFAULT_SETTINGS.businessName,
-      businessType: saved?.businessType === 'orders' || saved?.businessType === 'bookings'
-        ? saved.businessType
-        : DEFAULT_SETTINGS.businessType,
-      reward: typeof saved?.reward === 'string' ? saved.reward : DEFAULT_SETTINGS.reward,
-      brandColor: typeof saved?.brandColor === 'string' && /^#[0-9a-f]{6}$/i.test(saved.brandColor)
-        ? saved.brandColor
-        : DEFAULT_SETTINGS.brandColor,
-    };
+    const saved = parseEditorSettings(JSON.parse(localStorage.getItem(settingsKey) ?? 'null'));
+    const { logo: _logo, ...remembered } = saved ?? {};
+    return { ...DEFAULT_SETTINGS, ...remembered };
   } catch {
     return DEFAULT_SETTINGS;
   }
@@ -116,16 +111,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const { businessName, businessType, reward, brandColor } = settings;
+    const { businessName, businessType, reward, brandColor, slides, slideOrder } = settings;
     try {
-      localStorage.setItem(settingsKey, JSON.stringify({ businessName, businessType, reward, brandColor }));
+      localStorage.setItem(settingsKey, JSON.stringify({ businessName, businessType, reward, brandColor, slides, slideOrder }));
     } catch {
       // Settings stay available in memory when storage is disabled.
     }
   }, [settings]);
 
   useEffect(() => {
-    if (!source && (route.page === 'customers' || route.page === 'mapping')) {
+    if (!source && (route.page === 'customers' || route.page === 'mapping' || route.page === 'editor')) {
       window.location.replace('#/');
     }
   }, [route.page, source]);
@@ -139,10 +134,10 @@ export default function App() {
     return true;
   }
 
-  function confirmMapping(mapping: ColumnMapping) {
+  function confirmMapping(mapping: ColumnMapping, destination: 'customers' | 'editor') {
     if (!source) return;
     setSource({ ...source, dataset: loadDataset(source.text, mapping) });
-    window.location.hash = '#/klanten';
+    window.location.hash = destination === 'editor' ? '#/editor' : '#/klanten';
   }
 
   function renderRoute() {
@@ -177,6 +172,13 @@ export default function App() {
         </OwnerLayout>
       );
     }
+    if (route.page === 'editor' && source) {
+      return (
+        <OwnerLayout step="editor">
+          <Editor dataset={source.dataset} settings={settings} onSettingsChange={setSettings} />
+        </OwnerLayout>
+      );
+    }
     if (route.page === 'wrapped') {
       const dataset = demo ?? source?.dataset;
       const customer = dataset?.stats.customers.find((entry) =>
@@ -201,7 +203,7 @@ export default function App() {
     if (route.page === 'reward') {
       return <RewardPage code={route.code} settings={settings} />;
     }
-    if (route.page === 'upload' || route.page === 'mapping' || route.page === 'customers') {
+    if (route.page === 'upload' || route.page === 'mapping' || route.page === 'customers' || route.page === 'editor') {
       return (
         <OwnerLayout step="upload">
           <div className="owner-upload-layout">
@@ -212,12 +214,11 @@ export default function App() {
       );
     }
 
-    const title = route.page === 'editor' ? UI.editorTitle : UI.unknownRoute;
     return (
-      <OwnerLayout step={route.page === 'editor' ? 'customers' : 'upload'}>
+      <OwnerLayout step="upload">
         <section className="owner-screen" aria-labelledby="route-title">
           <header className="owner-screen__header">
-            <h1 id="route-title">{title}</h1>
+            <h1 id="route-title">{UI.unknownRoute}</h1>
             <a className="pill" href="#/">{UI.backToUpload}</a>
           </header>
         </section>

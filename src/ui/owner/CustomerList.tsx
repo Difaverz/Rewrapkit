@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fillTemplate, formatNumber, UI } from '../../engine/copy';
+import { EDITOR, fillTemplate, formatNumber, UI } from '../../engine/copy';
 import type { BusinessType, CustomerStats } from '../../engine/types';
 
 const countLabels: Record<BusinessType, string> = {
@@ -22,7 +22,10 @@ export function CustomerList({ customers, businessType }: { customers: CustomerS
     <section className="owner-screen owner-customers" aria-labelledby="customers-heading">
       <header className="owner-screen__header">
         <h1 id="customers-heading">{UI.customers}</h1>
-        <a className="pill" href="#/">{UI.backToUpload}</a>
+        <div className="owner-editor__actions">
+          <a className="pill" href="#/editor">{EDITOR.title}</a>
+          <a className="pill" href="#/">{UI.backToUpload}</a>
+        </div>
       </header>
 
       <div className="owner-customers__toolbar">
