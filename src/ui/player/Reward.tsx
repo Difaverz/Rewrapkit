@@ -9,9 +9,11 @@ interface QrImageProps {
   url: string;
   width: number;
   margin: number;
+  dark?: string;
+  light?: string;
 }
 
-export function QrImage({ url, width, margin }: QrImageProps) {
+export function QrImage({ url, width, margin, dark = '#111111', light = '#ffffff' }: QrImageProps) {
   const [image, setImage] = useState('');
 
   useEffect(() => {
@@ -19,14 +21,14 @@ export function QrImage({ url, width, margin }: QrImageProps) {
     QRCode.toDataURL(url, {
       width,
       margin,
-      color: { dark: '#111111', light: '#ffffff' },
+      color: { dark, light },
     }).then((dataUrl) => {
       if (active) setImage(dataUrl);
     }).catch(() => {
       if (active) setImage('');
     });
     return () => { active = false; };
-  }, [url, width, margin]);
+  }, [url, width, margin, dark, light]);
 
   if (!image) return null;
 
@@ -37,13 +39,13 @@ export function QrImage({ url, width, margin }: QrImageProps) {
   );
 }
 
-export function RewardQr({ code, rewardUrl }: { code: string; rewardUrl?: string | null }) {
+export function RewardQr({ code, rewardUrl, dark, light, caption = true }: { code: string; rewardUrl?: string | null; dark?: string; light?: string; caption?: boolean }) {
   const url = rewardUrl === undefined ? `${location.origin}${location.pathname}#/reward/${encodeURIComponent(code)}` : rewardUrl;
   return (
     <div className="reward-qr">
       {/* No reward link (e.g. an embed package): the QR holds the code itself, for scanning at the till. */}
-      <QrImage key={url || code} url={url || code} width={480} margin={1} />
-      <p>{fillTemplate(SHARE_COPY.code, { code })}</p>
+      <QrImage url={url || code} width={480} margin={1} dark={dark} light={light} />
+      {caption && <p>{fillTemplate(SHARE_COPY.code, { code })}</p>}
     </div>
   );
 }

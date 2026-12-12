@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { CSSProperties, Dispatch, DragEvent, ReactNode, SetStateAction } from 'react';
 import {
-  BUILDER, evaluateFormula, formulaTruthy, slideFormula, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
+  BUILDER, SHARE_COPY, evaluateFormula, formulaTruthy, slideFormula, EDITOR, emptySlide, EXAMPLE_STATS, fillTemplate, newBlock, newId, presetSlides, slideVars, storyVars,
   VARIABLE_NAMES,
 } from '../../engine';
 import type {
@@ -212,13 +212,13 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
     <input className="owner-field" aria-label={BUILDER.itemName} value={item.name} onChange={(event) => patchItem(key, item.id, { name: event.currentTarget.value.slice(0, 40) } as never)} />
   );
   /** Colour choice: none, a named colour, or a custom hex. */
-  const colorField = (label: string, colorId: string | undefined, hex: string | undefined, onChange: (colorId: string | undefined, hex: string) => void) => (
+  const colorField = (label: string, colorId: string | undefined, hex: string | undefined, onChange: (colorId: string | undefined, hex: string) => void, start = '#ffffff') => (
     <label className="builder-field">
       <span>{label}</span>
       <span className="builder-row">
         <select className="owner-field" value={colorId ?? (hex ? 'custom' : '')} onChange={(event) => {
           const next = event.currentTarget.value;
-          if (next === 'custom') onChange(undefined, hex || '#ffffff'); else onChange(next || undefined, '');
+          if (next === 'custom') onChange(undefined, hex || start); else onChange(next || undefined, '');
         }}>
           <option value="">{BUILDER.noColor}</option>
           {colors.map((color) => <option key={color.id} value={color.id}>{color.name}</option>)}
@@ -267,6 +267,7 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
   function blockPanel(slide: CustomSlide, block: Block) {
     const key = `block:${block.id}`;
     const isText = block.kind === 'text' || block.kind === 'number';
+    const hasContent = isText || block.kind === 'qr' || block.kind === 'share';
     const label = BUILDER.blockKinds[block.kind];
     return (
       <li key={block.id} data-block={block.id} className="builder-block" data-selected={selectedIds.includes(block.id) ? '' : undefined}>
@@ -280,14 +281,15 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
             </button>
           )}
         >
-          {isText && (
+          {hasContent && (
             <>
               <label className="builder-field builder-field--wide">
-                <span>{BUILDER.content}</span>
+                <span>{block.kind === 'qr' ? BUILDER.qrContent : block.kind === 'share' ? BUILDER.buttonText : BUILDER.content}</span>
                 <textarea
                   ref={(element) => { if (element) textRefs.current.set(block.id, element); else textRefs.current.delete(block.id); }}
                   className="owner-field"
                   rows={2}
+                  placeholder={block.kind === 'share' ? SHARE_COPY.share : undefined}
                   value={block.text ?? ''}
                   onChange={(event) => updateBlock(slide.id, block.id, { text: event.currentTarget.value })}
                 />
@@ -301,7 +303,14 @@ export function Editor({ dataset, settings, onSettingsChange, view }: EditorProp
                   ))}
                 </select>
               </label>
+              {block.kind === 'qr' && <p className="builder-hint">{BUILDER.qrHint}</p>}
             </>
+          )}
+          {(block.kind === 'qr' || block.kind === 'chart') && (
+            <div className="builder-grid">
+              {colorField(block.kind === 'qr' ? BUILDER.qrColor : BUILDER.color, block.colorId, block.color, (colorId, hex) => updateBlock(slide.id, block.id, { colorId, color: hex }), block.kind === 'qr' ? '#111111' : '#ffffff')}
+              {block.kind === 'qr' && colorField(BUILDER.qrBackground, block.fillColorId, block.fill, (colorId, hex) => updateBlock(slide.id, block.id, { fillColorId: colorId, fill: hex }))}
+            </div>
           )}
           {block.kind === 'image' && (
             <div className="builder-row">

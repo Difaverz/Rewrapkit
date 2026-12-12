@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { cloneElement, isValidElement, useRef, useState } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactElement, ReactNode } from 'react';
 import { fillTemplate } from '../../engine/copy';
 import type { Block, CustomerStats, CustomSlide, Settings, WrapContext } from '../../engine/types';
-import { RewardQr } from './Reward';
+import { QrImage, RewardQr } from './Reward';
 import { ShareCard } from './ShareCard';
 import { AnimatedCount, personaPaths } from './Slide';
 import { Chart } from './Chart';
@@ -129,15 +129,21 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
         );
       }
       case 'chart':
-        return <Chart stats={stats} type={block.chartType} data={block.chartData} active={active && block.anim !== 'none'} />;
+        return <div className="story-block__chart" style={block.colorId || block.color ? { '--story-fg': namedColor(settings, block.colorId, block.color), '--story-accent': namedColor(settings, block.colorId, block.color) } as CSSProperties : undefined}><Chart stats={stats} type={block.chartType} data={block.chartData} active={active && block.anim !== 'none'} /></div>;
       case 'shape':
         return <Shape block={block} settings={settings} />;
       case 'image': {
         const src = (block.imageId && settings.images?.find((image) => image.id === block.imageId)?.src) || block.src || settings.logo;
         return src ? <img className="story-block__image" src={src} alt="" /> : editing && <span className="story-block__placeholder">{BUILDER.noImage}</span>;
       }
-      case 'qr':
-        return rewardSlot ?? <RewardQr code={stats.rewardCode} rewardUrl={null} />;
+      case 'qr': {
+        // Owner's own link or text (variables filled in); empty = the customer's reward link.
+        const dark = namedColor(settings, block.colorId, block.color || '#111111');
+        const light = namedColor(settings, block.fillColorId, block.fill || '#ffffff');
+        if (text.trim()) return <div className="reward-qr"><QrImage url={text.trim()} width={480} margin={1} dark={dark} light={light} /></div>;
+        const slot = isValidElement(rewardSlot) ? rewardSlot : <RewardQr code={stats.rewardCode} rewardUrl={null} />;
+        return cloneElement(slot as ReactElement<{ dark?: string; light?: string; caption?: boolean }>, { dark, light, caption: false });
+      }
       case 'icon':
         return (
           <svg className="story-block__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -148,7 +154,7 @@ export function BlockSlide({ slide, vars, stats, settings, ctx, active, editing,
         return (
           <div className="story-block__share">
             <div className="story-share-preview"><ShareCard stats={stats} settings={settings} ctx={ctx} preview /></div>
-            {onShare && <button className="story-action" type="button" onClick={onShare}>{SHARE_COPY.share}</button>}
+            {onShare && <button className="story-action" type="button" onClick={onShare}>{text || SHARE_COPY.share}</button>}
           </div>
         );
     }
