@@ -13,10 +13,7 @@
   overflow: hidden;
   padding: calc(104 * var(--share-unit)) calc(86 * var(--share-unit)) calc(88 * var(--share-unit));
   color: #fff8f4;
-  background:
-    radial-gradient(ellipse at 98% 7%, #ff8a7b86 0%, transparent 36%),
-    radial-gradient(ellipse at 95% 47%, #16112a99 0%, transparent 60%),
-    linear-gradient(158deg, var(--share-brand, #7c3aed) 0%, #211239 61%, #120d20 100%);
+  background: color-mix(in srgb, var(--share-brand, #7c3aed) 42%, #141121);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 

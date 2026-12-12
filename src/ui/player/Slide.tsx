@@ -4,12 +4,12 @@ import { fillTemplate, formatNumber, MONTHS, PLAYER, SHARE_COPY } from '../../en
 import type { CustomerStats, Persona, Settings, SlideText, WrapContext } from '../../engine/types';
 import { ShareCard } from './ShareCard';
 
-const personaEmoji: Record<Persona, string> = {
-  vroegeVogel: '🐦',
-  nachtuil: '🦉',
-  weekendStrijder: '⚡',
-  nietTeStoppen: '🔥',
-  trouweFan: '💜',
+const personaPaths: Record<Persona, string> = {
+  vroegeVogel: 'M2 19h20M6 17a6 6 0 0 1 12 0M12 3v3M4.2 9.2l2 2m13.6-2-2 2',
+  nachtuil: 'M20.9 14.7A9.1 9.1 0 0 1 9.3 3.1a9.1 9.1 0 1 0 11.6 11.6Z',
+  weekendStrijder: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm3-2v4m8-4v4M3 10h18m-9 5h1m4 0h1m-6 3h1m4 0h1',
+  nietTeStoppen: 'M12 22c-4.4 0-7.5-2.9-7.5-7 0-2.3 1.1-4.3 3.2-6.1.1 2 1 3.1 2.2 3.8 2-2.4 2.8-5.3 2-9.7 4.7 3.8 7.6 7.3 7.6 11.8C19.5 19 16.4 22 12 22Zm0 0c-1.6 0-2.8-1-2.8-2.5 0-1.2.9-2.4 2.8-3.8 1.9 1.4 2.8 2.6 2.8 3.8 0 1.5-1.2 2.5-2.8 2.5Z',
+  trouweFan: 'M20.8 5.2a5 5 0 0 0-7.1 0L12 6.9l-1.7-1.7a5 5 0 0 0-7.1 7.1l1.7 1.7 7.1 7 7.1-7 1.7-1.7a5 5 0 0 0 0-7.1Z',
 };
 
 interface SlideProps {
@@ -85,7 +85,20 @@ export function Slide({ slide, stats, settings, ctx, active, onShare, rewardSlot
       visual = <span className="story-slide__sticker" aria-hidden="true">{stats.topItem}</span>;
       break;
     case 'ritme':
-      visual = <span className="story-slide__emoji" aria-hidden="true">{personaEmoji[stats.persona]}</span>;
+      visual = (
+        <svg
+          className="story-slide__persona-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d={personaPaths[stats.persona]} />
+        </svg>
+      );
       break;
     case 'topmaand':
       visual = <MonthChart stats={stats} />;

@@ -131,7 +131,7 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
       <div
         className="story-frame"
         data-slide={slide?.id}
-        style={{ '--story-hue': hue, '--story-slide-hue': hue + (hueOffsets[current] ?? 0), '--story-duration': `${slideDuration}ms` } as CSSProperties}
+        style={{ '--story-slide-hue': hue + (hueOffsets[current] ?? 0), '--story-duration': `${slideDuration}ms` } as CSSProperties}
         ref={frameRef}
         tabIndex={0}
         onPointerDown={onPointerDown}
@@ -146,7 +146,6 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
           }
         } : undefined}
       >
-        <div className="story-frame__texture" aria-hidden="true" />
         <header className="story-frame__header">
           <div className="story-progress" aria-hidden="true" key={slide?.id}>
             {slides.map(({ id }, index) => (
