@@ -83,5 +83,5 @@ export function storyPalette(brandColor: string, theme: Theme) {
     const tint = mix(brand, white, 0.88);
     return colorVariables(rgbToHex(tint), darkText, contrastingAccent(brand, tint, black));
   }
-  return colorVariables(parsed ? brandColor : rgbToHex(fallbackBrand), luminance(brand) > 0.35 ? darkText : lightText);
+  return colorVariables(parsed ? brandColor : rgbToHex(fallbackBrand), contrast(brand, black) >= contrast(brand, white) ? darkText : lightText);
 }

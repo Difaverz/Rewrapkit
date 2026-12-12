@@ -52,7 +52,8 @@ Cut features before you cut quality. A small thing that works beats a big thing 
 - Vite + React + TypeScript (template `react-ts`), plain CSS (one `src/styles.css` plus component CSS if needed).
 - No router library: hash routes in `App.tsx`: `#/` upload, `#/klanten` customer list,
   `#/wrap/<customerKey>` player (`#/wrap/demo` = Lotte from the gym example), `#/editor` lite editor, `#/reward/<code>` reward page.
-- State: React state in memory only. Optional `localStorage` for owner settings only, wrapped in try/catch.
+- State: React state in memory, plus the Wrap workspace (saved Wraps incl. their CSV) in `localStorage` key
+  `rewrap.wraps.v1`, always in try/catch. It never leaves the browser; export is a local file download.
 - Tests: `vitest`, one file `src/engine/engine.test.ts`, reading the CSVs in `data/` with `fs`.
 
 ## 5. File layout

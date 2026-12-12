@@ -112,3 +112,37 @@ export interface WrapContext {
   hasAmount: boolean;
   totalCustomers: number;
 }
+
+/** Portable export of one Wrap: what developers and AI agents consume (docs/FORMAT.md). */
+export interface WrapPackageCustomer {
+  key: string;
+  name: string;
+  stats: CustomerStats;
+  slides: SlideText[];
+  rewardCode: string;
+  rewardUrl: string | null; // null when no origin was given
+}
+
+export interface WrapPackage {
+  format: 'rewrap/1';
+  generatedAt: string; // ISO time
+  year: number;
+  settings: Settings;
+  mapping: Mapping;
+  totalCustomers: number;
+  skippedRows: number;
+  customers: WrapPackageCustomer[];
+  source?: { name: string; csv: string }; // only when the owner chose to include the raw CSV
+}
+
+/** One saved Wrap in the browser workspace (localStorage only, never uploaded). */
+export interface SavedWrap {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  csvName: string;
+  csvText: string;
+  mapping: Mapping;
+  settings: Settings;
+}
