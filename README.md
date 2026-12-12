@@ -75,7 +75,60 @@ claude mcp add wrapped -- node <project>/mcp/dist/mcp/src/index.js
 
 ## Use it in your website or app
 
-Render a Wrap package with the `<rewrap-story>` web component or build packages with the standalone engine module. [Embedding guide](docs/EMBED.md)
+**In one sentence:** design the Wrap here, download it as one JSON file, and show it on any website or in any app with one HTML tag.
+
+### Step 1: export the Wrap
+
+Open the Wrap, go to **Export**, click **Download** under "Wrap package". You get `rewrap-<name>.json`: the design plus every customer's numbers, reward code and reward link. It stays on your computer until you put it somewhere.
+
+### Step 2: add two files to your site
+
+Run `npm run build` once. Copy `dist/embed/rewrap-embed.js` (the player, one file, no other dependencies) to your site, for example as `/embed/rewrap-embed.js`.
+
+### Step 3: show a customer's story
+
+~~~html
+<script type="module" src="/embed/rewrap-embed.js"></script>
+<rewrap-story src="/wrapped/package.json" customer="M1044" autoplay></rewrap-story>
+~~~
+
+`customer` is the customer's key (member number, email) or name. That is all: the tag draws the full story with your design, animations, charts and reward QR. Attributes, events and framework examples: [docs/EMBED.md](docs/EMBED.md). A working page: `public/embed-demo.html`.
+
+### In an app (React, Vue, a phone app's WebView)
+
+Your app already knows who is logged in, so it fetches only that customer's data from your server and hands it to the tag:
+
+~~~jsx
+function MyWrapped({ data }) {           // data = a Wrap package with one customer
+  const ref = React.useRef(null);
+  React.useEffect(() => { ref.current.package = data; }, [data]);
+  return <rewrap-story ref={ref} autoplay />;
+}
+~~~
+
+### Real customers: send each person only their own story
+
+The exported file contains **all** customers. Never put that whole file at a public address. Give each customer a package with only their own record:
+
+~~~js
+// On your server (Node), from the exported file or straight from your CSV:
+import { buildPackage, loadDataset, DEFAULT_SETTINGS } from './dist-engine/rewrap-engine.js'; // npm run build:engine
+const pkg = buildPackage(loadDataset(csvText), settings);           // or JSON.parse(exportedFile)
+const forOne = (key) => ({ ...pkg, customers: pkg.customers.filter((c) => c.key === key) });
+// Logged-in app:  GET /api/wrapped -> res.json(forOne(user.memberId))
+// Email campaign: write forOne(key) to /wrapped/<random-token>.json per customer and mail each link.
+~~~
+
+Ranks and percentages are already calculated, so a one-customer package shows the same story.
+
+### For AI assistants: checklist to add Wrapped to an existing site or app
+
+1. Ask for (or find) the exported Wrap package JSON, or build one with the engine from the business's CSV ([docs/FORMAT.md](docs/FORMAT.md)).
+2. Copy `dist/embed/rewrap-embed.js` into the site's static files; load it once with `<script type="module">`.
+3. Place `<rewrap-story>` where the story should appear; give it `src` (static site) or set `.package` (app with login).
+4. Serve each customer only their own record (`customers` filtered to one key). Never publish the all-customer file.
+5. Optional: the reward QR opens each customer's `rewardUrl` (set from the site address at export, change it per customer if the business has its own redeem page); listen to `rewrap:ready` / `rewrap:error`.
+6. Check: open the page, the story plays, the right customer's name and numbers appear, no console errors.
 
 ## CSV requirements
 

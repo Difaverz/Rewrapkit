@@ -1,5 +1,7 @@
 # Design a Wrap with the local MCP server
 
+To put a finished Wrap on a website or in an app (export, `<rewrap-story>` tag, one customer per package), follow the checklist in README.md, section "Use it in your website or app".
+
 ## Workflow
 
 1. Call `get_variables` with a project CSV path. Use the returned values and lengths to choose customer details that will fit. Use the same CSV and mapping throughout.
