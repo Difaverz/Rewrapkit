@@ -4,9 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <title></title>
+    <title>Rewrapkit</title>
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; gap: 14px; background: #fafaf9;
+        font: 600 15px/1 "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: #1c1917; text-align: center;
+        transition: opacity .3s ease-out; }
+      #boot.is-done { opacity: 0; pointer-events: none; }
+      .boot__bar { width: 120px; height: 2px; overflow: hidden; border-radius: 2px; background: #e7e5e4; }
+      .boot__bar > i { display: block; height: 100%; background: #1c1917; transform: scaleX(.04); transform-origin: left;
+        transition: transform .2s ease-out; }
+      @media (prefers-reduced-motion: reduce) { #boot, .boot__bar > i { transition: none; } }
+    </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Loading"><span>Rewrapkit</span><span class="boot__bar"><i></i></span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

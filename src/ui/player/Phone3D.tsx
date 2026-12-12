@@ -119,11 +119,24 @@ let modelBuffer: Promise<ArrayBuffer> | null = null;
 const modelUrl = () => new URL(`${import.meta.env.BASE_URL}models/iphone.glb`, document.baseURI);
 
 /** Starts downloading the phone model once; later Phone3D mounts reuse the bytes. Call early (app start). */
-export function preloadPhoneModel(): Promise<ArrayBuffer> {
+export function preloadPhoneModel(onProgress?: (share: number) => void): Promise<ArrayBuffer> {
   modelBuffer ??= fetch(modelUrl())
-    .then((response) => {
+    .then(async (response) => {
       if (!response.ok) throw new Error('Could not load the phone model');
-      return response.arrayBuffer();
+      const total = Number(response.headers.get('content-length')) || 0;
+      if (!response.body || !total || !onProgress) return response.arrayBuffer();
+      // Stream the body so the loading screen can show real progress (capped: compressed lengths can be smaller).
+      const reader = response.body.getReader();
+      const chunks: Uint8Array<ArrayBuffer>[] = [];
+      let received = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.length;
+        onProgress(Math.min(received / total, 1));
+      }
+      return new Blob(chunks).arrayBuffer();
     })
     .catch((error: unknown) => {
       modelBuffer = null;
