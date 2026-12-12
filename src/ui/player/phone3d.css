@@ -69,3 +69,8 @@
   pointer-events: none;
   z-index: 10;
 }
+
+/* Inside the 3D phone: keep the story clear of the dynamic island and the rounded screen corners. */
+.phone-3d__screen .story-frame__header { inset: 6.6% 7% auto; }
+.phone-3d__screen .story-slide { inset: 12% 0 5.5%; }
+.phone-3d__screen .story-slide__copy { padding-inline: 9%; }
