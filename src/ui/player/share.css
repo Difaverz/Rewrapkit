@@ -40,13 +40,16 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   overflow-wrap: anywhere;
+  line-height: 1.25;
+  padding-bottom: .08em;
 }
 
 .share-card__header h1 {
   margin: 0;
   font-size: calc(84 * var(--share-unit));
-  line-height: 1;
-  letter-spacing: -.06em;
+  line-height: 1.12;
+  padding-bottom: .06em;
+  letter-spacing: -.02em;
   font-weight: 850;
   -webkit-line-clamp: 3;
 }
@@ -56,7 +59,7 @@
   color: var(--story-accent);
   font-size: calc(244 * var(--share-unit));
   font-weight: 900;
-  letter-spacing: -.09em;
+  letter-spacing: -.03em;
   line-height: .96;
   font-variant-numeric: tabular-nums;
 }

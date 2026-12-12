@@ -82,7 +82,7 @@ export function Slide({ slide, stats, settings, ctx, active, onShare, rewardSlot
       visual = <AnimatedCount count={stats.count} active={active} />;
       break;
     case 'favoriet':
-      visual = <span className="story-slide__sticker" aria-hidden="true">{stats.topItem}</span>;
+      visual = <span className="story-slide__sticker" data-length={stickerLength(stats.topItem)} aria-hidden="true">{stats.topItem}</span>;
       break;
     case 'ritme':
       visual = (
@@ -138,4 +138,13 @@ export function Slide({ slide, stats, settings, ctx, active, onShare, rewardSlot
       </div>
     </section>
   );
+}
+
+// Longer favourite names get a smaller sticker so words wrap between words, not inside them.
+function stickerLength(text: string | null): 'short' | 'medium' | 'long' {
+  const longestWord = Math.max(0, ...(text ?? '').split(/\s+/).map((word) => word.length));
+  const length = (text ?? '').length;
+  if (length > 22 || longestWord > 11) return 'long';
+  if (length > 12 || longestWord > 8) return 'medium';
+  return 'short';
 }
