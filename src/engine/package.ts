@@ -1,8 +1,8 @@
 import { MONTHS, SLIDE_IDS, slideTexts, UI } from './copy';
 import { SLIDE_LAYOUTS } from './layout';
 import type {
-  Block, BlockKind, ChartData, ChartType, CustomerStats, CustomSlide, Dataset, Mapping, Role, Settings, ShapeKind,
-  SlideId, SlideOverride, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
+  BlockAnim, BlockKind, ChartData, ChartType, CustomerStats, Dataset, Mapping, Role, Settings, ShapeKind,
+  SlideId, SlideShow, SlideText, SlideTheme, WrapPackage, WrapPackageCustomer,
 } from './types';
 
 const mappingRoles: Role[] = ['customerKey', 'customerName', 'date', 'time', 'item', 'amount'];
@@ -11,7 +11,7 @@ const maxBlockImageBytes = 1_400_000;
 const blockKinds: readonly BlockKind[] = ['text', 'number', 'chart', 'image', 'qr', 'icon', 'share', 'shape'];
 const shapes: readonly ShapeKind[] = ['rect', 'ellipse', 'triangle', 'line'];
 const chartTypes: readonly ChartType[] = ['bar', 'line', 'area', 'donut'];
-const blockAnims = ['none', 'fade', 'rise', 'pop', 'slide'];
+const blockAnims: readonly BlockAnim[] = ['none', 'fade', 'rise', 'pop', 'slide', 'zoom', 'wipe'];
 const slideTransitions = ['none', 'fade', 'slide', 'zoom'];
 const chartDatas: readonly ChartData[] = ['months', 'weekdays', 'dayparts'];
 const slideThemes: readonly SlideTheme[] = ['ink', 'brand', 'tint'];
@@ -88,12 +88,6 @@ function isSlideId(value: unknown): value is SlideId {
   return SLIDE_IDS.some((id) => id === value);
 }
 
-function isOverride(value: unknown): value is SlideOverride {
-  return isRecord(value) && Object.entries(value).every(([key, field]) =>
-    key === 'enabled' ? typeof field === 'boolean' : (key === 'title' || key === 'subtitle') && typeof field === 'string',
-  );
-}
-
 function isLogo(value: unknown): value is string {
   return typeof value === 'string' && /^data:image\/(?:png|jpeg|svg\+xml);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
 }
@@ -104,30 +98,6 @@ function member<T>(values: readonly T[], candidate: unknown): candidate is T {
 
 function inRange(value: unknown, min: number, max: number): value is number {
   return isNumber(value) && value >= min && value <= max;
-}
-
-function optionalRange(value: unknown, min: number, max: number): boolean {
-  return value === undefined || inRange(value, min, max);
-}
-
-function optionalColor(value: unknown): boolean {
-  return value === undefined || value === '' || (typeof value === 'string' && /^#[\da-f]{6}$/i.test(value));
-}
-
-function limitedString(value: unknown, max: number): value is string {
-  return typeof value === 'string' && value.length <= max;
-}
-
-function optionalId(value: unknown): boolean {
-  return value === undefined || limitedString(value, 64);
-}
-
-function namedEntry(value: unknown): value is Record<string, unknown> & { id: string; name: string } {
-  return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string';
-}
-
-function optionalList(value: unknown, max: number, check: (entry: unknown) => boolean): boolean {
-  return value === undefined || (Array.isArray(value) && value.length <= max && arrayOf(value, check));
 }
 
 function isBase64(payload: string): boolean {
@@ -152,76 +122,146 @@ function isAudioDataUrl(value: unknown): boolean {
   return match !== null && isBase64(match[1]);
 }
 
-function isBlock(value: unknown): value is Block {
-  if (!isRecord(value) || typeof value.id !== 'string' || !member(blockKinds, value.kind)) return false;
-  const { x, y, w, h, text, size, weight, align, color, italic, uppercase, src } = value;
-  return [x, y, w, h].every((position) => inRange(position, -50, 150))
-    && optionalId(value.colorId) && optionalId(value.imageId)
-    && optionalId(value.fillColorId) && optionalId(value.strokeColorId)
-    && (text === undefined || (typeof text === 'string' && text.length <= 500))
-    && optionalRange(size, 0.5, 80)
-    && (weight === undefined || (inRange(weight, 100, 900) && Number.isInteger(weight)))
-    && (align === undefined || member(blockAlignments, align))
-    && optionalColor(color) && optionalColor(value.fill) && optionalColor(value.stroke)
-    && optionalRange(value.strokeWidth, 0, 20) && optionalRange(value.radius, 0, 50)
-    && optionalRange(value.rotation, -360, 360) && optionalRange(value.opacity, 0, 1)
-    && (value.shape === undefined || member(shapes, value.shape))
-    && (value.anim === undefined || member(blockAnims, value.anim))
-    && (value.chartType === undefined || member(chartTypes, value.chartType))
-    && (value.chartData === undefined || member(chartDatas, value.chartData))
-    && (italic === undefined || typeof italic === 'boolean')
-    && (uppercase === undefined || typeof uppercase === 'boolean')
-    && (src === undefined || isBlockImage(src));
+type Check = (path: string, accepted: boolean, rule: string) => boolean;
+const hexColor = (value: unknown) => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value);
+const stringUpTo = (value: unknown, max: number) => typeof value === 'string' && value.length <= max;
+const stringRule = (max: number) => `must be a string of at most ${max} characters`;
+const choiceRule = (items: readonly string[]) => `must be one of ${items.join(', ')}`;
+
+function checkBlock(value: unknown, path: string, check: Check) {
+  if (!isRecord(value)) { check(path, false, 'must be an object'); return; }
+  check(`${path}.id`, typeof value.id === 'string', 'must be a string');
+  check(`${path}.kind`, member(blockKinds, value.kind), choiceRule(blockKinds));
+  for (const key of ['x', 'y', 'w', 'h']) check(`${path}.${key}`, inRange(value[key], -50, 150), 'must be a number from -50 to 150');
+  for (const key of ['colorId', 'imageId', 'fillColorId', 'strokeColorId']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, stringUpTo(value[key], 64), stringRule(64));
+  }
+  for (const key of ['color', 'fill', 'stroke']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, value[key] === '' || hexColor(value[key]), 'must be a #RRGGBB colour or an empty string');
+  }
+  for (const [key, min, max] of [
+    ['size', 0.5, 80], ['strokeWidth', 0, 20], ['radius', 0, 50], ['rotation', -360, 360], ['opacity', 0, 1],
+    ['animMs', 100, 5000], ['animDelay', 0, 5000],
+  ] as const) {
+    if (value[key] !== undefined) check(`${path}.${key}`, inRange(value[key], min, max), `must be a number from ${min} to ${max}`);
+  }
+  for (const [key, items] of [
+    ['align', blockAlignments], ['shape', shapes], ['anim', blockAnims], ['chartType', chartTypes], ['chartData', chartDatas],
+  ] as const) {
+    if (value[key] !== undefined) check(`${path}.${key}`, member(items as readonly string[], value[key]), choiceRule(items));
+  }
+  for (const key of ['italic', 'uppercase', 'chartValues', 'chartLabels']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, typeof value[key] === 'boolean', 'must be a boolean');
+  }
+  if (value.text !== undefined) check(`${path}.text`, stringUpTo(value.text, 500), stringRule(500));
+  if (value.weight !== undefined) check(`${path}.weight`, inRange(value.weight, 100, 900) && Number.isInteger(value.weight), 'must be an integer from 100 to 900');
+  if (value.src !== undefined) check(`${path}.src`, isBlockImage(value.src), 'must be an image data URL under 1,400,000 bytes or an empty string');
 }
 
-function isCustomSlide(value: unknown): value is CustomSlide {
-  return isRecord(value) && typeof value.id === 'string' && typeof value.name === 'string'
-    && member(slideThemes, value.theme)
-    && optionalId(value.bgColorId) && optionalId(value.bgImageId)
-    && (value.layout === undefined || member(SLIDE_LAYOUTS, value.layout))
-    && (value.transition === undefined || member(slideTransitions, value.transition))
-    && (value.show === undefined || member(slideShows, value.show))
-    && (value.when === undefined || (typeof value.when === 'string' && value.when.length <= 300))
-    && Array.isArray(value.blocks) && value.blocks.length <= 40 && arrayOf(value.blocks, isBlock);
+function checkList(value: unknown, path: string, max: number, check: Check, entry: (value: unknown, path: string, check: Check) => void) {
+  if (!Array.isArray(value)) { check(path, false, 'must be an array'); return; }
+  if (!check(path, value.length <= max, `must have at most ${max} entries`)) return;
+  for (let index = 0; index < value.length; index += 1) entry(value[index], `${path}[${index}]`, check);
 }
 
-function isExamples(value: unknown): value is Record<string, string> {
-  if (!isRecord(value)) return false;
-  const entries = Object.values(value);
-  return entries.length <= 60 && entries.every((field) => typeof field === 'string' && field.length <= 200);
+function checkSlide(value: unknown, path: string, check: Check) {
+  if (!isRecord(value)) { check(path, false, 'must be an object'); return; }
+  for (const key of ['id', 'name']) check(`${path}.${key}`, typeof value[key] === 'string', 'must be a string');
+  check(`${path}.theme`, member(slideThemes, value.theme), choiceRule(slideThemes));
+  for (const key of ['bgColorId', 'bgImageId']) {
+    if (value[key] !== undefined) check(`${path}.${key}`, stringUpTo(value[key], 64), stringRule(64));
+  }
+  for (const [key, items] of [['layout', SLIDE_LAYOUTS], ['transition', slideTransitions], ['show', slideShows]] as const) {
+    if (value[key] !== undefined) check(`${path}.${key}`, member(items as readonly string[], value[key]), choiceRule(items));
+  }
+  if (value.when !== undefined) check(`${path}.when`, stringUpTo(value.when, 300), stringRule(300));
+  checkList(value.blocks, `${path}.blocks`, 40, check, checkBlock);
+}
+
+function settingsErrors(value: unknown): string[] {
+  if (!isRecord(value)) return ['settings: must be an object'];
+  const errors: string[] = [];
+  const check: Check = (path, accepted, rule) => {
+    if (!accepted) errors.push(`${path}: ${rule}`);
+    return accepted;
+  };
+  for (const key of ['businessName', 'reward']) check(key, typeof value[key] === 'string', 'must be a string');
+  const businessTypes = ['visits', 'orders', 'bookings'];
+  check('businessType', member(businessTypes, value.businessType), choiceRule(businessTypes));
+  check('brandColor', hexColor(value.brandColor), 'must be a #RRGGBB colour');
+  if (value.logo !== undefined) check('logo', isLogo(value.logo), 'must be a base64 PNG, JPEG or SVG data URL');
+  if (value.musicId !== undefined) check('musicId', stringUpTo(value.musicId, 64), stringRule(64));
+
+  if (value.customSlides !== undefined) checkList(value.customSlides, 'customSlides', 40, check, checkSlide);
+  for (const [key, max] of [['colors', 40], ['images', 20], ['backgrounds', 20], ['audio', 5], ['values', 60]] as const) {
+    if (value[key] === undefined) continue;
+    checkList(value[key], key, max, check, (entry, path) => {
+      if (!isRecord(entry)) { check(path, false, 'must be an object'); return; }
+      check(`${path}.id`, typeof entry.id === 'string', 'must be a string');
+      if (key === 'colors') {
+        check(`${path}.name`, stringUpTo(entry.name, 40), stringRule(40));
+        check(`${path}.value`, hexColor(entry.value), 'must be a #RRGGBB colour');
+      } else if (key === 'values') {
+        check(`${path}.name`, typeof entry.name === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(entry.name),
+          'must start with an ASCII letter and contain at most 32 ASCII letters, digits or underscores');
+        check(`${path}.value`, stringUpTo(entry.value, 200), stringRule(200));
+      } else {
+        check(`${path}.name`, typeof entry.name === 'string', 'must be a string');
+        if (key === 'audio') check(`${path}.src`, isAudioDataUrl(entry.src), 'must be a supported base64 audio data URL under 2,000,000 characters');
+        else check(`${path}.src`, entry.src !== '' && isBlockImage(entry.src), 'must be a non-empty image data URL under 1,400,000 bytes');
+      }
+    });
+  }
+  if (value.examples !== undefined) {
+    if (!isRecord(value.examples)) check('examples', false, 'must be an object');
+    else {
+      const entries = Object.entries(value.examples);
+      if (check('examples', entries.length <= 60, 'must have at most 60 entries')) {
+        for (const [key, field] of entries) check(`examples.${key}`, stringUpTo(field, 200), stringRule(200));
+      }
+    }
+  }
+  if (value.slideOrder !== undefined) {
+    if (!Array.isArray(value.slideOrder)) check('slideOrder', false, 'must be an array of slide IDs');
+    else for (let index = 0; index < value.slideOrder.length; index += 1) {
+      check(`slideOrder[${index}]`, isSlideId(value.slideOrder[index]), choiceRule(SLIDE_IDS));
+    }
+  }
+  if (value.slides !== undefined) {
+    if (!isRecord(value.slides)) check('slides', false, 'must be an object');
+    else for (const [id, override] of Object.entries(value.slides)) {
+      const path = `slides.${id}`;
+      if (!check(path, isSlideId(id), choiceRule(SLIDE_IDS))) continue;
+      if (!isRecord(override)) { check(path, false, 'must be an object'); continue; }
+      for (const [key, field] of Object.entries(override)) {
+        if (key === 'enabled') check(`${path}.${key}`, typeof field === 'boolean', 'must be a boolean');
+        else if (key === 'title' || key === 'subtitle') check(`${path}.${key}`, typeof field === 'string', 'must be a string');
+        else check(`${path}.${key}`, false, 'unknown override field');
+      }
+    }
+  }
+  return errors;
+}
+
+function importedSettings(value: unknown): unknown {
+  const settings = isRecord(value) && value.format === 'rewrap/1' ? value.settings : value;
+  if (!isRecord(settings) || settings.logo !== null) return settings;
+  const { logo: _logo, ...withoutLogo } = settings;
+  return withoutLogo;
 }
 
 function isSettings(value: unknown): value is Settings {
-  if (!isRecord(value) || typeof value.businessName !== 'string' || typeof value.reward !== 'string'
-    || (value.businessType !== 'visits' && value.businessType !== 'orders' && value.businessType !== 'bookings')
-    || typeof value.brandColor !== 'string' || !/^#[\da-f]{6}$/i.test(value.brandColor)) return false;
+  return settingsErrors(value).length === 0;
+}
 
-  if (value.logo !== undefined && !isLogo(value.logo)) return false;
-  const { customSlides, examples, colors, images, values, backgrounds, audio, musicId } = value;
-  if (!optionalList(customSlides, 40, isCustomSlide)) return false;
-  if (examples !== undefined && !isExamples(examples)) return false;
-  if (!optionalList(colors, 40, (color) => namedEntry(color) && color.name.length <= 40
-    && typeof color.value === 'string' && /^#[\da-f]{6}$/i.test(color.value))) return false;
-  if (!optionalList(images, 20, (image) => namedEntry(image) && image.src !== '' && isBlockImage(image.src))) return false;
-  if (!optionalList(backgrounds, 20, (image) => namedEntry(image) && image.src !== '' && isBlockImage(image.src, true))) return false;
-  if (!optionalList(audio, 5, (entry) => namedEntry(entry) && isAudioDataUrl(entry.src)) || !optionalId(musicId)) return false;
-  if (!optionalList(values, 60, (entry) => namedEntry(entry) && /^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(entry.name)
-    && limitedString(entry.value, 200))) return false;
-  if (value.slideOrder !== undefined && !arrayOf(value.slideOrder, isSlideId)) return false;
-  if (value.slides !== undefined) {
-    if (!isRecord(value.slides)) return false;
-    if (!Object.entries(value.slides).every(([id, override]) => isSlideId(id) && isOverride(override))) return false;
-  }
-  return true;
+export function explainSettings(value: unknown): string[] {
+  try { return settingsErrors(importedSettings(value)); }
+  catch { return ['settings: could not read the settings object']; }
 }
 
 export function parseSettings(value: unknown): Settings | null {
   try {
-    const settings = isRecord(value) && value.format === 'rewrap/1' ? value.settings : value;
-    if (isRecord(settings) && settings.logo === null) {
-      const { logo: _logo, ...withoutLogo } = settings;
-      return isSettings(withoutLogo) ? withoutLogo : null;
-    }
+    const settings = importedSettings(value);
     return isSettings(settings) ? settings : null;
   } catch {
     return null;

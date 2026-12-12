@@ -1,9 +1,50 @@
 import { describe, expect, it } from 'vitest';
 import { presetSlides } from './blocks';
 import { DEFAULT_SETTINGS, loadDataset } from './index';
-import { buildPackage, parsePackage, parseSettings } from './package';
+import { buildPackage, explainSettings, parsePackage, parseSettings } from './package';
 
 const dataset = loadDataset('member_id,member_name,date,activity\n1,Alex Example,2026-03-08,Spinning');
+
+describe('settings explanations', () => {
+  it('accepts raw and packaged settings and normalizes a null legacy logo', () => {
+    const settings = { ...constructorSettings(), logo: null };
+    expect(explainSettings(settings)).toEqual([]);
+    expect(explainSettings({ format: 'rewrap/1', settings })).toEqual([]);
+    expect(parseSettings(settings)).not.toHaveProperty('logo');
+  });
+
+  it('reports the exact paths for multiple bad fields on a slide', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides;
+    const block = { ...slide.blocks[0], x: '10', animMs: 99, chartLabels: 'yes' };
+    const invalid = { ...settings, customSlides: [{ ...slide, blocks: [block] }, { ...slide, theme: 'none' }] };
+    expect(parseSettings(invalid)).toBeNull();
+    expect(explainSettings(invalid)).toEqual([
+      'customSlides[0].blocks[0].x: must be a number from -50 to 150',
+      'customSlides[0].blocks[0].animMs: must be a number from 100 to 5000',
+      'customSlides[0].blocks[0].chartLabels: must be a boolean',
+      'customSlides[1].theme: must be one of ink, brand, tint',
+    ]);
+  });
+
+  it('explains invalid assets and non-object input', () => {
+    expect(explainSettings(null)).toEqual(['settings: must be an object']);
+    expect(explainSettings({ ...DEFAULT_SETTINGS, audio: [{ id: 'song', name: 'Song', src: 'https://example.test/music.mp3' }] }))
+      .toEqual(['audio[0].src: must be a supported base64 audio data URL under 2,000,000 characters']);
+  });
+
+  it('accepts both new entrance styles and chart display options', () => {
+    const settings = constructorSettings();
+    const [slide] = settings.customSlides;
+    const [block] = slide.blocks;
+    const updated = { ...settings, customSlides: [{ ...slide, blocks: [
+      { ...block, anim: 'wipe', animMs: 600, animDelay: 100 },
+      { ...block, anim: 'zoom', chartValues: true, chartLabels: false },
+    ] }] };
+    expect(explainSettings(updated)).toEqual([]);
+    expect(parseSettings(updated)).toEqual(updated);
+  });
+});
 
 function constructorSettings() {
   return {

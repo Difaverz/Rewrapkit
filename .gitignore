@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-engine/
 public/embed/
+public/ai/*.json
 mcp/node_modules/
 mcp/dist/
 .env*
