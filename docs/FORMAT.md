@@ -1,0 +1,90 @@
+# Wrap package format
+
+A Wrap package is a UTF-8 JSON document with rendered customer stories and the settings used to produce them. Use `buildPackage(dataset, settings, options)` to create one and `parsePackage(json)` to validate it. Rendering a package uses its customer and slide arrays in their given order.
+
+## Package fields
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `format` | `"rewrap/1"` | Format version |
+| `generatedAt` | ISO UTC string | Export timestamp in JavaScript `toISOString()` form |
+| `year` | Integer | Calendar year from the input data, or 0 when no date was parsed |
+| `settings` | Settings object | Business and presentation settings |
+| `mapping` | Object with six string-or-null values | CSV headers assigned to `customerKey`, `customerName`, `date`, `time`, `item` and `amount` |
+| `totalCustomers` | Integer | Number of entries in `customers` |
+| `skippedRows` | Integer | Rows skipped because the date or customer key could not be used |
+| `customers` | Customer array | Customer stories sorted by activity |
+| `source` | Optional `{name: string, csv: string}` | Filename and original CSV, included only on request |
+
+### Settings
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `businessName` | String | Business name shown in stories |
+| `businessType` | `"visits"`, `"orders"` or `"bookings"` | Unit used for activity |
+| `reward` | String | Reward message |
+| `brandColor` | `#RRGGBB` string | Theme colour |
+| `logo` | Optional image data URL | PNG, JPEG or SVG. Package exports omit encoded logos of 200 kB or more |
+| `slideOrder` | Optional array of slide IDs | Preferred order. Missing IDs follow in default order |
+| `slides` | Optional object keyed by slide ID | Overrides with optional `enabled` (boolean), `title` (string) and `subtitle` (string) |
+
+### Customer entries
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key`, `name` | String | Customer identifier and display name |
+| `stats` | Customer stats object | Metrics in the following table |
+| `slides` | Array of `{id, title, subtitle}` strings | Slides after applying settings, eligibility and template values |
+| `rewardCode` | String | Stable customer reward code |
+| `rewardUrl` | String or null | App base URL plus `#/reward/<code>`, or null when no base URL was supplied |
+
+| Stats fields | Type | Meaning |
+| --- | --- | --- |
+| `customerKey`, `name`, `firstName`, `rewardCode` | String | Identity, display names and reward code |
+| `count`, `perWeek` | Number | Activity count and average per week |
+| `totalAmount` | Number or null | Sum of parsed amounts, or null without an amount column |
+| `topItem`, `topItemCount` | String or null, integer | Most frequent item and its count |
+| `topMonth`, `topMonthCount`, `months` | Integer, integer, 12 integers | Busiest month (January = 0), its count and counts by month |
+| `topWeekday`, `longestWeekStreak` | Integer | Busiest day (Monday = 0) and consecutive weeks of activity |
+| `earlyShare`, `lateShare`, `weekendShare` | Number in 0–1 | Early, late and weekend proportions. Early and late can be null if timestamps lack times |
+| `rank`, `topPercent` | Integer | Activity rank and percentile rounded up |
+| `persona` | String | `vroegeVogel`, `nachtuil`, `weekendStrijder`, `nietTeStoppen` or `trouweFan` |
+| `lowActivity` | Boolean | Fewer than five activity rows |
+
+### Example
+
+Two customers with one rendered slide shown for each.
+
+~~~json
+{
+  "format": "rewrap/1",
+  "generatedAt": "2026-12-12T10:00:00.000Z",
+  "year": 2026,
+  "settings": {"businessName":"FitLab Hasselt","businessType":"visits","reward":"10% off your next visit","brandColor":"#ff5a1f"},
+  "mapping": {"customerKey":"id","customerName":"name","date":"date","time":null,"item":"activity","amount":null},
+  "totalCustomers": 2,
+  "skippedRows": 0,
+  "customers": [
+    {
+      "key":"m1","name":"Mia Peeters","rewardCode":"WRAP26-8F2M","rewardUrl":null,
+      "stats":{"customerKey":"m1","name":"Mia Peeters","firstName":"Mia","count":2,"perWeek":0,"totalAmount":null,"topItem":"Yoga","topItemCount":2,"topMonth":0,"topMonthCount":2,"months":[2,0,0,0,0,0,0,0,0,0,0,0],"topWeekday":0,"longestWeekStreak":2,"earlyShare":null,"lateShare":null,"weekendShare":0,"rank":1,"topPercent":50,"persona":"trouweFan","lowActivity":true,"rewardCode":"WRAP26-8F2M"},
+      "slides":[{"id":"intro","title":"Mia, this was your 2026 at FitLab Hasselt","subtitle":"Tap to start"}]
+    },
+    {
+      "key":"m2","name":"Leo Claes","rewardCode":"WRAP26-K9DQ","rewardUrl":null,
+      "stats":{"customerKey":"m2","name":"Leo Claes","firstName":"Leo","count":1,"perWeek":0,"totalAmount":null,"topItem":"Spinning","topItemCount":1,"topMonth":1,"topMonthCount":1,"months":[0,1,0,0,0,0,0,0,0,0,0,0],"topWeekday":1,"longestWeekStreak":1,"earlyShare":null,"lateShare":null,"weekendShare":0,"rank":2,"topPercent":100,"persona":"trouweFan","lowActivity":true,"rewardCode":"WRAP26-K9DQ"},
+      "slides":[{"id":"intro","title":"Leo, this was your 2026 at FitLab Hasselt","subtitle":"Tap to start"}]
+    }
+  ]
+}
+~~~
+
+## Slide templates
+
+The IDs in default order are `intro`, `totaal`, `favoriet`, `ritme`, `topmaand`, `rang`, `cadeau` and `deelkaart`. A disabled or ineligible slide is omitted. In a title or subtitle override, `{firstName}`, `{year}`, `{business}`, `{reward}` and other known variables are replaced by the engine. Unrecognised placeholders stay visible. The exported slide text is already rendered. Use `slideVariables(id)` for the variable suggestions for a specific slide.
+
+## Customer CSV
+
+`customersCsv(pkg)` exports UTF-8 with a BOM and RFC 4180 quoting and line endings. Columns are `name,key,count,persona,favourite,top_month,rank,reward_code,reward_url,headline`. Persona and month values are English labels. The headline is the title of the first exported slide, if present.
+
+Rewrapkit processes CSVs locally and writes export downloads to the user's machine. The package can contain customer identities and activity data. The source CSV is included only when requested.
