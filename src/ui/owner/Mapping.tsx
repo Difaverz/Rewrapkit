@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { fillTemplate, formatNumber, normalize, UI } from '../../engine';
-import type { BusinessType, Dataset, Mapping as ColumnMapping, Role, Settings } from '../../engine';
+import { fillTemplate, formatNumber, normalize, EDITOR, UI } from '../../engine';
+import type { Dataset, Mapping as ColumnMapping, Role, Settings } from '../../engine';
+import { BrandFields } from './BrandFields';
 
 const roles: [Role, string][] = [
   ['customerKey', UI.roleCustomerKey],
@@ -11,17 +12,11 @@ const roles: [Role, string][] = [
   ['amount', UI.roleAmount],
 ];
 
-const businessTypes: [BusinessType, string][] = [
-  ['visits', UI.typeVisits],
-  ['orders', UI.typeOrders],
-  ['bookings', UI.typeBookings],
-];
-
 interface MappingProps {
   dataset: Dataset;
   settings: Settings;
   onSettingsChange(settings: Settings): void;
-  onConfirm(mapping: ColumnMapping): void;
+  onConfirm(mapping: ColumnMapping, destination: 'customers' | 'editor'): void;
 }
 
 export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: MappingProps) {
@@ -36,7 +31,7 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
       aria-labelledby="mapping-heading"
       onSubmit={(event) => {
         event.preventDefault();
-        if (canConfirm) onConfirm(mapping);
+        if (canConfirm) onConfirm(mapping, 'customers');
       }}
     >
       <header className="owner-screen__header">
@@ -93,55 +88,23 @@ export function Mapping({ dataset, settings, onSettingsChange, onConfirm }: Mapp
 
         <section className="owner-panel owner-mapping__settings" aria-labelledby="owner-settings-title">
           <h2 id="owner-settings-title">{UI.settings}</h2>
-          <label>
-            {UI.businessName}
-            <input
-              className="owner-field"
-              value={settings.businessName}
-              onChange={(event) => onSettingsChange({ ...settings, businessName: event.currentTarget.value })}
-            />
-          </label>
-          <fieldset className="owner-segments">
-            <legend>{UI.businessType}</legend>
-            <div className="owner-segments__options">
-              {businessTypes.map(([type, label]) => (
-                <label key={type}>
-                  <input
-                    type="radio"
-                    name="businessType"
-                    value={type}
-                    checked={settings.businessType === type}
-                    onChange={() => onSettingsChange({ ...settings, businessType: type })}
-                  />
-                  <span>{label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <label>
-            {UI.reward}
-            <textarea
-              className="owner-field"
-              rows={2}
-              value={settings.reward}
-              onChange={(event) => onSettingsChange({ ...settings, reward: event.currentTarget.value })}
-            />
-          </label>
-          <label className="owner-mapping__color">
-            {UI.brandColor}
-            <input
-              type="color"
-              value={settings.brandColor}
-              onChange={(event) => onSettingsChange({ ...settings, brandColor: event.currentTarget.value })}
-            />
-          </label>
+          <BrandFields settings={settings} onSettingsChange={onSettingsChange} />
         </section>
       </div>
 
       <footer className="owner-mapping__footer">
         {skipped > 0 && <p role="status">{fillTemplate(UI.skippedRows, { n: formatNumber(skipped, 0) })}</p>}
         {!canConfirm && <p id="mapping-required">{UI.mappingRequired}</p>}
-        <button className="pill pill--primary" type="submit" disabled={!canConfirm} aria-describedby={canConfirm ? undefined : 'mapping-required'}>{UI.confirmMapping}</button>
+        <button className="pill pill--primary" type="submit" disabled={!canConfirm} aria-describedby={canConfirm ? undefined : 'mapping-required'}>{EDITOR.generateAutomatically}</button>
+        <button
+          className="pill"
+          type="button"
+          disabled={!canConfirm}
+          aria-describedby={canConfirm ? undefined : 'mapping-required'}
+          onClick={() => onConfirm(mapping, 'editor')}
+        >
+          {EDITOR.customise}
+        </button>
       </footer>
     </form>
   );

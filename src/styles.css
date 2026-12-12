@@ -490,3 +490,201 @@ textarea.owner-field { resize: vertical; }
 }
 
 .owner-customers__action .pill { white-space: nowrap; }
+.owner-editor__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 26.25rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.owner-editor__controls,
+.owner-editor__preview {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-5);
+}
+
+.owner-editor__grid h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.15rem;
+}
+
+.owner-editor__preview {
+  position: sticky;
+  top: var(--space-4);
+  justify-items: center;
+}
+
+.owner-editor__preview > label {
+  max-width: 22rem;
+}
+
+.owner-editor__preview > .owner-editor__phone {
+  width: 100%;
+  height: min(68dvh, 39rem);
+}
+
+.owner-editor__preview > .wrap-stage .story-frame {
+  width: min(100%, 21rem, 42dvh);
+}
+
+.owner-editor__slides {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.owner-editor__slide { position: relative; }
+.owner-editor__slide + .owner-editor__slide { border-top: 1px solid var(--line); }
+
+.owner-editor__slide[data-drop]::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--focus);
+  pointer-events: none;
+}
+
+.owner-editor__slide[data-drop='before']::after { top: -1px; }
+.owner-editor__slide[data-drop='after']::after { bottom: -1px; }
+
+.owner-editor__row {
+  display: grid;
+  grid-template-columns: 2rem 2.75rem minmax(0, 1fr) repeat(2, 2.75rem);
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-1);
+}
+
+.owner-editor__handle,
+.owner-editor__visibility,
+.owner-editor__move {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+}
+
+.owner-editor__handle {
+  color: var(--muted);
+  cursor: grab;
+  font-size: 1.3rem;
+  user-select: none;
+}
+
+.owner-editor__visibility { cursor: pointer; }
+.owner-editor__visibility input { accent-color: var(--owner-accent); }
+
+.owner-editor__expand,
+.owner-editor__move {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.owner-editor__expand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-inline: var(--space-2);
+  text-align: left;
+  font-weight: 650;
+}
+
+.owner-editor__expand:hover,
+.owner-editor__move:hover:not(:disabled) { background: var(--surface); }
+
+.owner-editor__move:disabled,
+.owner-mapping__footer .pill:disabled { opacity: .46; cursor: not-allowed; }
+
+.owner-editor__expand:active,
+.owner-editor__move:active:not(:disabled) { transform: scale(.97); }
+
+.owner-editor__fields {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.owner-editor__fields[hidden] { display: none; }
+
+.owner-editor__fields label,
+.owner-editor__preview label {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.owner-editor__fields textarea { resize: vertical; }
+
+.owner-editor__actions,
+.owner-editor__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.owner-editor__chips { margin-top: var(--space-1); }
+.owner-editor__chip { font-family: ui-monospace, Consolas, monospace; }
+
+.owner-editor__persona,
+.owner-editor__warning {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.owner-editor__persona { margin-top: var(--space-2); }
+.owner-editor__persona li + li { margin-top: var(--space-2); }
+
+.owner-editor__warning {
+  padding-inline-start: 0;
+  color: var(--error);
+  list-style-position: inside;
+}
+
+.owner-editor__logo {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.owner-editor__logo legend { font-weight: 650; }
+
+.owner-editor__logo p {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--type-small);
+}
+
+.owner-editor__logo img {
+  display: block;
+  width: auto;
+  max-width: 7rem;
+  max-height: 3rem;
+  object-fit: contain;
+  margin-bottom: var(--space-2);
+}
+
+@media (max-width: 49rem) {
+  .owner-editor__grid { grid-template-columns: minmax(0, 1fr); }
+  .owner-editor__preview { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-editor__expand:active,
+  .owner-editor__move:active:not(:disabled) { transform: none; }
+}

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, fillTemplate, formatMoney, loadDataset, parseDate, slideTexts } from './index';
-import type { Dataset } from './types';
+import { DEFAULT_SETTINGS, fillTemplate, formatMoney, loadDataset, parseDate, slideTexts, slideVariables, unknownVariables } from './index';
+import type { Dataset, Settings, SlideId } from './types';
 
 function demo(file: string) {
   return loadDataset(readFileSync(new URL(`../../data/${file}.csv`, import.meta.url), 'utf8'));
@@ -74,5 +74,43 @@ describe('dates and copy', () => {
       'intro', 'totaal', 'favoriet', 'ritme', 'topmaand', 'rang', 'cadeau', 'deelkaart',
     ]);
     expect(slides[0].title).toBe('Lotte, this was your 2026 at Your business');
+  });
+});
+
+describe('editor slide settings', () => {
+  const dataset = demo('demo-gym-checkins');
+  const lotte = customer(dataset, 'Lotte Peeters');
+  const ctx = {
+    year: dataset.normalized.year,
+    hasAmount: dataset.normalized.hasAmount,
+    totalCustomers: dataset.stats.totalCustomers,
+  };
+
+  function slidesWith(overrides: Partial<Settings>) {
+    return slideTexts(lotte, { ...DEFAULT_SETTINGS, ...overrides }, ctx);
+  }
+
+  it('moves the reward first, skips repeated and invalid IDs, and appends the remaining defaults', () => {
+    const slides = slidesWith({ slideOrder: ['cadeau', 'missing' as SlideId, 'cadeau'] });
+    expect(slides.map((slide) => slide.id)).toEqual([
+      'cadeau', 'intro', 'totaal', 'favoriet', 'ritme', 'topmaand', 'rang', 'deelkaart',
+    ]);
+  });
+
+  it('omits a disabled slide even when it is explicitly ordered', () => {
+    const slides = slidesWith({ slideOrder: ['favoriet', 'cadeau'], slides: { favoriet: { enabled: false } } });
+    expect(slides.map((slide) => slide.id)).toEqual([
+      'cadeau', 'intro', 'totaal', 'ritme', 'topmaand', 'rang', 'deelkaart',
+    ]);
+  });
+
+  it('fills a variable in a custom slide title', () => {
+    const slides = slidesWith({ slides: { intro: { title: 'Hi {firstName}' } } });
+    expect(slides[0].title).toBe('Hi Lotte');
+  });
+
+  it('reports unknown variables', () => {
+    const known = slideVariables('intro');
+    expect(unknownVariables('Hi {foo} {firstName}', known)).toEqual(['foo']);
   });
 });

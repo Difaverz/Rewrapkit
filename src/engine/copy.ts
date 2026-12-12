@@ -81,6 +81,32 @@ export const PLAYER = {
   noSlides: 'No slides to show',
 } as const;
 
+export const EDITOR = {
+  title: 'Customise Wrapped',
+  slides: 'Slides',
+  brand: 'Brand',
+  previewAs: 'Preview as',
+  reset: 'Reset',
+  showSlide: 'Show slide',
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  dragToReorder: 'Drag to reorder',
+  titleLabel: 'Title',
+  subtitle: 'Subtitle',
+  variables: 'Variables',
+  logo: 'Logo',
+  uploadLogo: 'Upload logo',
+  removeLogo: 'Remove logo',
+  logoRequirements: 'Use a PNG, JPG or SVG under 1 MB',
+  unknownVariable: 'Unknown variable {x} will show as text',
+  exportSettings: 'Export settings',
+  importSettings: 'Import settings',
+  invalidSettings: 'That file is not a valid settings file',
+  generateAutomatically: 'Generate automatically',
+  customise: 'Customise',
+  backToCustomers: 'Back to customers',
+} as const;
+
 export const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -131,16 +157,60 @@ export const DEFAULT_SLIDES: Record<SlideId, TextTemplate> = {
   deelkaart: { title: '{firstName} x {business} {year}', subtitle: '' },
 };
 
+export const SLIDE_IDS = [
+  'intro', 'totaal', 'favoriet', 'ritme', 'topmaand', 'rang', 'cadeau', 'deelkaart',
+] as const satisfies readonly SlideId[];
+
+export const SLIDE_LABELS: Record<SlideId, string> = {
+  intro: 'Intro',
+  totaal: 'Total',
+  favoriet: 'Favourite',
+  ritme: 'Rhythm',
+  topmaand: 'Top month',
+  rang: 'Rank',
+  cadeau: 'Reward',
+  deelkaart: 'Share card',
+};
+
+const suggestedVariables: Record<SlideId, readonly string[]> = {
+  intro: ['firstName', 'year', 'business'],
+  totaal: ['n', 'perWeek', 'amount', 'count'],
+  favoriet: ['item', 'count', 'topItemCount'],
+  ritme: ['pct', 'streak', 'weekday'],
+  topmaand: ['month', 'count', 'topMonthCount'],
+  rang: ['top', 'rank', 'totalCustomers', 'business'],
+  cadeau: ['reward', 'code'],
+  deelkaart: ['firstName', 'business', 'year'],
+};
+
+export function slideVariables(id: SlideId): string[] {
+  return [...suggestedVariables[id]];
+}
+
+export function orderedSlideIds(order?: readonly unknown[]): SlideId[] {
+  const valid = Array.isArray(order)
+    ? order.filter((id): id is SlideId => SLIDE_IDS.some((slideId) => slideId === id))
+    : [];
+  return [...new Set([...valid, ...SLIDE_IDS])];
+}
+
 export const SHARE_COPY = {
   code: 'Code: {code}',
   share: 'Share as story',
   download: 'Download image',
 } as const;
 
+const templateVariable = /\{(\w+)\}/g;
+
 export function fillTemplate(template: string, vars: Record<string, string>): string {
-  return template.replace(/\{([\w]+)\}/g, (original, key: string) =>
+  return template.replace(templateVariable, (original, key: string) =>
     Object.hasOwn(vars, key) ? vars[key] : original,
   );
+}
+
+export function unknownVariables(template: string, known: readonly string[]): string[] {
+  const names = Array.from(template.matchAll(templateVariable), ([, name]) => name);
+  return [...new Set(names.filter((name) => !known.includes(name)))];
 }
 
 export function slideVars(stats: CustomerStats, settings: Settings, ctx: WrapContext): Record<string, string> {
@@ -181,7 +251,7 @@ function capitalizeTitle(title: string): string {
 export function slideTexts(stats: CustomerStats, settings: Settings, ctx: WrapContext): SlideText[] {
   const vars = slideVars(stats, settings, ctx);
   const slides: SlideText[] = [];
-  for (const id of Object.keys(DEFAULT_SLIDES) as SlideId[]) {
+  for (const id of orderedSlideIds(settings.slideOrder)) {
     const override = settings.slides?.[id];
     if (override?.enabled === false) continue;
     if (id === 'favoriet' && stats.topItem === null) continue;

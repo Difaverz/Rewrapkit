@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
 import { PLAYER, slideTexts } from '../../engine/copy';
-import type { CustomerStats, Settings, WrapContext } from '../../engine/types';
+import type { CustomerStats, Settings, SlideId, WrapContext } from '../../engine/types';
 import { Slide } from './Slide';
 import './player.css';
 
@@ -10,6 +10,7 @@ interface WrapPlayerProps {
   settings: Settings;
   ctx: WrapContext;
   preview?: boolean;
+  startAt?: SlideId;
   onShare?: () => void;
   rewardSlot?: ReactNode;
   onExit?: () => void;
@@ -33,9 +34,10 @@ function isInteractive(target: EventTarget | null) {
   return target instanceof Element && target.closest('a, button, input, select, textarea, [contenteditable], [role="button"]');
 }
 
-export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rewardSlot, onExit }: WrapPlayerProps) {
+export function WrapPlayer({ stats, settings, ctx, preview = false, startAt, onShare, rewardSlot, onExit }: WrapPlayerProps) {
   const slides = slideTexts(stats, settings, ctx);
-  const [position, setPosition] = useState(0);
+  const requestedPosition = startAt ? slides.findIndex(({ id }) => id === startAt) : -1;
+  const [position, setPosition] = useState(() => Math.max(0, requestedPosition));
   const [started, setStarted] = useState(false);
   const [pointerHeld, setPointerHeld] = useState(false);
   const [hidden, setHidden] = useState(() => document.hidden);
@@ -49,6 +51,10 @@ export function WrapPlayer({ stats, settings, ctx, preview = false, onShare, rew
   const slide = slides[current];
   const playing = started || preview;
   const paused = pointerHeld || hidden;
+
+  useEffect(() => {
+    if (requestedPosition >= 0) setPosition(requestedPosition);
+  }, [startAt, requestedPosition]);
 
   const navigate = useCallback((delta: number) => {
     setPosition((previous) => Math.max(0, Math.min(last, Math.min(previous, last) + delta)));
