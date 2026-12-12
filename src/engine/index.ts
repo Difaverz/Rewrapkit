@@ -8,6 +8,7 @@ import type { Dataset, Mapping, Settings } from './types';
 export * from './copy';
 export * from './detect';
 export * from './normalize';
+export * from './package';
 export * from './parse';
 export * from './stats';
 export * from './types';

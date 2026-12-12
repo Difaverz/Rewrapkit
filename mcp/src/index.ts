@@ -3,7 +3,7 @@ import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { DEFAULT_SETTINGS, loadDataset, slideTexts } from '../../src/engine';
+import { buildPackage, DEFAULT_SETTINGS, loadDataset, slideTexts } from '../../src/engine';
 
 const projectRoot = realpathSync(resolve(__dirname, '../../../..'));
 
@@ -69,7 +69,7 @@ server.registerTool('list_top_customers', {
 }));
 
 server.registerTool('get_customer_wrap', {
-  description: 'Find a customer by name or key and render their Dutch Wrapped slides.',
+  description: 'Find a customer by name or key and render their Wrapped slides.',
   inputSchema: {
     csvPath,
     customer: z.string().trim().min(1),
@@ -92,6 +92,19 @@ server.registerTool('get_customer_wrap', {
   const settings = { ...DEFAULT_SETTINGS, businessName: businessName ?? DEFAULT_SETTINGS.businessName };
   const ctx = { year: normalized.year, hasAmount: normalized.hasAmount, totalCustomers: stats.totalCustomers };
   return { stats: match.entry, slides: slideTexts(match.entry, settings, ctx) };
+}));
+
+server.registerTool('export_wrap_package', {
+  description: 'Render a portable Rewrapkit package from a project CSV, including optional reward URLs.',
+  inputSchema: {
+    csvPath,
+    businessName: z.string().trim().min(1).optional(),
+    origin: z.string().trim().min(1).optional(),
+  },
+  annotations,
+}, ({ csvPath, businessName, origin }) => toolResponse(() => {
+  const settings = { ...DEFAULT_SETTINGS, businessName: businessName ?? DEFAULT_SETTINGS.businessName };
+  return buildPackage(loadCsv(csvPath), settings, { origin });
 }));
 
 server.connect(new StdioServerTransport()).catch((error: unknown) => {

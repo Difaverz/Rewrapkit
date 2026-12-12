@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, fillTemplate, formatMoney, loadDataset, parseDate, slideTexts, slideVariables, unknownVariables } from './index';
+import {
+  buildPackage, customersCsv, DEFAULT_SETTINGS, fillTemplate, formatMoney, loadDataset, parseDate,
+  parsePackage, parseSettings, slideTexts, slideVariables, slugify, unknownVariables,
+} from './index';
 import type { Dataset, Settings, SlideId } from './types';
 
 function demo(file: string) {
@@ -112,5 +115,57 @@ describe('editor slide settings', () => {
   it('reports unknown variables', () => {
     const known = slideVariables('intro');
     expect(unknownVariables('Hi {foo} {firstName}', known)).toEqual(['foo']);
+  });
+});
+
+describe('portable Wrap packages', () => {
+  const dataset = demo('demo-gym-checkins');
+  const origin = 'https://example.test/rewrapkit/';
+  const source = { name: 'gym.csv', csv: 'id,activity\n1,Spinning' };
+  const pkg = buildPackage(dataset, DEFAULT_SETTINGS, { origin, source });
+
+  it('exports the gym customers in stats order and includes reward URLs', () => {
+    expect(pkg).toMatchObject({ format: 'rewrap/1', totalCustomers: 63, source });
+    expect(pkg.customers).toHaveLength(63);
+    const lotte = pkg.customers[0];
+    expect(lotte.name).toBe('Lotte Peeters');
+    expect(lotte.stats.count).toBe(118);
+    expect(lotte.rewardUrl).toBe(`${origin}#/reward/${lotte.rewardCode}`);
+    const withoutSource = buildPackage(dataset, DEFAULT_SETTINGS);
+    expect(withoutSource).not.toHaveProperty('source');
+    expect(withoutSource.customers[0].rewardUrl).toBeNull();
+  });
+
+  it('round-trips JSON and rejects a wrong format or malformed records', () => {
+    expect(parsePackage(JSON.parse(JSON.stringify(pkg)))).toEqual(pkg);
+    expect(parsePackage({ format: 'x' })).toBeNull();
+    expect(parsePackage({ ...pkg, customers: Array(pkg.totalCustomers) })).toBeNull();
+    expect(parsePackage({ ...pkg, totalCustomers: 10 })).toBeNull();
+    expect(parseSettings(pkg)).toEqual(DEFAULT_SETTINGS);
+    expect(parseSettings({ ...DEFAULT_SETTINGS, logo: null })).toEqual(DEFAULT_SETTINGS);
+    expect(parseSettings({ ...DEFAULT_SETTINGS, logo: 'https://example.test/logo.png' })).toBeNull();
+  });
+
+  it('embeds a small logo and omits a logo whose encoded size reaches the limit', () => {
+    const prefix = 'data:image/png;base64,';
+    expect(buildPackage(dataset, { ...DEFAULT_SETTINGS, logo: prefix + 'AAAA' }).settings.logo).toBe(prefix + 'AAAA');
+    const large = prefix + 'A'.repeat(200_000 - prefix.length);
+    expect(buildPackage(dataset, { ...DEFAULT_SETTINGS, logo: large }).settings).not.toHaveProperty('logo');
+  });
+
+  it('writes a BOM, RFC 4180 lines, English labels and quotes a name with a comma', () => {
+    const lotte = { ...pkg.customers[0], name: 'Peeters, "Lotte"' };
+    const [header, row, end] = customersCsv({ ...pkg, customers: [lotte] }).split('\r\n');
+    expect(header).toBe('\uFEFFname,key,count,persona,favourite,top_month,rank,reward_code,reward_url,headline');
+    expect(row).toMatch(/^"Peeters, ""Lotte""",/);
+    expect(row).toContain(',118,Early bird,Spinning,June,1,');
+    expect(end).toBe('');
+  });
+
+  it('creates filesystem-safe slugs for export filenames', () => {
+    expect(slugify('FitLab Hasselt!')).toBe('fitlab-hasselt');
+    expect(slugify('É')).toBe('e');
+    expect(slugify('!!!')).toBe('wrap');
+    expect(slugify('A'.repeat(45))).toHaveLength(40);
   });
 });

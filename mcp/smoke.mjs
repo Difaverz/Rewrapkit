@@ -14,7 +14,7 @@ async function call(name, args) {
   const content = result.content[0];
   assert.equal(content?.type, 'text');
   const data = JSON.parse(content.text);
-  console.log(name, JSON.stringify(data, null, 2));
+  console.log(name, name === 'export_wrap_package' ? `${data.totalCustomers} customers` : JSON.stringify(data, null, 2));
   return data;
 }
 
@@ -31,6 +31,13 @@ try {
   const wrap = await call('get_customer_wrap', { csvPath, customer: 'Lótte Peeters', businessName: 'FitLab Hasselt' });
   assert.equal(wrap.stats.count, 118);
   assert.equal(wrap.slides[0]?.title, 'Lotte, this was your 2026 at FitLab Hasselt');
+
+  const pkg = await call('export_wrap_package', { csvPath, businessName: 'FitLab Hasselt', origin: 'https://example.test/' });
+  assert.equal(pkg.format, 'rewrap/1');
+  assert.equal(pkg.customers.length, 63);
+  assert.equal(pkg.totalCustomers, 63);
+  assert.equal(pkg.customers[0]?.stats?.count, 118);
+  assert.equal(pkg.customers[0]?.rewardUrl, `https://example.test/#/reward/${pkg.customers[0].rewardCode}`);
 } finally {
   await client.close();
 }
