@@ -74,3 +74,9 @@
 .phone-3d__screen .story-frame__header { inset: 6.6% 7% auto; }
 .phone-3d__screen .story-slide { inset: 12% 0 5.5%; }
 .phone-3d__screen .story-slide__copy { padding-inline: 9%; }
+
+/* Loading: nothing visible until the phone is fully built, then a short fade-in. */
+.phone-3d__fallback:empty { display: none; }
+.phone-3d__layers { opacity: 0; transition: opacity .45s ease-out; }
+.phone-3d.is-ready .phone-3d__layers { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .phone-3d__layers { transition: none; } }

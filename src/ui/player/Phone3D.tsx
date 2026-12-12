@@ -115,6 +115,23 @@ interface Phone3DProps {
   className?: string;
 }
 
+let modelBuffer: Promise<ArrayBuffer> | null = null;
+const modelUrl = () => new URL(`${import.meta.env.BASE_URL}models/iphone.glb`, document.baseURI);
+
+/** Starts downloading the phone model once; later Phone3D mounts reuse the bytes. Call early (app start). */
+export function preloadPhoneModel(): Promise<ArrayBuffer> {
+  modelBuffer ??= fetch(modelUrl())
+    .then((response) => {
+      if (!response.ok) throw new Error('Could not load the phone model');
+      return response.arrayBuffer();
+    })
+    .catch((error: unknown) => {
+      modelBuffer = null;
+      throw error;
+    });
+  return modelBuffer;
+}
+
 export function Phone3D({ children, className }: Phone3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const fallbackRef = useRef<HTMLDivElement>(null);
@@ -154,6 +171,7 @@ export function Phone3D({ children, className }: Phone3DProps) {
     let disposed = false;
 
     function showFallback() {
+      host.classList.remove('is-ready');
       screenObject?.removeFromParent();
       screenElement.removeAttribute('style');
       fallback.append(screenElement);
@@ -254,7 +272,6 @@ export function Phone3D({ children, className }: Phone3DProps) {
     }
 
     const observer = new ResizeObserver(resize);
-    showFallback();
 
     async function initialize() {
       try {
@@ -271,10 +288,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
         css = new CSS3DRenderer();
         css.domElement.className = 'phone-3d__dom-layer';
 
-        const url = new URL(`${import.meta.env.BASE_URL}models/iphone.glb`, document.baseURI);
-        const response = await fetch(url, { signal: abort.signal });
-        if (!response.ok) throw new Error('Could not load the phone model');
-        const buffer = await response.arrayBuffer();
+        const url = modelUrl();
+        const buffer = await preloadPhoneModel();
         if (disposed) return;
         const { scene: model } = await new GLTFLoader().parseAsync(buffer, new URL('.', url).href);
         const release = collectResources(model);
@@ -314,6 +329,8 @@ export function Phone3D({ children, className }: Phone3DProps) {
         }
         fallback.hidden = true;
         layers.hidden = false;
+        // Fade the finished phone in after its first frame, instead of showing a half-built one.
+        requestAnimationFrame(() => { if (!disposed) host.classList.add('is-ready'); });
         observer.observe(host);
         window.addEventListener('pointermove', onPointerMove, { passive: true });
         window.addEventListener('blur', resetPivot);
